@@ -12,6 +12,7 @@ public class MuseumPiano : MonoBehaviour
         public AudioClip audio;
         public VideoClip video;
         public double startSeconds, endSeconds;
+        public string webVideoFile;
     }
     public Recording[] recordings;
     public Renderer performanceScreen;
@@ -39,6 +40,9 @@ public class MuseumPiano : MonoBehaviour
         source.playOnAwake=false; source.loop=false; source.volume=0; source.spatialBlend=0;
         player.playOnAwake=false; player.isLooping=false; player.renderMode=VideoRenderMode.RenderTexture;
         player.audioOutputMode=VideoAudioOutputMode.AudioSource; player.controlledAudioTrackCount=1;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        player.audioOutputMode=VideoAudioOutputMode.Direct;
+#endif
         player.SetTargetAudioSource(0,source); player.aspectRatio=VideoAspectRatio.FitInside;
         texture=new RenderTexture(1280,720,0); texture.Create(); player.targetTexture=texture;
         if(performanceScreen)performanceScreen.material.mainTexture=texture;
@@ -64,18 +68,24 @@ public class MuseumPiano : MonoBehaviour
         ClearScreen(); RestoreBackground();
         if(index<0){SetStatus("Playback stopped");transition=null;yield break;}
         var recording=recordings[index];
-        if(!recording.video && !recording.audio){SetStatus("Media not supplied: "+recording.title);transition=null;yield break;}
+        bool webVideo=false;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        webVideo=!string.IsNullOrEmpty(recording.webVideoFile);
+#endif
+        if(!recording.video && !recording.audio && !webVideo){SetStatus("Media not supplied: "+recording.title);transition=null;yield break;}
         selected=index;
         foreach(var other in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
             if(other!=source && other.isPlaying && other.loop){background[other]=other.volume;other.volume=0;}
         SetStatus("Loading: "+recording.title);
-        if(recording.video){videoRequested=true;player.source=VideoSource.VideoClip;player.clip=recording.video;player.Prepare();}
+        if(webVideo){videoRequested=true;player.source=VideoSource.Url;player.url=Application.streamingAssetsPath+"/MuseumVideo/"+recording.webVideoFile;player.Prepare();}
+        else if(recording.video){videoRequested=true;player.source=VideoSource.VideoClip;player.clip=recording.video;player.Prepare();}
         else {source.clip=recording.audio;source.Play();SetStatus(recording.title);yield return Fade(0.75f);}
         transition=null;
     }
     void Prepared(VideoPlayer video)
     {
         if(selected<0 || !videoRequested)return;
+        SetVolume(0);
         player.Play();SetStatus(recordings[selected].title);
         SetScreenVisible(true);
         if(recordings[selected].startSeconds>0)player.time=recordings[selected].startSeconds;
@@ -86,9 +96,10 @@ public class MuseumPiano : MonoBehaviour
     IEnumerator Fade(float target)
     {
         float start=source.volume;
-        for(float t=0;t<fadeSeconds;t+=Time.unscaledDeltaTime){source.volume=Mathf.Lerp(start,target,t/Mathf.Max(0.01f,fadeSeconds));yield return null;}
-        source.volume=target;
+        for(float t=0;t<fadeSeconds;t+=Time.unscaledDeltaTime){SetVolume(Mathf.Lerp(start,target,t/Mathf.Max(0.01f,fadeSeconds)));yield return null;}
+        SetVolume(target);
     }
+    void SetVolume(float volume){source.volume=volume;if(player.audioOutputMode==VideoAudioOutputMode.Direct && player.isPrepared)player.SetDirectAudioVolume(0,volume);}
     void Update()
     {
         SetScreenVisible(player && player.isPlaying);

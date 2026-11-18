@@ -26,6 +26,8 @@ public static class MuseumPianoValidation
         string command;
         try{command=File.ReadAllText(request).Trim();File.Delete(request);}catch(IOException){return;}
         try{
+            if(command=="webswitch")EditorUserBuildSettings.SwitchActiveBuildTargetAsync(BuildTargetGroup.WebGL,BuildTarget.WebGL);
+            if(command=="webbuild")MuseumWebBuild.Build();
             if(command=="cleanfilter"){
                 var noise=GameObject.Find("ColorNoise");if(noise){Undo.RecordObject(noise,"Remove distracting screen noise");noise.SetActive(false);if(!EditorApplication.isPlaying)EditorSceneManagerSave(noise);}
                 File.WriteAllText(Path.Combine(Folder,"filter-result.txt"),"ColorNoise disabled; pixel rendering and lighting unchanged. Playing="+EditorApplication.isPlaying);

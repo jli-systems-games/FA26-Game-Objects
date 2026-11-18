@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUMAN MUSEUM</title>
+<style>
+html,body{margin:0;background:#060912;color:#e9f9ff;font:16px system-ui;text-align:center}
+main{position:relative;width:min(100vw,1280px);margin:auto}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#060912;outline:none}
+#loading{position:absolute;inset:0;display:grid;place-content:center;gap:18px;background:#060912}
+progress{width:280px;accent-color:#39d6e2}
+footer{padding:10px;font-size:13px;color:#b2bfd2}button{background:#193347;color:white;border:1px solid #46657b;border-radius:4px;padding:7px 12px;cursor:pointer}
+#error{color:#ffc4c4;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main><canvas id="unity-canvas" width="1280" height="720" tabindex="0"></canvas>
+<div id="loading"><strong>HUMAN MUSEUM</strong><span id="status">Loading museum… First launch may take a moment.</span><progress id="progress" max="1" value="0"></progress></div></main>
+<footer>Click the game to play · WASD move · Mouse look · Tab menu · Esc release mouse &nbsp; <button id="fullscreen">Full screen</button><div id="error"></div></footer>
+<script>
+// Browser focus/permission can reject pointer lock. Keep the game running so
+// the player can click the canvas and try again instead of a fatal Unity alert.
+const requestLock=Element.prototype.requestPointerLock;
+if(requestLock)Element.prototype.requestPointerLock=function(...args){
+  try{const result=requestLock.apply(this,args);return result&&result.catch?result.catch(error=>console.warn('Mouse lock unavailable:',error.message)):result;}
+  catch(error){console.warn('Mouse lock unavailable:',error.message);return Promise.resolve();}
+};
+</script>
+<script src="Build/WebBuild.loader.js"></script>
+<script>
+const canvas=document.getElementById('unity-canvas');
+let game;
+document.getElementById('fullscreen').onclick=()=>{if(game)game.SetFullscreen(1);canvas.focus();};
+createUnityInstance(canvas,{
+dataUrl:'Build/WebBuild.data.unityweb',frameworkUrl:'Build/WebBuild.framework.js.unityweb',codeUrl:'Build/WebBuild.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'11pani',productName:'HUMAN MUSEUM',productVersion:'0.1.0',devicePixelRatio:1
+},value=>document.getElementById('progress').value=value).then(instance=>{
+ game=instance;document.getElementById('loading').style.display='none';
+}).catch(error=>{document.getElementById('status').textContent='Could not load the museum.';document.getElementById('error').textContent=String(error);});
+</script>
+</body></html>
