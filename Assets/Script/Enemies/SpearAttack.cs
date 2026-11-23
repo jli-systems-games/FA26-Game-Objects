@@ -49,14 +49,14 @@ public class SpearAttack : MonoBehaviour
  
 
 
-        Vector3 targetDirection = player.position - enemy.position;
+        Vector3 relativePosition = player.position - enemy.position;
         //不抬头
-        targetDirection.y = 0f;
+        relativePosition.y = 0f;
 
 
 
           //不在瞄准范围
-        if (targetDirection.magnitude > attackRange) return; 
+        if (relativePosition.magnitude > attackRange) return; 
 
 
             //在攻击范围且在瞄准范围
@@ -69,8 +69,8 @@ public class SpearAttack : MonoBehaviour
         else if (!playerInAttackRange)
         {
   
-            Quaternion facing = Quaternion.LookRotation(targetDirection);
-            enemy.rotation = Quaternion.RotateTowards( enemy.rotation, facing, aimSpeed * Time.deltaTime);
+            enemy.rotation = Quaternion.RotateTowards
+            (enemy.rotation, Quaternion.LookRotation(relativePosition), aimSpeed * Time.deltaTime);
         }
     }
 
