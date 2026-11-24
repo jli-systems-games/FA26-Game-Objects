@@ -7,15 +7,21 @@ public class MainCharacter : MonoBehaviour
     public static Vector3 MainCharacterPosition;
     private InputAction move;
 
+    private CharacterController controller;
+
     void Start()
     {
+        controller = GetComponent<CharacterController>();
         move = GetComponent<PlayerInput>().actions["Move"];
     }
 
     void Update()
     {
         Vector2 direction = move.ReadValue<Vector2>();
-        transform.Translate(direction.x * speed * Time.deltaTime, 0, direction.y * speed * Time.deltaTime, Space.World);
+        Vector3 movement = new Vector3(direction.x, 0f, direction.y);
+
+        controller.Move(movement * speed * Time.deltaTime);
         MainCharacterPosition = transform.position;
     }
+
 }

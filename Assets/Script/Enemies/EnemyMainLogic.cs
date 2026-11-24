@@ -5,6 +5,8 @@ public class EnemyMainLogic : MonoBehaviour
     public int weaponID = -1;  //-1 means random weapon
     public GameObject[] weapons;
 
+    public int health = 3;
+
     void OnEnable()
     {
         if (weapons.Length == 0) return;
@@ -17,5 +19,15 @@ public class EnemyMainLogic : MonoBehaviour
         {
             weapons[i].SetActive(i == id);
         }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("PlayerAttack")) return;
+
+        health -= 1;
+
+        if (health <= 0)
+            Destroy(gameObject);
     }
 }

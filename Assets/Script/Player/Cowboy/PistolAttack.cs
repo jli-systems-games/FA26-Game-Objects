@@ -1,0 +1,70 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PistolAttack : MonoBehaviour
+{
+    public Transform gunPivot;       
+    public GameObject bulletTrail;   
+
+    public float prepareTime = 0f;       // 前摇
+    public float fireTime = 0.06f;       // 攻击时间
+    public float recoveryTime = 0.19f;   // 后摇
+
+    private bool isAttacking = false;
+    private float timer = 0f;
+
+    void OnEnable()
+    {
+        bulletTrail.SetActive(false);
+        isAttacking = false;
+        timer = 0f;
+    }
+
+    void Update()
+    {
+
+        if (isAttacking)
+        {
+            CowboyAttackAction();
+            return;
+        }
+
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null) return;
+
+        Vector3 direction = Vector3.zero;
+
+        if (keyboard.iKey.isPressed) direction.z += 1;  // 上
+        if (keyboard.kKey.isPressed) direction.z -= 1;  // 下
+        if (keyboard.jKey.isPressed) direction.x -= 1;  // 左
+        if (keyboard.lKey.isPressed) direction.x += 1;  // 右
+
+        if (direction == Vector3.zero) return;
+
+        gunPivot.rotation = Quaternion.LookRotation(direction);
+        timer = 0f;
+        isAttacking = true;
+
+        if (prepareTime == 0f)
+            bulletTrail.SetActive(true);
+    }
+
+    void CowboyAttackAction()
+    {
+        timer += Time.deltaTime;
+
+        if (timer < prepareTime) return;
+
+        if (timer < prepareTime + fireTime)
+        {
+            bulletTrail.SetActive(true);
+            return;
+        }
+
+        bulletTrail.SetActive(false);
+
+        if (timer >= prepareTime + fireTime + recoveryTime)
+            isAttacking = false;
+    }
+
+}
