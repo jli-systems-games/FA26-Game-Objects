@@ -12,8 +12,8 @@ public class MapHolderLogic : MonoBehaviour
     public static int level = 0;
 
     public GameObject player;
-    public GameObject map0_0, map1_1, map1_2, map1_3, map2_1, map2_2, map3_1,map3_2;
-    public GameObject anchor1_1,anchor1_2,anchor1_3,anchor2_1,anchor2_2,anchor3_1,anchor3_2;
+    public GameObject map0_0, map1_1, map1_2, map1_3, map2_1, map2_2, map3_1;
+    public GameObject anchor1_1,anchor1_2,anchor1_3,anchor2_1,anchor2_2,anchor3_1;
 
     private int loadedLevel;
     private GameObject currentMap;
@@ -31,7 +31,7 @@ public class MapHolderLogic : MonoBehaviour
         map2_1.SetActive(false);
         map2_2.SetActive(false);
         map3_1.SetActive(false);
-        map3_2.SetActive(false);
+
 
         currentMap = map0_0;
     }
@@ -60,9 +60,7 @@ public class MapHolderLogic : MonoBehaviour
         }
         else if (level == 3)
         {
-            int n = Random.Range(0, 2);
-            if (n == 0) GoToMap(map3_1, anchor3_1);
-            else GoToMap(map3_2, anchor3_2);
+            GoToMap(map3_1, anchor3_1);
         }
         else if (level >= 4)
         {
