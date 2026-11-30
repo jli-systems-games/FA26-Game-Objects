@@ -4,54 +4,78 @@ using UnityEngine.Events;
 public class PongBall : MonoBehaviour
 {
     [SerializeField] private Rigidbody _rigidbody;
-    [SerializeField] private UnityEvent ReachedP1Goal = new UnityEvent();
-    [SerializeField] private UnityEvent ReachedP2Goal = new UnityEvent();
-    private Vector3 _lastVelocity;
-    private const float Speed = 10f;
 
-    private void Awake()
+    public UnityEvent ReachedP1Goal;
+    public UnityEvent ReachedP2Goal;
+
+    private Vector3 _startingPosition;
+
+    private int[] _verticalSpeeds = new[] { -30, -20, -10, 0, 10, 20, 30 };
+
+    private void Start()
     {
-        if (_rigidbody == null) _rigidbody = GetComponent<Rigidbody>();
-        Collider ballCollider = GetComponent<Collider>();
-        foreach (Collider other in FindObjectsByType<Collider>(FindObjectsSortMode.None))
-        {
-            if (other.gameObject.name == "line" || other.gameObject.name.StartsWith("line ("))
-                Physics.IgnoreCollision(ballCollider, other);
-        }
-        _rigidbody.useGravity = false;
-        _rigidbody.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
-        _rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
+        ResetBall();
+    }
+
+    public void SetBallStartingPosition(Vector3 startingPosition)
+    {
+        _startingPosition = startingPosition;
     }
 
     public void ResetBall()
     {
-        _rigidbody.angularVelocity = Vector3.zero;
-        float horizontal = Random.value < 0.5f ? -1f : 1f;
-        _lastVelocity = new Vector3(horizontal, Random.Range(-0.45f, 0.45f), 0f).normalized * Speed;
-        _rigidbody.linearVelocity = _lastVelocity;
-    }
+        _rigidbody.linearVelocity = Vector3.zero;
 
-    private void FixedUpdate()
-    {
-        if (_rigidbody.linearVelocity.sqrMagnitude > 0.01f)
-            _lastVelocity = _rigidbody.linearVelocity;
-    }
+        bool isLeft = UnityEngine.Random.Range(0, 2) > .5;
+        float horizontalSpeed = 15;
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.contactCount == 0) return;
-        Vector3 direction = Vector3.Reflect(_lastVelocity, collision.GetContact(0).normal);
-        direction.z = 0f;
-        if (Mathf.Abs(direction.x) < 2f)
-            direction.x = direction.x < 0f ? -2f : 2f;
-        _lastVelocity = direction.normalized * Speed;
-        _rigidbody.linearVelocity = _lastVelocity;
+        if (isLeft)
+        {
+            horizontalSpeed = -horizontalSpeed;
+        }
+
+        int randomVerticalIndex = Random.Range(0, _verticalSpeeds.Length);
+        float verticalSpeed = _verticalSpeeds[randomVerticalIndex];
+
+        _rigidbody.position = _startingPosition;
+        _rigidbody.linearVelocity =
+            new Vector3(horizontalSpeed, verticalSpeed, 0);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.CompareTag("P1")) ReachedP1Goal.Invoke();
-        else if (other.gameObject.CompareTag("P2")) ReachedP2Goal.Invoke();
+        if (other.gameObject.CompareTag("P1"))
+        {
+            ReachedP1Goal.Invoke();
+            ResetBall();
+            return;
+        }
+
+        if (other.gameObject.CompareTag("P2"))
+        {
+            ReachedP2Goal.Invoke();
+            ResetBall();
+            return;
+        }
+
+        Vector3 currentVelocity = _rigidbody.linearVelocity;
+
+        if (other.gameObject.CompareTag("Paddle"))
+        {
+            int randomVerticalIndex = Random.Range(0, _verticalSpeeds.Length);
+            float verticalSpeed = _verticalSpeeds[randomVerticalIndex];
+
+            _rigidbody.linearVelocity = new Vector3(
+                -currentVelocity.x,
+                verticalSpeed,
+                currentVelocity.z);
+        }
+        else
+        {
+            _rigidbody.linearVelocity = new Vector3(
+                currentVelocity.x,
+                -currentVelocity.y,
+                currentVelocity.z);
+        }
     }
 }
