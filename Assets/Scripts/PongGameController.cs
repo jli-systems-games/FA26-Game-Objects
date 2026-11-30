@@ -16,6 +16,9 @@ public class PongGameController : MonoBehaviour
     }
 #endregion
     
+    // Resets the ball's position, game scores
+    // Tells ball to reset
+    // listens to the ball's events with AddListener()
     private void Setup()
     {
         ResetScores();
@@ -30,6 +33,7 @@ public class PongGameController : MonoBehaviour
         ResetBall();
     }
 
+    // Tells ball to reset
     private void ResetBall()
     {
         // Do the logic for starting the game by 
@@ -38,16 +42,20 @@ public class PongGameController : MonoBehaviour
         _ball.ResetBall();
     }
 
+    // Sets the ball starting position
     private void SetBallPosition(Vector3 position)
     {
         // do something with _ballStartingPosition
     }
 
+    // Does nothing
     private void SetPlayerPositions()
     {
         // Does nothing
     }
 
+    // Sets both scores to 0
+    // Updates the ui
     private void ResetScores()
     {
         _p1Score = 0;
@@ -55,6 +63,7 @@ public class PongGameController : MonoBehaviour
         UpdateScoreText(_p1Score, _p2Score);
     }
 
+    // Add to the score and also update UI
     private void IncrementP1Score()
     {
         _p1Score++;

@@ -12,10 +12,13 @@ public class PongBall : MonoBehaviour
 
     private int[] _verticalSpeeds = new[] { -30, -20, -10, 0, 10, 20, 30 };
 
+    // Sets what the default starting position _startingPosition
     public void SetBallStartingPosition(Vector3 startingPosition)
     {
         _startingPosition = startingPosition;
     }
+    
+    // Resets the ball's position to the starting position and picks a random left/right
     public void ResetBall()
     {
         // Resets the actual velocity
@@ -51,8 +54,8 @@ public class PongBall : MonoBehaviour
             ReachedP1Goal.Invoke(); // Alert that p2 scored
             ResetBall();
         }
-
-        if (other.gameObject.CompareTag("P2")) // on scoring zone
+        // on scoring zone, trigger the events from above
+        if (other.gameObject.CompareTag("P2")) 
         {
             ReachedP2Goal.Invoke(); // Alert that p1 scored
             ResetBall();
@@ -60,6 +63,10 @@ public class PongBall : MonoBehaviour
         
         // Now basic paddle collision
         Vector3 currentVelocity = _rigidbody.linearVelocity;
+        // this pattern should end in
+        // _rigidbody.linearVelocity = (modified)currentVelocity;
+        // This should flip the ball's velocity horizontally
+        // potentially vertically
         if (other.gameObject.CompareTag("Paddle"))
         {
             // Set a random vertical velocity
@@ -70,6 +77,8 @@ public class PongBall : MonoBehaviour
                 verticalSpeed, // flip y
                 currentVelocity.z);
         }
+        // This is to flip the bounce on the bottom and top surface,
+        // this lower one only flips the vertical velocity
         else
         {
             _rigidbody.linearVelocity = new Vector3(
