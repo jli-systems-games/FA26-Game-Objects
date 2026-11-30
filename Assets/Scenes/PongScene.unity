@@ -699,7 +699,7 @@ GameObject:
   - component: {fileID: 828452953}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: P1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1060,6 +1060,10 @@ PrefabInstance:
     - target: {fileID: 1792118897465565116, guid: 1000e9571672f4381a82cd57b0b4baaa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3875686576430599700, guid: 1000e9571672f4381a82cd57b0b4baaa, type: 3}
+      propertyPath: m_TagString
+      value: Paddle
       objectReference: {fileID: 0}
     - target: {fileID: 4617776050326087410, guid: 1000e9571672f4381a82cd57b0b4baaa, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -1533,7 +1537,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1895,7 +1899,7 @@ GameObject:
   - component: {fileID: 1691347647}
   m_Layer: 0
   m_Name: P1 Score  Zone Trigger
-  m_TagString: Untagged
+  m_TagString: P1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2032,7 +2036,7 @@ GameObject:
   - component: {fileID: 1699855037}
   m_Layer: 0
   m_Name: Cube
-  m_TagString: Untagged
+  m_TagString: P2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2159,6 +2163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee254e6ee452a47f8bca0666a4aa5613, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _ball: {fileID: 1843068840}
   _ballStartingPosition: {fileID: 1758312790}
   _scoreText: {fileID: 1247817889}
 --- !u!4 &1742110878
@@ -2326,6 +2331,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1843068838}
+  - component: {fileID: 1843068840}
+  - component: {fileID: 1843068839}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -2349,6 +2356,52 @@ Transform:
   - {fileID: 1889009200}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &1843068839
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843068837}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 2
+  m_Constraints: 112
+  m_CollisionDetection: 2
+--- !u!114 &1843068840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1843068837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 533251e93d8934fe0acddb0f77e2e1da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PongBall
+  _rigidbody: {fileID: 1843068839}
+  ReachedP1Goal:
+    m_PersistentCalls:
+      m_Calls: []
+  ReachedP2Goal:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1878985252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2692,7 +2745,7 @@ GameObject:
   - component: {fileID: 2127093544}
   m_Layer: 0
   m_Name: P2 Score  Zone Trigger
-  m_TagString: Untagged
+  m_TagString: P2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2760,6 +2813,10 @@ PrefabInstance:
     - target: {fileID: 1792118897465565116, guid: 1000e9571672f4381a82cd57b0b4baaa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3875686576430599700, guid: 1000e9571672f4381a82cd57b0b4baaa, type: 3}
+      propertyPath: m_TagString
+      value: Paddle
       objectReference: {fileID: 0}
     - target: {fileID: 4617776050326087410, guid: 1000e9571672f4381a82cd57b0b4baaa, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
