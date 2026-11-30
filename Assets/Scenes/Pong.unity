@@ -175,6 +175,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5054199487166093792, guid: abd3386345db749869b753fa394ed6c4, type: 3}
+      propertyPath: upInput
+      value: 273
+      objectReference: {fileID: 0}
+    - target: {fileID: 5054199487166093792, guid: abd3386345db749869b753fa394ed6c4, type: 3}
+      propertyPath: downInput
+      value: 274
+      objectReference: {fileID: 0}
     - target: {fileID: 5648600372896198903, guid: abd3386345db749869b753fa394ed6c4, type: 3}
       propertyPath: m_Name
       value: PaddleR
@@ -244,17 +252,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5007885203946751416, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6808168783531838401, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
       propertyPath: m_Name
-      value: P2Zone
+      value: P1Zone
       objectReference: {fileID: 0}
     - target: {fileID: 6808168783531838401, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
       propertyPath: m_TagString
-      value: P2
+      value: P1
       objectReference: {fileID: 0}
     - target: {fileID: 7903090507660026155, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
       propertyPath: m_TagString
-      value: P2
+      value: P1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -704,6 +716,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5054199487166093792, guid: abd3386345db749869b753fa394ed6c4, type: 3}
+      propertyPath: upInput
+      value: 119
+      objectReference: {fileID: 0}
+    - target: {fileID: 5054199487166093792, guid: abd3386345db749869b753fa394ed6c4, type: 3}
+      propertyPath: downInput
+      value: 115
+      objectReference: {fileID: 0}
     - target: {fileID: 5648600372896198903, guid: abd3386345db749869b753fa394ed6c4, type: 3}
       propertyPath: m_Name
       value: PaddleL
@@ -740,8 +760,9 @@ GameObject:
   - component: {fileID: 1029261313}
   - component: {fileID: 1029261312}
   - component: {fileID: 1029261314}
+  - component: {fileID: 1029261315}
   m_Layer: 0
-  m_Name: Directional Light
+  m_Name: PongGameController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -856,6 +877,21 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &1029261315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029261311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20cf1e908ecee475b9fd5742a4012b10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PongGameController
+  ball: {fileID: 1836660561}
+  ballStartingPosition: {fileID: 1831597741}
+  scoreText: {fileID: 1438720442}
 --- !u!1001 &1040980688
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1134,6 +1170,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3899068648633085683, guid: b855e19a475da438ebd7b17a61f54ee0, type: 3}
   m_PrefabInstance: {fileID: 1522663555840445212}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1438720442 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3900345914315881328, guid: b855e19a475da438ebd7b17a61f54ee0, type: 3}
+  m_PrefabInstance: {fileID: 1522663555840445212}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1615703166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1166,6 +1213,37 @@ Transform:
   - {fileID: 286934501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1831597740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1831597741}
+  m_Layer: 0
+  m_Name: Starting
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1831597741
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831597740}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1836660555
 GameObject:
   m_ObjectHideFlags: 0
@@ -1177,7 +1255,9 @@ GameObject:
   - component: {fileID: 1836660556}
   - component: {fileID: 1836660559}
   - component: {fileID: 1836660558}
+  - component: {fileID: 1836660561}
   - component: {fileID: 1836660557}
+  - component: {fileID: 1836660560}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Ball
@@ -1278,6 +1358,52 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1836660555}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!54 &1836660560
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1836660555}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 120
+  m_CollisionDetection: 0
+--- !u!114 &1836660561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1836660555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2b18dc1b9fde43409ca19b97eb22fad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PongBall
+  rb: {fileID: 1836660560}
+  ReachedP1Goal:
+    m_PersistentCalls:
+      m_Calls: []
+  ReachedP2Goal:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1964427994
 GameObject:
   m_ObjectHideFlags: 0
@@ -1697,7 +1823,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3899068648633085683, guid: b855e19a475da438ebd7b17a61f54ee0, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -200
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3899068648633085683, guid: b855e19a475da438ebd7b17a61f54ee0, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1836,11 +1962,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6808168783531838401, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
       propertyPath: m_Name
-      value: P1Zone
+      value: P2Zone
       objectReference: {fileID: 0}
     - target: {fileID: 6808168783531838401, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
       propertyPath: m_TagString
-      value: P1
+      value: P2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7903090507660026155, guid: 36c09c64f07c84214bc029623aa1fd3b, type: 3}
+      propertyPath: m_TagString
+      value: P2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1915,6 +2045,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 2066702628}
   - {fileID: 1029261313}
+  - {fileID: 1831597741}
   - {fileID: 1615703167}
   - {fileID: 3823035196895946764}
   - {fileID: 99897899}
