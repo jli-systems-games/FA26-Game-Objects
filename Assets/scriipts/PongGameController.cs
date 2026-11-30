@@ -11,16 +11,14 @@ public class PongGameController : MonoBehaviour
  private int _p1Score;
  private int _p2Score;
 
- public ball2 IncrementP2Score;
-public ball2 IncrementP1Score;
+// public ball2 IncrementP2Score;
+// public ball2 IncrementP1Score;
 
 
     private void Start()
     {
         Setup();
     }
-
-
 
 
 
@@ -41,9 +39,9 @@ public ball2 IncrementP1Score;
             
         }
 
-         private void ResetBall()
+         private void ResetBall() 
         {
-            
+            _ball.ResetBall();
         }
 
 
