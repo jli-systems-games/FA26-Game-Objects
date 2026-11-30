@@ -28,11 +28,10 @@ public class PongGameController : MonoBehaviour
 
     private void SetBallPosition(Vector3 position)
     {
-        //does soething
+   
     }
     private void SetPlayerPosition()
     {
-        //does nothing?
     }
 
     private void ResetScores()
@@ -60,7 +59,6 @@ public class PongGameController : MonoBehaviour
 
     private void UpdateScoreText(int leftScore, int rightScore)
     {
-        //puts these into the string
         _scoreText.text = $"{leftScore} {rightScore}";
     }
 }
