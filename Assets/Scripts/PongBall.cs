@@ -10,7 +10,7 @@ public class PongBall : MonoBehaviour
     {
         -30, -20, -10, 0, 10, 20, 30
     };
-    private Rigidbody _rigidbody;
+    [SerializeField]private Rigidbody _rigidbody;
     public void SetBallPosition(Vector3 startingPosition)
     {_startingPosition = startingPosition;
         
@@ -19,7 +19,7 @@ public class PongBall : MonoBehaviour
     {
         _rigidbody.linearVelocity = Vector3.zero;
         bool isLeft = UnityEngine.Random.Range(0,2) > .5;
-        float horizontalSpeed = 10;
+        float horizontalSpeed = 7;
         if (isLeft)
         {
             horizontalSpeed = -horizontalSpeed;
@@ -52,7 +52,7 @@ public class PongBall : MonoBehaviour
             float verticalSpeed = _verticalSpeeds[randomVerticalIndex];
             _rigidbody.linearVelocity = new Vector3(
                 -currentVelocity.x,
-                -currentVelocity.y,
+                verticalSpeed,
                 currentVelocity.z
             );
         }

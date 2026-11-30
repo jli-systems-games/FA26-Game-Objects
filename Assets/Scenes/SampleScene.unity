@@ -1183,6 +1183,53 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 900532147}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &980634360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 980634362}
+  - component: {fileID: 980634361}
+  m_Layer: 0
+  m_Name: GameController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &980634361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980634360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b2c075c36e474cba8c4807da531589d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PongGameController
+  _ball: {fileID: 1549912256}
+  _ballStartingPosition: {fileID: 1549912254}
+  _scoreText: {fileID: 1781293963}
+--- !u!4 &980634362
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 980634360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 623.9616, y: -0, z: 5325.373}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1056110083
 GameObject:
   m_ObjectHideFlags: 0
@@ -1676,6 +1723,7 @@ MonoBehaviour:
   ReachedP2Goal:
     m_PersistentCalls:
       m_Calls: []
+  _rigidbody: {fileID: 1549912255}
 --- !u!1001 &1691741966
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2037,7 +2085,7 @@ Transform:
   m_GameObject: {fileID: 1794208259}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -633.36145, y: 13, z: -5325.521}
+  m_LocalPosition: {x: -633.36145, y: 0.79, z: -5325.521}
   m_LocalScale: {x: 1, y: 10.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2217,7 +2265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PongPaddleController
   _rigidbody: {fileID: 1960151253}
-  _paddleSpeed: 10
+  _paddleSpeed: 15
   _downInput: 274
   _upInput: 273
 --- !u!54 &1960151253
@@ -2610,7 +2658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PongPaddleController
   _rigidbody: {fileID: 4902189976231064745}
-  _paddleSpeed: 10
+  _paddleSpeed: 15
   _downInput: 115
   _upInput: 119
 --- !u!54 &4902189976231064745
@@ -2655,3 +2703,4 @@ SceneRoots:
   - {fileID: 771369556}
   - {fileID: 1056110084}
   - {fileID: 1549912254}
+  - {fileID: 980634362}

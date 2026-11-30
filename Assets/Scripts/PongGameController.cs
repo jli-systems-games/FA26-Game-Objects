@@ -61,6 +61,6 @@ public class PongGameController : MonoBehaviour
     private void UpdateScoreText(int leftScore, int rightScore)
     {
         //puts these into the string
-        _scoreText.text = $"{leftScore} {rightScore}";
+        _scoreText.text = $"{leftScore}    {rightScore}";
     }
 }
