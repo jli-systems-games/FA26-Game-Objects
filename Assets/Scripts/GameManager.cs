@@ -19,8 +19,17 @@ public class GameManager : MonoBehaviour
 
     public void startGame()
     {
-        Player.transform.position = spawnPoint.transform.position;
-
         startMenu.SetActive(false);
+        Player.transform.position = spawnPoint.transform.position;
+        PlayerMovement playerMoveScript = Player.GetComponent<PlayerMovement>();
+        playerMoveScript.canMove = true;
+    }
+
+    public void GameRestart()
+    {
+         PlayerMovement playerMoveScript = Player.GetComponent<PlayerMovement>();
+        playerMoveScript.canMove = false;
+        startMenu.SetActive(true);
+        Player.transform.position = spawnPoint.transform.position; 
     }
 }

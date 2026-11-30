@@ -16,7 +16,10 @@ public class BookScript : MonoBehaviour
 
     void Start()
     {
-        UIPanelText = GameObject.Find("ItemDescription").GetComponent<TMP_Text>(); // finds game object by the name "ItemDescription" and grabs its TMP_Text component
+        if(UIPanelText == null)
+        { 
+            UIPanelText = GameObject.Find("ItemDescription").GetComponent<TMP_Text>(); // finds game object by the name "ItemDescription" and grabs its TMP_Text component
+        }
     }
 
     // Update is called once per frame
