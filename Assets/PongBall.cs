@@ -12,6 +12,12 @@ public class PongBall : MonoBehaviour
     private void Awake()
     {
         if (_rigidbody == null) _rigidbody = GetComponent<Rigidbody>();
+        Collider ballCollider = GetComponent<Collider>();
+        foreach (Collider other in FindObjectsByType<Collider>(FindObjectsSortMode.None))
+        {
+            if (other.gameObject.name == "line" || other.gameObject.name.StartsWith("line ("))
+                Physics.IgnoreCollision(ballCollider, other);
+        }
         _rigidbody.useGravity = false;
         _rigidbody.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
         _rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
