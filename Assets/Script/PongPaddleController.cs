@@ -2,18 +2,14 @@ using UnityEngine;
 
 public class PongPaddleController : MonoBehaviour
 {
+    [SerializeField] private Rigidbody rb;
     [SerializeField] private float paddleSpeed;
     [SerializeField] private KeyCode downInput;
     [SerializeField] private KeyCode upInput;
-
-    private Rigidbody paddleRb;
-    void Start()
-    {
-        paddleRb = GetComponent<Rigidbody>();
-    }
-
+    
     private void FixedUpdate()
     {
+        // Use a composite instead of directly setting it.
         Vector3 currentVelocity = Vector3.zero;
         if (Input.GetKey(downInput))
         {
@@ -23,6 +19,7 @@ public class PongPaddleController : MonoBehaviour
         {
             currentVelocity += paddleSpeed * Vector3.up;
         }
-        paddleRb.linearVelocity = currentVelocity;
+
+        rb.linearVelocity = currentVelocity;
     }
 }
