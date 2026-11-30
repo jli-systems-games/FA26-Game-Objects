@@ -9,7 +9,6 @@ public class PongPaddleController : MonoBehaviour
     
     private void FixedUpdate()
     {
-        // Use a composite instead of directly setting it.
         Vector3 currentVelocity = Vector3.zero;
         if (Input.GetKey(downInput))
         {

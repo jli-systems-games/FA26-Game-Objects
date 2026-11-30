@@ -1,38 +1,65 @@
-using System;
-using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class PongBall : MonoBehaviour
 {
-
     [SerializeField] private Rigidbody rb;
+    public UnityEvent ReachedP1Goal = new UnityEvent();
+    public UnityEvent ReachedP2Goal = new UnityEvent();
+    private Vector3 startingPosition;
+    private int[] verticalSpeeds = new[] { -30, -20, -10, 0, 10, 20, 30 };
 
-    private UnityEvent ReachedP1Goal;
-    private UnityEvent ReachedP2Goal;
+    public void SetBallStartingPosition(Vector3 position)
+    {
+        startingPosition = position;
+    }
 
     public void ResetBall()
     {
         rb.linearVelocity = Vector3.zero;
-        bool isLeft = UnityEngine.Random.Range(0,2) > .5;
+        bool isLeft = Random.Range(0, 2) > .5;
         float horizontalSpeed = 10;
+
         if (isLeft)
         {
             horizontalSpeed = -horizontalSpeed;
         }
-    }
-    rb.linearVelocity = new Vector3(horizontalSpeed, 0, 0);
 
-    public void OnTriggerEnter(Collider other)
+        int randomVerticalIndex = Random.Range(0, verticalSpeeds.Length);
+        float verticalSpeed = verticalSpeeds[randomVerticalIndex];
+
+        rb.linearVelocity = new Vector3(horizontalSpeed, verticalSpeed, 0);
+        rb.position = startingPosition;
+    }
+
+    private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.CompareTag("P1Goal"))
+        if (other.gameObject.CompareTag("P1"))
         {
-            ReachedP1Goal?.Invoke();
+            ReachedP1Goal.Invoke();
+            ResetBall();
+            return;
         }
-        else if(other.gameObject.CompareTag("P2Goal"))
-        {
-            ReachedP2Goal?.Invoke();
-        }
-    }
 
+        if (other.gameObject.CompareTag("P2"))
+        {
+            ReachedP2Goal.Invoke();
+            ResetBall();
+            return;
+        }
+
+        Vector3 currentVelocity = rb.linearVelocity;
+
+        if (other.gameObject.CompareTag("Paddle"))
+        {
+            int randomVerticalIndex = Random.Range(0, verticalSpeeds.Length);
+            float verticalSpeed = verticalSpeeds[randomVerticalIndex];
+
+            rb.linearVelocity = new Vector3(-currentVelocity.x, verticalSpeed, currentVelocity.z);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector3( currentVelocity.x, -currentVelocity.y, currentVelocity.z);
+        }
     }
+}
