@@ -3,12 +3,11 @@ using UnityEngine;
 
 public class PongGameController : MonoBehaviour
 {
-
+    [SerializeField] private PongBall _ball;
     [SerializeField] private Transform _ballStartingPosition;
     [SerializeField] private TMP_Text _scoreText;
     private int _p1Score;
     private int _p2Score;
-    
     
 #region Unity Behaviour
     private void Start()
@@ -23,10 +22,11 @@ public class PongGameController : MonoBehaviour
         SetPlayerPositions();
         
         // Listen to Unity Events for scoring
-        // this will be on the ball
+        _ball.ReachedP1Goal.AddListener(IncrementP2Score);
+        _ball.ReachedP2Goal.AddListener(IncrementP1Score);
 
         //Currently empty functions
-        SetBallPosition(_ballStartingPosition.position);
+        _ball.SetBallStartingPosition(_ballStartingPosition.position);
         ResetBall();
     }
 
@@ -35,6 +35,7 @@ public class PongGameController : MonoBehaviour
         // Do the logic for starting the game by 
         // putting the ball back
         // launching it
+        _ball.ResetBall();
     }
 
     private void SetBallPosition(Vector3 position)
