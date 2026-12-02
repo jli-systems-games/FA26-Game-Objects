@@ -6,8 +6,6 @@ public class RoninSkill : MonoBehaviour
     public CharacterController player;
     public GameObject slashEffect;
 
-    public Transform slashPivot;
-
     public float dashDistance = 3f;
     public float invincibleTime = 0.2f;
     public float effectTime = 0.1f;
@@ -32,13 +30,14 @@ public class RoninSkill : MonoBehaviour
             timer += Time.deltaTime;
 
             if (timer >= effectTime)
+            {
                 slashEffect.SetActive(false);
-                slashPivot.rotation = Quaternion.LookRotation(lastMoveDirection);
-                slashEffect.SetActive(true);
+            }
         }
 
         if (!player.enabled) return;
-            // record last direction
+
+        // record last direction
         Vector2 direction = move.ReadValue<Vector2>();
 
         if (direction != Vector2.zero)
@@ -53,8 +52,9 @@ public class RoninSkill : MonoBehaviour
 
             player.Move(lastMoveDirection * dashDistance);
 
-            slashEffect.SetActive(true);
+            slashEffect.transform.rotation = Quaternion.LookRotation(lastMoveDirection);
             timer = 0f;
+            slashEffect.SetActive(true);
         }
     }
 }
