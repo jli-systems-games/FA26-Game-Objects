@@ -1,0 +1,17 @@
+这是可编辑的真实 3D 网格，不是概念图。
+
+1. 将 Unity/Assets/OrganicProtagonist 整个文件夹复制到 Unity 项目的 Assets 内。
+2. 等待编译完成，顶部菜单选择 Tools → Organic Protagonist → Build Prefab。
+3. 将 Generated/OrganicProtagonist.prefab 拖入场景，按 Play。
+4. 主角会浮动、呼吸式脉动、触须摆动、花瓣生长展开，绿色结构会旋转。
+5. 在根物体的 OrganicMotion 组件调整速度、振幅、growth 和 growthDuration。
+
+可以分别给 Core、Petal、Tendril、Orbit 替换你已有的 Chromatic 或 Toon 材质。
+膜片纹理为 Textures/Membrane.png。光晕需你自己的 URP Bloom 设置。
+将可视模型放在玩家控制器的子物体下，让控制器移动父物体。
+
+OBJ、MTL、PNG 要放在一起，方便 Blender 等软件导入编辑。
+GLB 内嵌纹理与独立节点；Unity 推荐使用本包的 prefab 生成流程，无需额外 GLB 插件。
+21 个命名物体，25,660 个三角面。动画为 C# 程序动画，不含骨架或烘焙动画。
+几何结构检查通过；Unity 实测结果以 Validation 文件为准。
+更多说明见 README.md。
