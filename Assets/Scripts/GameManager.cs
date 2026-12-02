@@ -61,12 +61,7 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (ended)
-        {
-            if (canRestart && (Mouse.current.leftButton.wasPressedThisFrame || Keyboard.current.rKey.wasPressedThisFrame))
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            return;
-        }
+        if (ended) return;
 
         // 1. a new itch appears on its own every few seconds
         spawnTimer += Time.deltaTime;
