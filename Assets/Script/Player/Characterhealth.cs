@@ -4,6 +4,9 @@ public class CharacterHealth : MonoBehaviour
 {
     public int health = 5;
     public static float invincibleTime = 0f;
+    public GameObject[] Hearts;
+
+    public GameObject loseUI;
 
     void Start()
     {
@@ -21,6 +24,15 @@ public class CharacterHealth : MonoBehaviour
         }
     }
 
+    void OnEnable(){
+        for (int i = 0; i < Hearts.Length; i++)
+        {
+            if (health>i) Hearts[i].SetActive(true);
+            else Hearts[i].SetActive(false);
+
+        }
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("EnemyAttack")) return;
@@ -29,12 +41,24 @@ public class CharacterHealth : MonoBehaviour
 
         health -= 1;
 
+        for (int i = 0; i < Hearts.Length; i++)
+        {
+            if (health>i) Hearts[i].SetActive(true);
+            else Hearts[i].SetActive(false);
+
+        }  
+        
         if (health <= 0)
-            Lose();
+        Lose();
+        
+
+
     }
 
     void Lose()
     {
         Debug.Log("lose");
+        loseUI.SetActive(true);
+
     }
 }

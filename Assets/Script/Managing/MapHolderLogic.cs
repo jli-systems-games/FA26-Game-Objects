@@ -1,11 +1,13 @@
 using UnityEngine;
+using TMPro;
 
-[System.Serializable]
-public class MapRoom
-{
-    public GameObject map;
-    public GameObject anchor;   
-}
+
+// [System.Serializable]
+// public class MapRoom
+// {
+//     public GameObject map;
+//     public GameObject anchor;   
+// }
 
 public class MapHolderLogic : MonoBehaviour
 {
@@ -18,8 +20,14 @@ public class MapHolderLogic : MonoBehaviour
     private int loadedLevel;
     private GameObject currentMap;
 
+    public TMP_Text timerText;    
+    public GameObject winUI;  
+    public TMP_Text finalTimeText;   
+
     void Start()
     {
+        winUI.SetActive(false);
+
         level = 0;
         loadedLevel = 0;
 
@@ -65,6 +73,7 @@ public class MapHolderLogic : MonoBehaviour
         else if (level >= 4)
         {
             Debug.Log("Win");
+            win();
         }
     }
 
@@ -79,5 +88,12 @@ public class MapHolderLogic : MonoBehaviour
 
         player.transform.position = anchor.transform.position;
         controller.enabled = true;
+    }
+
+    void win()
+    {
+        winUI.SetActive(true);
+        finalTimeText.text = "Completion Time: " + timerText.text;
+        timerText.gameObject.SetActive(false);
     }
 }
