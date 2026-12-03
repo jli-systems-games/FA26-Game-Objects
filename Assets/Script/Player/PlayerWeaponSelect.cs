@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerWeaponSelect : MonoBehaviour
 {
+    public GameObject cover;
     public GameObject selectCanvas;
     public GameObject cowboyPack;
     public GameObject roninPack;
@@ -13,10 +15,24 @@ public class PlayerWeaponSelect : MonoBehaviour
         roninPack.SetActive(false);
         guardPack.SetActive(false);
 
-
-        selectCanvas.SetActive(true);
+        cover.SetActive(true);
+        selectCanvas.SetActive(false);
 
         Time.timeScale = 0f;
+    }
+
+    void Update()
+    {
+        if (!cover.activeSelf) return;
+
+        if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            ShowCharacterSelect();
+    }
+
+    public void ShowCharacterSelect()
+    {
+        cover.SetActive(false);
+        selectCanvas.SetActive(true);
     }
 
     public void ChooseCowboy()

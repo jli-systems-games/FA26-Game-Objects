@@ -23,6 +23,7 @@ public class MapHolderLogic : MonoBehaviour
     public TMP_Text timerText;    
     public GameObject winUI;  
     public TMP_Text finalTimeText;   
+    
 
     void Start()
     {
@@ -54,6 +55,7 @@ public class MapHolderLogic : MonoBehaviour
 
         if (level == 1)
         {
+            timerText.gameObject.SetActive(true);
             int n = Random.Range(0, 3);
 
             if (n == 0) GoToMap(map1_1, anchor1_1);

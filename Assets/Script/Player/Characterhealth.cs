@@ -47,7 +47,7 @@ public class CharacterHealth : MonoBehaviour
             else Hearts[i].SetActive(false);
 
         }  
-        
+
         if (health <= 0)
         Lose();
         
@@ -59,6 +59,7 @@ public class CharacterHealth : MonoBehaviour
     {
         Debug.Log("lose");
         loseUI.SetActive(true);
+        Time.timeScale = 0f;
 
     }
 }
