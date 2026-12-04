@@ -9,11 +9,13 @@ public class BeeMovement : MonoBehaviour
     [SerializeField] float deceleration = 20f;
 
     Rigidbody2D rb;
+    SpriteRenderer sr;
     Vector2 input;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        sr = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -28,6 +30,8 @@ public class BeeMovement : MonoBehaviour
         if (kb.wKey.isPressed) y += 1f;
 
         input = new Vector2(x, y).normalized;
+        if (x < 0) sr.flipX = true;
+        else if (x > 0) sr.flipX = false;
     }
 
     void FixedUpdate()

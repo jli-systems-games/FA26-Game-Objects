@@ -10,7 +10,7 @@ public class BeeCarrier : MonoBehaviour
     {
         if (Current != null) return false;
         Current = item;
-        item.Follow(carrySlot);
+        item.PickedUpBy(this, carrySlot);
         return true;
     }
 
