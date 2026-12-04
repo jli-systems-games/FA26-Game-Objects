@@ -3,6 +3,7 @@ using UnityEngine;
 public class BossHealth : MonoBehaviour
 {
     public float bossHealthMax = 20;
+    
     private float bossHealth;
 
     public GameObject lifeBar;
@@ -28,8 +29,11 @@ public class BossHealth : MonoBehaviour
         bossHealth -= 1;
 
         lifeBarScale = bossHealth / bossHealthMax;
+        
         Vector3 scale = lifeBar.transform.localScale;
+        
         scale.x = lifeBarScale;
+
         lifeBar.transform.localScale = scale;
         
 

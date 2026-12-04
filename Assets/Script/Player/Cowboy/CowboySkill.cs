@@ -8,13 +8,25 @@ public class CowboySkill : MonoBehaviour
     private bool isUsingSkill = false;
     private float timer = 0f;
 
+    public float CD = 10f;
+    private float cdTimer = 0f;
+
+    public GameObject cdCover;
+
     void OnEnable()
     {
         bulletRing.SetActive(false);
+        cdTimer = 0f;
     }
 
     void Update()
     {
+        if (cdTimer > 0f)
+        {
+            cdTimer -= Time.deltaTime;
+            return;
+        }
+
         if (Time.timeScale == 0f) return;
 
         if (!isUsingSkill)
@@ -32,7 +44,7 @@ public class CowboySkill : MonoBehaviour
         {
             FireRing();
         }
-        else if (timer >= 0.1f && timer < 0.25f)     // 关掉
+        else if (timer >= 0.1f && timer < 0.25f)
         {
             bulletRing.SetActive(false);
         }
@@ -40,7 +52,7 @@ public class CowboySkill : MonoBehaviour
         {
             FireRing();
         }
-        else if (timer >= 0.35f && timer < 0.5f)     // 关掉
+        else if (timer >= 0.35f && timer < 0.5f)
         {
             bulletRing.SetActive(false);
         }
@@ -48,16 +60,23 @@ public class CowboySkill : MonoBehaviour
         {
             FireRing();
         }
-        else                                         // 最后关掉，恢复普攻
+        else
         {
             bulletRing.SetActive(false);
             isUsingSkill = false;
             PistolAttack.allowAttack = true;
             timer = 0f;
+            cdTimer = CD;
             return;
         }
 
         timer += Time.deltaTime;
+    }
+
+    void LateUpdate()
+    {
+        float scale = Mathf.Max(0f, cdTimer / CD);
+        cdCover.transform.localScale = new Vector3(scale, scale, 1f);
     }
 
     void FireRing()
