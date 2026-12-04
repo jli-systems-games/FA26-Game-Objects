@@ -1,0 +1,235 @@
+using System;
+using UnityEngine;
+
+public sealed class LiminalMechanismController : MonoBehaviour
+{
+    public enum Phase { Dormant, Forming, FreeUpper, Arming, Falling, Settling, FreeLower }
+    public Phase phase;
+    public Camera playerCamera;
+    public CharacterController capsule;
+    public Transform body;
+    public LiminalFloor field;
+    public LiminalWeather weather;
+    public Vector3 birthPoint=new Vector3(0,0,-8), mechanismPoint=new Vector3(0,0,4);
+    public float formationSeconds=4.5f, mechanismHoldSeconds=1.1f, fallSeconds=2.8f, settleSeconds=.65f, speed=2.4f;
+    public float triggerRadius=2.0f;
+    public bool thirdPerson=true, readDeviceInput=true;
+    [Range(0,1)] public float life, mechanismProgress;
+    public bool IsLower { get { return phase==Phase.FreeLower || phase==Phase.Settling; } }
+    public bool ControlsUnlocked { get { return phase==Phase.FreeUpper||phase==Phase.FreeLower; } }
+    Vector2 moveInput,lookInput;
+    bool spaceHeld;
+    float yaw,pitch=8,verticalSpeed,stateTime;
+    Quaternion gravityFrame=Quaternion.identity,fallRotationStart,fallRotationEnd,fallFrameEnd,eyeRotationStart;
+    Vector3 fallStart,fallEnd,eyeStart,eyeEnd,lastFoot;
+    SkinnedMeshRenderer[] skins;
+    Transform[] pieces;
+    Vector3[] piecePositions,pieceScales;
+    Quaternion[] pieceRotations;
+    int supportIndex=-1;
+    GUIStyle textStyle,smallStyle;
+    string failure;
+
+    // Also usable by gamepad adapters and the editor's end-to-end input test.
+    public void SetControlInput(Vector2 move,bool held,Vector2 look)
+    { moveInput=Vector2.ClampMagnitude(move,1);spaceHeld=held;lookInput=look; }
+    void Start()
+    {
+        if(!field||!playerCamera||!capsule||!body){failure="Scene setup incomplete. Use Tools > Liminal Playable > Rebuild Preview Scene.";enabled=false;return;}
+        field.Initialize();
+        skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        var filters=body.GetComponentsInChildren<MeshFilter>(true);
+        pieces=new Transform[skins.Length+filters.Length];int k=0;
+        foreach(var s in skins)pieces[k++]=s.transform;
+        foreach(var f in filters)pieces[k++]=f.transform;
+        piecePositions=new Vector3[pieces.Length];pieceRotations=new Quaternion[pieces.Length];pieceScales=new Vector3[pieces.Length];
+        for(int i=0;i<pieces.Length;i++){piecePositions[i]=pieces[i].localPosition;pieceRotations[i]=pieces[i].localRotation;pieceScales[i]=pieces[i].localScale;}
+        Restart();
+    }
+    public void Restart()
+    {
+        if(!capsule)return;capsule.enabled=false;
+        gravityFrame=Quaternion.identity;yaw=0;pitch=8;verticalSpeed=0;supportIndex=-1;stateTime=0;
+        phase=Phase.Dormant;life=mechanismProgress=0;spaceHeld=false;
+        transform.rotation=Quaternion.identity;
+        birthPoint.y=field.SurfaceAt(birthPoint,false)-.90f;transform.position=birthPoint;
+        field.SetOpening(mechanismPoint,0);field.SetBirthOpening(birthPoint,0);
+        if(weather)weather.SetOtherSide(0);
+        UpdateBody();UpdateCamera(1);
+    }
+    void Update()
+    {
+        if(readDeviceInput)
+        {
+            moveInput=Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")),1);
+            spaceHeld=Input.GetKey(KeyCode.Space);
+            lookInput=Input.GetMouseButton(1)?new Vector2(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y")):Vector2.zero;
+            if(Input.GetKeyDown(KeyCode.V))thirdPerson=!thirdPerson;
+            if(Input.GetKeyDown(KeyCode.R))Restart();
+        }
+        float dt=Mathf.Min(Time.deltaTime,.05f);stateTime+=dt;
+        field.Step(Time.time);
+        if(spaceHeld&&weather)weather.StartAudioFromGesture();
+        if(phase==Phase.Dormant||phase==Phase.Forming)
+        {
+            if(spaceHeld){phase=Phase.Forming;life=Mathf.MoveTowards(life,1,dt/Mathf.Max(.1f,formationSeconds));}
+            Vector3 p=birthPoint;p.y=Mathf.Lerp(field.SurfaceAt(birthPoint,false)-.90f,field.SurfaceAt(birthPoint,false)+.04f,Smooth(life));transform.position=p;
+            field.SetBirthOpening(birthPoint,Mathf.Sin(life*Mathf.PI)*.25f);
+            if(life>=1){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;stateTime=0;}
+        }
+        else if(phase==Phase.FreeUpper||phase==Phase.FreeLower)
+        {
+            yaw+=lookInput.x*2.0f;pitch=Mathf.Clamp(pitch-lookInput.y*2,-55,65);
+            transform.rotation=gravityFrame*Quaternion.Euler(0,yaw,0);
+            Move(dt);
+            if(phase==Phase.FreeUpper&&spaceHeld&&DistanceToMechanism()<=triggerRadius)
+            {phase=Phase.Arming;capsule.enabled=false;mechanismProgress=0;stateTime=0;lastFoot=transform.position;}
+        }
+        else if(phase==Phase.Arming)
+        {
+            mechanismProgress=Mathf.MoveTowards(mechanismProgress,spaceHeld?1:0,dt/Mathf.Max(.1f,mechanismHoldSeconds));
+            field.SetOpening(mechanismPoint,mechanismProgress);
+            Vector3 p=Vector3.Lerp(lastFoot,new Vector3(mechanismPoint.x,lastFoot.y,mechanismPoint.z),Smooth(mechanismProgress));
+            p.y=field.SurfaceAt(mechanismPoint,false)+.04f;transform.position=p;
+            if(mechanismProgress>=1)BeginFall();
+            else if(!spaceHeld&&mechanismProgress<=0){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;}
+        }
+        else if(phase==Phase.Falling)
+        {
+            float p=Mathf.Clamp01(stateTime/Mathf.Max(.1f,fallSeconds));
+            transform.position=Vector3.Lerp(fallStart,fallEnd,Smooth(p));
+            transform.rotation=Quaternion.Slerp(fallRotationStart,fallRotationEnd,Smooth(p));
+            if(weather)weather.SetOtherSide(Mathf.SmoothStep(0,1,Mathf.InverseLerp(.35f,.66f,p)));
+            field.SetOpening(mechanismPoint,p<.65f?1:Mathf.Lerp(1,0,Mathf.InverseLerp(.65f,1,p)));
+            if(p>=1)
+            {
+                gravityFrame=fallFrameEnd;phase=Phase.Settling;stateTime=0;verticalSpeed=-1;supportIndex=-1;
+                transform.position=fallEnd;transform.rotation=fallRotationEnd;
+                // The opposite surface of the original collider field is now underfoot.
+                field.SetOpening(mechanismPoint,0);field.Step(Time.time);
+            }
+        }
+        else if(phase==Phase.Settling)
+        {
+            field.SetOpening(mechanismPoint,0);
+            Vector3 p=transform.position;p.y=field.SurfaceAt(mechanismPoint,true)-.04f;transform.position=p;
+            if(stateTime>=settleSeconds){phase=Phase.FreeLower;capsule.enabled=true;stateTime=0;}
+        }
+        UpdateBody();
+    }
+    void BeginFall()
+    {
+        phase=Phase.Falling;stateTime=0;capsule.enabled=false;
+        fallStart=transform.position;
+        fallEnd=new Vector3(mechanismPoint.x,field.SurfaceAt(mechanismPoint,true)-.04f,mechanismPoint.z);
+        fallRotationStart=transform.rotation;
+        Quaternion flip=Quaternion.AngleAxis(180,transform.right);
+        fallRotationEnd=flip*fallRotationStart;fallFrameEnd=flip*gravityFrame;
+        eyeStart=mechanismPoint+Vector3.up*(fallStart.y+1.40f);
+        eyeEnd=fallEnd+Vector3.down*1.40f;
+        eyeRotationStart=fallRotationStart;
+        pitch=0;
+    }
+    void Move(float dt)
+    {
+        Vector3 up=transform.up;
+        if(supportIndex>=0)capsule.Move(Vector3.up*field.HeightDelta(supportIndex));
+        bool grounded=false;int index=-1;
+        Vector3[] offsets={Vector3.zero,transform.right*.23f,-transform.right*.23f,transform.forward*.23f,-transform.forward*.23f};
+        foreach(var off in offsets)
+        {
+            if(Physics.Raycast(transform.position+up*.14f+off,-up,out RaycastHit h,.43f,1,QueryTriggerInteraction.Ignore))
+            {grounded=true;var tile=h.collider.GetComponent<LiminalTileCollider>();if(tile)index=tile.index;break;}
+        }
+        supportIndex=index;
+        verticalSpeed=grounded?-1:Mathf.Max(-12,verticalSpeed-13*dt);
+        Vector3 direction=transform.right*moveInput.x+transform.forward*moveInput.y;
+        capsule.Move((direction*speed+up*verticalSpeed)*dt);
+        Vector3 p=transform.position;p.x=Mathf.Clamp(p.x,-43,43);p.z=Mathf.Clamp(p.z,-43,43);transform.position=p;
+    }
+    void UpdateBody()
+    {
+        if(!body)return;
+        float s=Smooth(life);
+        body.localScale=new Vector3(1,Mathf.Lerp(.07f,1,s),1);
+        body.localPosition=new Vector3(0,-.10f,0);
+        foreach(var renderer in skins)
+            if(renderer.sharedMesh)for(int i=0;i<renderer.sharedMesh.blendShapeCount;i++)renderer.SetBlendShapeWeight(i,s*100);
+        float motion=Mathf.InverseLerp(.4f,1,life);
+        for(int i=0;i<pieces.Length;i++)
+        {
+            pieces[i].localPosition=piecePositions[i]+Vector3.up*(Mathf.Sin(Time.time*1.7f+i*1.4f)*.013f*motion);
+            pieces[i].localRotation=pieceRotations[i]*Quaternion.Euler(Mathf.Sin(Time.time*1.3f+i)*1.4f*motion,0,Mathf.Cos(Time.time*1.6f+i)*1.7f*motion);
+            pieces[i].localScale=pieceScales[i]*(1+Mathf.Sin(Time.time*1.7f+i)*.012f*motion);
+        }
+    }
+    void LateUpdate()
+    {
+        if(playerCamera&&field)UpdateCamera(Time.deltaTime);
+        if(field&&phase!=Phase.FreeLower&&phase!=Phase.Settling)
+        {
+            var seam=transform.parent.Find("MECHANISM__crossing_at_Z4");
+            var line=seam?seam.GetComponent<LineRenderer>():null;
+            if(line){float y=field.SurfaceAt(mechanismPoint,false)+.18f;line.startWidth=line.endWidth=.07f;
+                line.SetPositions(new[]{new Vector3(mechanismPoint.x-1.5f,y,mechanismPoint.z),new Vector3(mechanismPoint.x,y,mechanismPoint.z),new Vector3(mechanismPoint.x,y,mechanismPoint.z+1.5f)});}
+        }
+    }
+    void UpdateCamera(float dt)
+    {
+        Vector3 up=transform.up,look=transform.position+up*.70f;
+        Vector3 pos=thirdPerson?transform.TransformPoint(new Vector3(2.1f,1.9f,-3.6f)):transform.TransformPoint(new Vector3(0,1.40f,0));
+        Quaternion rot=thirdPerson?Quaternion.LookRotation(look-pos,up):transform.rotation*Quaternion.Euler(pitch,0,0);
+        if(thirdPerson&&(phase==Phase.FreeUpper||phase==Phase.FreeLower)&&Physics.SphereCast(look,.12f,(pos-look).normalized,out RaycastHit h,Vector3.Distance(look,pos),1,QueryTriggerInteraction.Ignore))pos=look+(pos-look).normalized*Mathf.Max(.4f,h.distance-.08f);
+        if(phase==Phase.Arming)
+        {
+            float s=Smooth(mechanismProgress);
+            pos=Vector3.Lerp(pos,new Vector3(mechanismPoint.x,transform.position.y+1.40f,mechanismPoint.z),s);
+            rot=Quaternion.Slerp(rot,transform.rotation,s);
+        }
+        else if(phase==Phase.Falling)
+        {
+            float s=Smooth(Mathf.Clamp01(stateTime/Mathf.Max(.1f,fallSeconds)));
+            pos=Vector3.Lerp(eyeStart,eyeEnd,s);
+            rot=Quaternion.Slerp(eyeRotationStart,Quaternion.AngleAxis(180,fallRotationStart*Vector3.right)*eyeRotationStart,s);
+        }
+        else if(phase==Phase.Settling)
+        {
+            float s=Smooth(Mathf.Clamp01(stateTime/Mathf.Max(.1f,settleSeconds)));
+            pos=Vector3.Lerp(eyeEnd,pos,s);rot=Quaternion.Slerp(fallRotationEnd,rot,s);
+        }
+        playerCamera.transform.SetPositionAndRotation(pos,rot);
+    }
+    public float DistanceToMechanism(){Vector3 d=transform.position-mechanismPoint;d.y=0;return d.magnitude;}
+    static float Smooth(float p){p=Mathf.Clamp01(p);return p*p*(3-2*p);}
+    void OnGUI()
+    {
+        if(textStyle==null){textStyle=new GUIStyle(GUI.skin.label){fontSize=18,alignment=TextAnchor.MiddleCenter};textStyle.normal.textColor=new Color(.85f,.86f,.80f);smallStyle=new GUIStyle(textStyle){fontSize=12};}
+        string title="",hint="";
+        switch(phase)
+        {
+            case Phase.Dormant:case Phase.Forming:title="HOLD SPACE — BECOME A BODY";hint="Release to pause. Your progress stays.";break;
+            case Phase.FreeUpper:title=DistanceToMechanism()<=triggerRadius?"HOLD SPACE — PASS THROUGH":"FOLLOW THE MOVING SEAM";hint="WASD / arrows move · Hold right mouse to look · V change view · R restart";break;
+            case Phase.Arming:title="HOLD SPACE — LET THE FLOOR OPEN";hint="Release to cancel.";break;
+            case Phase.Falling:title="";break;
+            case Phase.Settling:title="";break;
+            case Phase.FreeLower:title="THE SAME FLOOR. THE OTHER SIDE.";hint="You can move again. WASD · Right mouse look · V view · R restart";break;
+        }
+        if(phase==Phase.FreeUpper&&playerCamera)
+        {
+            float distance=DistanceToMechanism();
+            Vector3 target=mechanismPoint;target.y=field.SurfaceAt(target,false)+.45f;
+            Vector3 screen=playerCamera.WorldToScreenPoint(target);
+            string marker="[ CRACK " + distance.ToString("0.0") + " m ]";
+            if(screen.z<=0){screen.x=Screen.width*.5f;screen.y=Screen.height*.72f;marker="TURN AROUND - " + marker;}
+            float x=Mathf.Clamp(screen.x,130,Mathf.Max(130,Screen.width-130));
+            float y=Mathf.Clamp(Screen.height-screen.y,40,Mathf.Max(40,Screen.height-125));
+            GUI.Box(new Rect(x-130,y-18,260,36),GUIContent.none);
+            GUI.Label(new Rect(x-130,y-18,260,36),marker,textStyle);
+            title=distance<=triggerRadius?"HOLD SPACE — OPEN THE CRACK":"WALK TOWARDS THE CRACK MARKER";
+        }
+        if(!string.IsNullOrEmpty(failure))title=failure;
+        GUI.Label(new Rect(0,Screen.height-83,Screen.width,30),title,textStyle);GUI.Label(new Rect(0,Screen.height-52,Screen.width,25),hint,smallStyle);
+        float progress=(phase==Phase.Dormant||phase==Phase.Forming)?life:phase==Phase.Arming?mechanismProgress:-1;
+        if(progress>=0){Color old=GUI.color;GUI.color=new Color(.55f,.66f,.57f,.8f);GUI.DrawTexture(new Rect(Screen.width*.4f,Screen.height-21,Screen.width*.2f*progress,2),Texture2D.whiteTexture);GUI.color=old;}
+    }
+}
