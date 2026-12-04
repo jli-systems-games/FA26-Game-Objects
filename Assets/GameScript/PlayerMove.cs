@@ -3,11 +3,16 @@ using UnityEngine;
 public class PlayerMove : MonoBehaviour
 {
     public float speed;
+
     private Animator animator;
+    private RectTransform rect;
+
+    private bool facingRight = true;
 
     void Start()
     {
         animator = GetComponentInChildren<Animator>();
+        rect = GetComponent<RectTransform>();
     }
 
     void Update()
@@ -35,29 +40,32 @@ public class PlayerMove : MonoBehaviour
             horizontal += 1f;
         }
 
-        Vector3 move = new Vector3(horizontal, vertical, 0);
+        Vector2 move = new Vector2(horizontal, vertical);
 
-        transform.position += move.normalized * speed * Time.deltaTime;
+        rect.anchoredPosition += move.normalized * speed * Time.deltaTime;
 
-        if (vertical > 0)
+        // Remember the player's direction
+        if (horizontal < 0)
         {
-            animator.SetInteger("Direction", 1);
-        }
-        else if (vertical < 0)
-        {
-            animator.SetInteger("Direction", 4);
-        }
-        else if (horizontal < 0)
-        {
-            animator.SetInteger("Direction", 2);
+            facingRight = false;
         }
         else if (horizontal > 0)
         {
-            animator.SetInteger("Direction", 3);
+            facingRight = true;
+        }
+
+        // Play animation
+        if (horizontal == 0 && vertical == 0)
+        {
+            animator.SetInteger("Direction", 0);
+        }
+        else if (facingRight)
+        {
+            animator.SetInteger("Direction", 2);
         }
         else
         {
-            animator.SetInteger("Direction", 0);
+            animator.SetInteger("Direction", 1);
         }
     }
 }
