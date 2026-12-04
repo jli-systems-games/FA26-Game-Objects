@@ -7,6 +7,7 @@ public class AreaText : MonoBehaviour
     public TMP_Text text;
     public Image guidePicture;
 
+    [TextArea(3, 10)]
     public string message;
     public Sprite picture;
 
