@@ -1,0 +1,52 @@
+SCENE ONE — THE CASTING / 混凝土中的苏醒
+
+已经直接放进当前 Unity-Midterm 项目，不需要重新下载。
+打开 Assets/SceneOne_Industrial/Scenes/SceneOne_Awakening.unity。
+如果当前测试场景有未保存内容，请先保存，再双击新场景。
+
+操作：
+1. Play 后先停留约 2 秒，身体仍嵌在混凝土墙中。
+2. 按住 SPACE 约 4.5 秒，身体扭转、从墙里拉出，七条连接体逐渐拉细、依次断开。
+3. 混凝土色逐渐显露粉/黄/绿色颗粒。脱离后出现呼吸与触须运动。
+4. 用 WASD 或方向键移动；按住鼠标右键拖动可转动跟随视角。
+5. 走向通道尽头的第一道门，触发本段结束提示；本原型不会切换到第二场景。
+6. R 重播出生过程。
+Web 中需先点击游戏画面获得键盘焦点。使用 Unity 当前项目已有的 Both 输入设置。
+
+布局：
+01_BRUTALIST_CONCRETE：可编辑的厚墙、平行混凝土巨板、错位通道、墙缝与模板拉杆孔。
+02_SPARSE_FACTORY_SERVICES：少量管道、支架、排水槽。
+03_BIRTH_WALL_AND_SCAR：出生连接点、脱离连接体和留在墙上的痕迹。
+04_LIGHT_SHAFTS：冷色光源与少量暖色工业灯。
+PLAYER__cast_from_concrete：移动控制根物体；身体模型在独立缩放节点下。
+SceneOne__AWAKENING_DIRECTOR：拉伸时长、移动速度和自动演示开关 Auto Preview。
+
+美术方向：
+这是可玩的体块原型，不是完成的工厂场景。按最新参考，采用大尺度混凝土几何，而不是完整科幻金属走廊。
+身体沿用此前生成的非人形模型；变形是压扁/拉伸/旋转，连接体拉细断开，不是混凝土布尔切割或破碎模拟。
+没有音效、体积烟雾、烘焙灯光、完整关卡或 Web 成品构建。
+SceneOne 材质是独立的 ConcreteToChromatic URP Shader，近似沿用目前的粉黄绿颗粒取色方法。
+原来的 Shader Graph、测试材质、主角网格和 A_Body_Of_No_One 场景没有被修改。
+新场景总根物体位于 X=100，便于 Additive 检查时避开原测试场景。
+
+免费资产搭配：
+1. Poly Haven Concrete — 最接近模板痕、竖向污渍的粗混凝土。CC0。
+https://polyhaven.com/a/concrete
+2. Poly Haven Concrete Slab Wall — 适合大墙板与重复板缝。CC0。
+https://polyhaven.com/a/concrete_slab_wall
+建议 Web 原型先选择 1K 或 2K，不必下载 8K。
+3. Worn Sci-Fi Horror Tunnel — 免费；商店标注 Unity 6000.0.61f1 下 URP/HDRP 兼容。
+适合提取支架、管道、灯具，避免直接照搬暗色金属走廊。
+https://assetstore.unity.com/packages/3d/environments/sci-fi/worn-sci-fi-horror-tunnel-409446
+4. Pipes FREE Collection — 10 个管道模块；页面标注 Built-in 兼容、URP 不兼容，需重配材质，作为备选。
+https://assetstore.unity.com/packages/3d/props/industrial/pipes-free-collection-215079
+此前的 Sci-Fi Construction Kit 年代较旧，URP 兼容未确认，不优先。
+月球地形不用于这个工业开场。
+这些是已查询的推荐链接；本次没有购买、下载或导入第三方资产。
+
+检查：
+C# 已使用 Unity 6000.3.22f1 库编译；场景本地对象引用已检查。
+Tools → Scene One → Validate New Scene 可在 Unity 中检查导入、组件引用和 Shader 错误，保持原活动场景不变。
+最终实测范围请看随包 Validation.json / CSharpCompilation.txt。
+
+备份 ZIP 内的 Assets 可以合并到项目 Assets；无需把整个 ZIP 外层目录拖入 Unity。

@@ -1,0 +1,25 @@
+颗粒材质测试：已放入当前 Unity 项目的 Assets/OrganicMaterialTests。
+
+M_Toon_Grain_OriginalColors：保留原红/品红/绿配色，调整色阶和柔化，并加入颗粒。
+M_Toon_Grain_SoftViolet：紫粉/紫/深紫的连续色阶，青色边光，加入同一颗粒。
+二者使用你项目已安装的 Unity Toon Shader，未修改原材质或场景。
+
+测试：在 Unity Project 打开 OrganicMaterialTests，把一种测试材质拖到测试球上。
+建议先用 SoftViolet；要恢复则把 M_Toon_Artificial 拖回物体。
+颗粒是附着在物体 UV 上的静态表面纹理，不是整个画面的动态胶片噪点。
+没有添加凹凸贴图，也不会产生几何凹凸。
+纹理 512x512，开启 mipmaps，关闭有损压缩保留小颗粒。拉远时颗粒会逐渐柔化。
+如果觉得颗粒太细，先将材质 Tiling X/Y 从 1 改成 0.5；反之改成 2。
+贴图明暗会让整体颜色稍微变暗，这是乘色纹理的正常效果。
+
+参数起点（不是通用最佳值）：
+Base Color Step = 0.62
+Base Shading Feather = 0.35
+Shading Color Step = 0.30
+1st/2nd Shading Feather = 0.30
+Apply to 1st Shading Map = ON
+Apply to 2nd Shading Map = ON
+关闭材质内置的额外固定灯光方向，让场景主光决定亮暗位置。
+
+已验证纹理格式、材质属性与 GUID 引用；未执行 Unity 实时画面检查。
+使用原项目中的 Toon Shader 引用；复制到不含此 Shader 的项目可能显示粉色。
