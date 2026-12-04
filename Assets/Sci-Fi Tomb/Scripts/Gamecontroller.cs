@@ -27,7 +27,8 @@ public class Gamecontroller : MonoBehaviour
 
     private bool isMovingOneTile;
     private int targetTileIndex;
-    private int pathRequestFrame;
+    private Vector3 targetWorldPosition;
+    private float stepMoveSpeed = 4f;
 
     void ButtonClick()
     {
@@ -49,21 +50,24 @@ public class Gamecontroller : MonoBehaviour
 
     public void MoveMonkey1Step()
     {
-        if (ChessBoard == null || ChessBoard.Count == 0 || MonkeyAgent == null || !MonkeyAgent.isOnNavMesh)
+        if (ChessBoard == null || ChessBoard.Count == 0 || Monkey == null)
         {
-            StopOnRouteError("猴子不在 NavMesh 上，无法移动。");
+            StopOnRouteError("Route blocked: the Monkey or grid route is missing.");
             return;
         }
 
         targetTileIndex = (currentPosition + 1) % ChessBoard.Count;
         currentChessBoard = ChessBoard[targetTileIndex];
-        if (currentChessBoard == null || !MonkeyAgent.SetDestination(currentChessBoard.transform.position))
+        if (currentChessBoard == null)
         {
-            StopOnRouteError("无法设置下一格的移动目标。");
+            StopOnRouteError("Route blocked: the next grid tile is missing.");
             return;
         }
 
-        pathRequestFrame = Time.frameCount;
+        // ChessBoard is the ordered list of black-and-white route squares. Move only
+        // between consecutive tile centers, so tan floor tiles can never become a target.
+        Vector3 tilePosition = currentChessBoard.transform.position;
+        targetWorldPosition = new Vector3(tilePosition.x, Monkey.transform.position.y, tilePosition.z);
         isMovingOneTile = true;
     }
 
@@ -71,36 +75,56 @@ public class Gamecontroller : MonoBehaviour
     {
         stepsleft = 0;
         isMovingOneTile = false;
-        if (MonkeyAgent != null && MonkeyAgent.isOnNavMesh) MonkeyAgent.ResetPath();
         if (Text != null) Text.SetText(message);
         Debug.LogError(message);
     }
 
     private void UpdateStepMovement()
     {
-        if (!isMovingOneTile || MonkeyAgent == null) return;
-        if (Time.frameCount <= pathRequestFrame || MonkeyAgent.pathPending) return;
+        if (!isMovingOneTile || Monkey == null) return;
 
-        if (MonkeyAgent.remainingDistance <= Mathf.Max(MonkeyAgent.stoppingDistance + 0.1f, 0.15f)
-            && MonkeyAgent.velocity.sqrMagnitude <= 0.04f)
+        Monkey.transform.position = Vector3.MoveTowards(
+            Monkey.transform.position,
+            targetWorldPosition,
+            stepMoveSpeed * Time.deltaTime);
+
+        if ((Monkey.transform.position - targetWorldPosition).sqrMagnitude <= 0.0001f)
         {
+            Monkey.transform.position = targetWorldPosition;
             currentPosition = targetTileIndex;
             stepsleft = Mathf.Max(0, stepsleft - 1);
             isMovingOneTile = false;
-            if (Text != null) Text.SetText("骰子: " + DiceRoll + "  剩余步数: " + stepsleft);
-            return;
-        }
-
-        if (!MonkeyAgent.hasPath || MonkeyAgent.pathStatus != NavMeshPathStatus.PathComplete)
-        {
-            StopOnRouteError("路线有缺口：第 " + currentPosition + " 格无法连到第 " + targetTileIndex + " 格。");
+            if (Text != null) Text.SetText("Dice: " + DiceRoll + "  Steps left: " + stepsleft);
         }
     }
 
     void Start()
     {
         MonkeyAgent = Monkey.GetComponent<NavMeshAgent>();
-        MonkeyAgent.autoBraking = true;
+        if (MonkeyAgent != null)
+        {
+            // The dice game moves the Monkey through explicit grid centers, not by free navigation.
+            Rigidbody monkeyBody = Monkey.GetComponent<Rigidbody>();
+            if (monkeyBody != null)
+            {
+                monkeyBody.isKinematic = true;
+                monkeyBody.useGravity = false;
+            }
+            stepMoveSpeed = Mathf.Max(0.1f, MonkeyAgent.speed);
+            MonkeyAgent.enabled = false;
+        }
+
+        if (Monkey != null && ChessBoard != null && ChessBoard.Count > 0)
+        {
+            currentPosition = ((currentPosition % ChessBoard.Count) + ChessBoard.Count) % ChessBoard.Count;
+            GameObject startTile = ChessBoard[currentPosition];
+            if (startTile != null)
+            {
+                Vector3 start = startTile.transform.position;
+                Monkey.transform.position = new Vector3(start.x, Monkey.transform.position.y, start.z);
+                currentChessBoard = startTile;
+            }
+        }
         DeterministicDice = Dice.GetComponent<DeterministicDice>();
         Button btn = Button.GetComponent<Button>();
         btn.onClick.AddListener(ButtonClick);
