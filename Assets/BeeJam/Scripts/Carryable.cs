@@ -6,7 +6,6 @@ public class Carryable : MonoBehaviour
 
     Transform target;
     BeeCarrier owner;
-    bool paused = false;
 
     public bool IsCarried()
     {
@@ -19,10 +18,6 @@ public class Carryable : MonoBehaviour
         target = slot;
     }
 
-    public void Pause(bool p)
-    {
-        paused = p;
-    }
     public void Consume()
     {
         if (owner != null) owner.Clear();
@@ -31,7 +26,7 @@ public class Carryable : MonoBehaviour
 
     void Update()
     {
-        if (target == null || paused) return;
+        if (target == null) return;
         transform.position = Vector3.Lerp(transform.position, target.position, followSpeed * Time.deltaTime);
     }
 

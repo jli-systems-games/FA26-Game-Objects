@@ -6,12 +6,14 @@ public class Interactable : MonoBehaviour
     [SerializeField] GameObject questionMark;
     [SerializeField] GameObject checkMark;
     [SerializeField] GameObject promptE;
-    
-    // fiest time press E & every time press E
+    [SerializeField] bool focusOnlyOnce = false;   // 勾：长按只会生效一次
+    // press E first time: discover
     public UnityEvent onDiscovered;
-    public UnityEvent onInteract;
+    // press E for a long time: focus
+    public UnityEvent onFocus;
 
     bool isDiscovered = false;
+    bool hasFocused = false;
 
     void Start()
     {
@@ -25,6 +27,11 @@ public class Interactable : MonoBehaviour
         if (promptE != null) promptE.SetActive(show);
     }
 
+    public void SetPromptScale(float s)
+    {
+        if (promptE != null) promptE.transform.localScale = new Vector3(s, s, 1f);
+    }
+
     public void Interact()
     {
         if (isDiscovered == false)
@@ -34,6 +41,12 @@ public class Interactable : MonoBehaviour
             if (checkMark != null) checkMark.SetActive(true);
             onDiscovered.Invoke();
         }
-        onInteract.Invoke();
+    }
+
+    public void Focus()
+    {
+        if (focusOnlyOnce && hasFocused) return;
+        hasFocused = true;
+        onFocus.Invoke();
     }
 }

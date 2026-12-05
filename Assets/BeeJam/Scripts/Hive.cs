@@ -3,16 +3,18 @@ using UnityEngine.Events;
 
 public class Hive : MonoBehaviour
 {
+    [SerializeField] ItemReceiver plantingSpot;
+
     public UnityEvent onEnterReady;
     public UnityEvent onEnterTooEarly;
 
-    bool entered;
+    bool entered = false;
 
     public void TryEnter()
     {
         if (entered) return;
 
-        if (PlantingSpot.HasPlanted)
+        if (plantingSpot.done)
         {
             entered = true;
             onEnterReady.Invoke();
