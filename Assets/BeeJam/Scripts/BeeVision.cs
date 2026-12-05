@@ -3,17 +3,16 @@ using UnityEngine.InputSystem;
 
 public class BeeVision : MonoBehaviour
 {
-    public static bool IsOn { get; private set; }
+    public static bool IsOn = false;
 
     void Awake()
     {
         IsOn = false;
     }
-
+    
     void Update()
     {
-        var kb = Keyboard.current;
-        if (kb != null && kb.qKey.wasPressedThisFrame)
+        if (Keyboard.current.qKey.wasPressedThisFrame)
         {
             IsOn = !IsOn;
         }

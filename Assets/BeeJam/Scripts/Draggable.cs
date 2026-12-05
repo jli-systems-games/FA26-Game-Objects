@@ -1,15 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Collider2D))]
 public class Draggable : MonoBehaviour
 {
-    [SerializeField] bool onlyWhenCarried = true;
+    // the slot that drag the object to
+    [SerializeField] DropSlot slot;
 
     Collider2D col;
     Carryable carryable;
-    bool dragging;
-    Vector3 grabOffset;
+    bool dragging = false;
 
     void Awake()
     {
@@ -19,46 +18,27 @@ public class Draggable : MonoBehaviour
 
     void Update()
     {
-        var mouse = Mouse.current;
-        if (mouse == null) return;
-        Vector3 mouseWorld = MouseWorld(mouse);
+        // the mouse position = the world position
+        Vector3 mouse = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouse.z = 0f;
 
-        if (!dragging && mouse.leftButton.wasPressedThisFrame)
+        // if left mouse pressed & carried & the mouse is on the object, then start dragging
+        if (Mouse.current.leftButton.wasPressedThisFrame && carryable.IsCarried() && col.OverlapPoint(mouse))
         {
-            bool allowed = !onlyWhenCarried || (carryable != null && carryable.IsCarried);
-            if (allowed && col.OverlapPoint(mouseWorld))
-            {
-                dragging = true;
-                grabOffset = transform.position - mouseWorld;
-                if (carryable) carryable.Pause(true);
-            }
+            dragging = true;
+            carryable.Pause(true);
         }
 
         if (dragging)
         {
-            transform.position = mouseWorld + grabOffset;
-            if (mouse.leftButton.wasReleasedThisFrame)
+            transform.position = mouse;
+
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
             {
                 dragging = false;
-                TryDrop();
+                bool accepted = slot.TryAccept(this);
+                if (accepted == false) carryable.Pause(false);
             }
         }
-    }
-
-    void TryDrop()
-    {
-        foreach (var slot in FindObjectsByType<DropSlot>(FindObjectsSortMode.None))
-        {
-            if (slot.TryAccept(this)) return;
-        }
-
-        if (carryable) carryable.Pause(false);
-    }
-
-    static Vector3 MouseWorld(Mouse mouse)
-    {
-        Vector3 p = Camera.main.ScreenToWorldPoint(mouse.position.ReadValue());
-        p.z = 0f;
-        return p;
     }
 }

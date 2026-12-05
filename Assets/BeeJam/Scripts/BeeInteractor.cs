@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class BeeInteractor : MonoBehaviour
 {
-    [SerializeField] float interactRadius = 1.2f;
+    [SerializeField] float interactRadius = 1.6f;
 
     Interactable current;
 
@@ -11,16 +11,16 @@ public class BeeInteractor : MonoBehaviour
     {
         Interactable nearest = FindNearest();
 
-
+        // if the nearest interactable object changed, 
+        // close the old one and open the new one
         if (nearest != current)
         {
-            if (current) current.ShowPrompt(false);
+            if (current != null) current.ShowPrompt(false);
             current = nearest;
-            if (current) current.ShowPrompt(true);
+            if (current != null) current.ShowPrompt(true);
         }
 
-        var kb = Keyboard.current;
-        if (current && kb != null && kb.eKey.wasPressedThisFrame)
+        if (current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             current.Interact();
         }
@@ -30,27 +30,20 @@ public class BeeInteractor : MonoBehaviour
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, interactRadius);
         Interactable best = null;
-        float bestDist = float.MaxValue;
+        float bestDistance = 9999f;
 
-        foreach (var hit in hits)
+        foreach (Collider2D hit in hits)
         {
-            var it = hit.GetComponentInParent<Interactable>();
+            Interactable it = hit.GetComponentInParent<Interactable>();
             if (it == null) continue;
 
             float d = Vector2.Distance(transform.position, it.transform.position);
-            if (d < bestDist)
+            if (d < bestDistance)
             {
-                bestDist = d;
+                bestDistance = d;
                 best = it;
             }
         }
         return best;
-    }
-
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, interactRadius);
     }
 }

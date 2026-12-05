@@ -6,31 +6,32 @@ public class Interactable : MonoBehaviour
     [SerializeField] GameObject questionMark;
     [SerializeField] GameObject checkMark;
     [SerializeField] GameObject promptE;
-
+    
+    // fiest time press E & every time press E
     public UnityEvent onDiscovered;
     public UnityEvent onInteract;
 
-    public bool IsDiscovered { get; private set; }
+    bool isDiscovered = false;
 
     void Start()
     {
-        if (questionMark) questionMark.SetActive(true);
-        if (checkMark) checkMark.SetActive(false);
-        if (promptE) promptE.SetActive(false);
+        if (questionMark != null) questionMark.SetActive(true);
+        if (checkMark != null) checkMark.SetActive(false);
+        if (promptE != null) promptE.SetActive(false);
     }
 
     public void ShowPrompt(bool show)
     {
-        if (promptE) promptE.SetActive(show);
+        if (promptE != null) promptE.SetActive(show);
     }
 
     public void Interact()
     {
-        if (!IsDiscovered)
+        if (isDiscovered == false)
         {
-            IsDiscovered = true;
-            if (questionMark) questionMark.SetActive(false);
-            if (checkMark) checkMark.SetActive(true);
+            isDiscovered = true;
+            if (questionMark != null) questionMark.SetActive(false);
+            if (checkMark != null) checkMark.SetActive(true);
             onDiscovered.Invoke();
         }
         onInteract.Invoke();

@@ -1,10 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D))]
 public class BeeMovement : MonoBehaviour
 {
-    [SerializeField] float maxSpeed = 5f;
+    [SerializeField] float maxSpeed = 6f;
     [SerializeField] float acceleration = 30f;
     [SerializeField] float deceleration = 20f;
 
@@ -20,29 +19,29 @@ public class BeeMovement : MonoBehaviour
 
     void Update()
     {
-        var kb = Keyboard.current;
-        if (kb == null) return;
+        Keyboard kb = Keyboard.current;
+        float x = 0f;
+        float y = 0f;
+        if (kb.aKey.isPressed) x = x - 1f;
+        if (kb.dKey.isPressed) x = x + 1f;
+        if (kb.sKey.isPressed) y = y - 1f;
+        if (kb.wKey.isPressed) y = y + 1f;
 
-        float x = 0f, y = 0f;
-        if (kb.aKey.isPressed) x -= 1f;
-        if (kb.dKey.isPressed) x += 1f;
-        if (kb.sKey.isPressed) y -= 1f;
-        if (kb.wKey.isPressed) y += 1f;
-
+        // normalize the speed of diagonal movement
         input = new Vector2(x, y).normalized;
+
         if (x < 0) sr.flipX = true;
-        else if (x > 0) sr.flipX = false;
+        if (x > 0) sr.flipX = false;
     }
 
     void FixedUpdate()
     {
         Vector2 targetVelocity = input * maxSpeed;
-        float rate = (input == Vector2.zero) ? deceleration : acceleration;
+        
+        float rate;
+        if (input == Vector2.zero) rate = deceleration;
+        else rate = acceleration;
 
-        rb.linearVelocity = Vector2.MoveTowards(
-            rb.linearVelocity,
-            targetVelocity,
-            rate * Time.fixedDeltaTime
-        );
+        rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, targetVelocity, rate * Time.fixedDeltaTime);
     }
 }

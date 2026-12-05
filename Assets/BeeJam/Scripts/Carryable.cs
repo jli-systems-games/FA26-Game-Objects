@@ -1,15 +1,17 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Collider2D))]
 public class Carryable : MonoBehaviour
 {
     [SerializeField] float followSpeed = 10f;
 
     Transform target;
     BeeCarrier owner;
-    bool paused;
+    bool paused = false;
 
-    public bool IsCarried => target != null;
+    public bool IsCarried()
+    {
+        return target != null;
+    }
 
     public void PickedUpBy(BeeCarrier carrier, Transform slot)
     {
@@ -17,13 +19,13 @@ public class Carryable : MonoBehaviour
         target = slot;
     }
 
-    public void Pause(bool p) { paused = p; }
-
+    public void Pause(bool p)
+    {
+        paused = p;
+    }
     public void Consume()
     {
         if (owner != null) owner.Clear();
-        owner = null;
-        target = null;
         gameObject.SetActive(false);
     }
 
@@ -35,8 +37,8 @@ public class Carryable : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (IsCarried) return;
-        var carrier = other.GetComponentInParent<BeeCarrier>();
+        if (IsCarried()) return;
+        BeeCarrier carrier = other.GetComponentInParent<BeeCarrier>();
         if (carrier != null) carrier.TryPickUp(this);
     }
 }

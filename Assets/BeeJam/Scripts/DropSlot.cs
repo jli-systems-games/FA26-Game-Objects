@@ -3,30 +3,22 @@ using UnityEngine.Events;
 
 public class DropSlot : MonoBehaviour
 {
-    [SerializeField] Draggable acceptedItem;
-    [SerializeField] float acceptRadius = 0.6f;
+    [SerializeField] float acceptRadius = 0.8f;
     public UnityEvent onAccepted;
 
-    bool filled;
+    bool filled = false;
 
     public bool TryAccept(Draggable item)
     {
-        if (filled || item != acceptedItem) return false;
-        if (Vector2.Distance(item.transform.position, transform.position) > acceptRadius) return false;
+        if (filled) return false;
+
+        float distance = Vector2.Distance(item.transform.position, transform.position);
+        // if the item too far, cannot accept it
+        if (distance > acceptRadius) return false;
 
         filled = true;
-        var c = item.GetComponent<Carryable>();
-        if (c) c.Consume();
-        else item.gameObject.SetActive(false);
-
+        item.GetComponent<Carryable>().Consume();
         onAccepted.Invoke();
         return true;
-    }
-
-
-    void OnDrawGizmos()
-    {
-        Gizmos.color = new Color(0.53f, 0.46f, 0.6f);
-        Gizmos.DrawWireSphere(transform.position, acceptRadius);
     }
 }

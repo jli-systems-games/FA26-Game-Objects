@@ -7,9 +7,9 @@ public class PlantingSpot : MonoBehaviour
     [SerializeField] Carryable seed;
 
     public UnityEvent onPlanted;
-    public UnityEvent onNoSeed;  
+    public UnityEvent onNoSeed;
 
-    public static bool HasPlanted { get; private set; }
+    public static bool HasPlanted = false;
 
     void Awake()
     {
@@ -20,7 +20,7 @@ public class PlantingSpot : MonoBehaviour
     {
         if (HasPlanted) return;
 
-        if (carrier.Current == seed)
+        if (carrier.current == seed)
         {
             seed.Consume();
             HasPlanted = true;

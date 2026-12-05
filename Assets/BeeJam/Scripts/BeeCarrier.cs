@@ -4,21 +4,19 @@ public class BeeCarrier : MonoBehaviour
 {
     [SerializeField] Transform carrySlot;
 
-    public Carryable Current { get; private set; }
+    public Carryable current;
 
     public bool TryPickUp(Carryable item)
     {
-        if (Current != null) return false;
-        Current = item;
+        // if bee already carry something, cannot pick up another one
+        if (current != null) return false;
+        current = item;
         item.PickedUpBy(this, carrySlot);
         return true;
     }
 
-
     public void Clear()
     {
-        Current = null;
+        current = null;
     }
-
-    public Transform CarrySlot => carrySlot;
 }
