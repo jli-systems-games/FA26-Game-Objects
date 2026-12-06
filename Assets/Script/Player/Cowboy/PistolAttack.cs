@@ -17,6 +17,10 @@ public class PistolAttack : MonoBehaviour
     
     public static bool allowAttack = true;
 
+    public Transform rotatePivot;
+    public Vector3 attackAngles;
+
+
     void OnEnable()
     {
         controller = GetComponentInParent<CharacterController>();
@@ -27,12 +31,13 @@ public class PistolAttack : MonoBehaviour
 
     void Update()
     {
-
+        if (Time.timeScale == 0f) return;// Pause
         if (isAttacking)
         {
             CowboyAttackAction();
             return;
         }
+
         if (!allowAttack) return;
 
         Keyboard keyboard = Keyboard.current;
@@ -40,10 +45,10 @@ public class PistolAttack : MonoBehaviour
 
         Vector3 direction = Vector3.zero;
 
-        if (keyboard.iKey.isPressed) direction.z += 1;  // 上
-        if (keyboard.kKey.isPressed) direction.z -= 1;  // 下
-        if (keyboard.jKey.isPressed) direction.x -= 1;  // 左
-        if (keyboard.lKey.isPressed) direction.x += 1;  // 右
+        if (keyboard.iKey.isPressed) direction.z += 1;  // Up
+        if (keyboard.kKey.isPressed) direction.z -= 1;  // Down
+        if (keyboard.jKey.isPressed) direction.x -= 1;  // Left
+        if (keyboard.lKey.isPressed) direction.x += 1;  // Right
 
         if (direction == Vector3.zero) return;
 
@@ -64,6 +69,17 @@ public class PistolAttack : MonoBehaviour
     void CowboyAttackAction()
     {
         timer += Time.deltaTime;
+
+        float swingRate;
+
+        if (timer < prepareTime)
+            swingRate = timer / prepareTime;
+        else
+            swingRate = Mathf.InverseLerp(prepareTime + fireTime + recoveryTime, prepareTime, timer);
+
+        rotatePivot.localRotation = Quaternion.Euler(attackAngles * swingRate);
+
+
 
         if (timer < prepareTime) return;
 
@@ -88,5 +104,8 @@ public class PistolAttack : MonoBehaviour
             movementLocked = false;
         }
     }
+
+
+
 
 }

@@ -8,6 +8,16 @@ public class GuardSkill : MonoBehaviour
 
     private float timer;
 
+    public float CD = 10f;
+    private float cdTimer = 0f;
+
+    public GameObject cdCover;
+
+    void OnEnable()
+    {
+        cdTimer = 0f;
+    }
+
     void Start()
     {
         shieldModel.SetActive(false);
@@ -18,7 +28,10 @@ public class GuardSkill : MonoBehaviour
     {
         if (Time.timeScale == 0f) return;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (cdTimer > 0f)
+            cdTimer -= Time.deltaTime;
+
+        if (cdTimer <= 0f && !shieldModel.activeSelf && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             CharacterHealth.invincibleTime += 1f;
             PistolAttack.allowAttack = false;
@@ -29,6 +42,7 @@ public class GuardSkill : MonoBehaviour
         {
             PistolAttack.allowAttack = true;
             shieldModel.SetActive(false);
+            cdTimer = CD;
         }
 
         if (shockwave.activeSelf)
@@ -40,7 +54,13 @@ public class GuardSkill : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter(Collider other)
+    void LateUpdate()
+    {
+        float scale = Mathf.Max(0f, cdTimer / CD);
+        cdCover.transform.localScale = new Vector3(scale, scale, 1f);
+    }
+
+    void OnTriggerStay(Collider other)
     {
         if (!other.CompareTag("EnemyAttack")) return;
         if (CharacterHealth.invincibleTime <= 0f) return;
