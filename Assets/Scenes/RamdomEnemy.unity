@@ -392,11 +392,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9360b5b2d54979d488e58ca1a5874202, type: 3}
   m_PrefabInstance: {fileID: 1209882337}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &39986721 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1913803574}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &40713488 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 179c006eacc39d2429d95e9ef293679b, type: 3}
@@ -736,6 +731,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -1515,6 +1514,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -1990,6 +1993,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -2285,11 +2292,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 94405134}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!4 &94646700 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 116475763}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &96723004
 GameObject:
   m_ObjectHideFlags: 0
@@ -2839,6 +2841,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -3063,63 +3069,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 115437261}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &116475763
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3.397583
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1.9247742
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &117320512
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3723,6 +3672,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -4257,11 +4210,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 175480521}
   m_CullTransparentMesh: 1
---- !u!4 &182090993 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 883257074}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &182788535
 GameObject:
   m_ObjectHideFlags: 0
@@ -4515,16 +4463,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2e4b0873a35b3e941a9347ce3c0c0a15, type: 3}
   m_PrefabInstance: {fileID: 1087418520}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &187137488 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 976394594}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &188785094 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1131285130}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &189743452
 GameObject:
   m_ObjectHideFlags: 0
@@ -4710,6 +4648,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -4916,11 +4858,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1174113432}
   m_SourcePrefab: {fileID: 100100000, guid: c010cf9cecba4de489c799a58313330c, type: 3}
---- !u!4 &210730227 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 712760714}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &212521068 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3898105971428281162, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
@@ -5217,11 +5154,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3898105971428281162, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
   m_PrefabInstance: {fileID: 1396061061}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &220943373 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1451425809}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &221303427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5374,63 +5306,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 223800834}
   m_CullTransparentMesh: 1
---- !u!1001 &225392384
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 82.20001
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -3.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (5)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &228721273
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5569,6 +5444,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -5866,6 +5745,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -6066,11 +5949,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 246022739}
   m_CullTransparentMesh: 1
---- !u!4 &247934510 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1570172946}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &256192381 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1393683204610785821, guid: c70516bc1cc7eb141bc2cb5fa2934b1d, type: 3}
@@ -6148,6 +6026,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -6606,6 +6488,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -6727,6 +6613,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -7435,6 +7325,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -7525,6 +7419,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -7862,6 +7760,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -7884,11 +7786,6 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ca9341fec3c7b0242b6fc566548681f5, type: 3}
   m_PrefabInstance: {fileID: 1887018322}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &352510386 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 728193227}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &355082819
 GameObject:
@@ -8377,6 +8274,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -9407,6 +9308,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -9809,63 +9714,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3898105971428281162, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
   m_PrefabInstance: {fileID: 459422333}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &443685005
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 36.100006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.6000061
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (17)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &444540583
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10068,6 +9916,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -10109,27 +9961,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 94646700}
-  - {fileID: 39986721}
-  - {fileID: 500882799}
-  - {fileID: 352510386}
-  - {fileID: 210730227}
-  - {fileID: 188785094}
-  - {fileID: 247934510}
-  - {fileID: 1684479618}
-  - {fileID: 1348517166}
-  - {fileID: 1645998401}
-  - {fileID: 1522800998}
-  - {fileID: 1367528904}
-  - {fileID: 1163772686}
-  - {fileID: 655611277}
-  - {fileID: 220943373}
-  - {fileID: 882573471}
-  - {fileID: 182090993}
-  - {fileID: 1680322974}
-  - {fileID: 1256723186}
-  - {fileID: 187137488}
+  m_Children: []
   m_Father: {fileID: 76054784}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &451195271 stripped
@@ -10427,6 +10259,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -11018,11 +10854,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 500359796}
   m_CullTransparentMesh: 1
---- !u!4 &500882799 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1100688341}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &506027248 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5a9b42a6e6e938a4f9a307dddef4c236, type: 3}
@@ -11126,6 +10957,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -11488,6 +11323,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -13159,6 +12998,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -13886,6 +13729,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -14399,11 +14246,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69eb13444ce0cc94c834f2b4da393425, type: 3}
---- !u!4 &655611277 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1448336869}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &657247817
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14420,6 +14262,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 41.61
@@ -14823,63 +14669,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0073835915, y: 0.008025836, z: 0.1}
   m_Center: {x: 0.0009157937, y: -0.0011269869, z: 0.0027630583}
---- !u!1001 &691344643
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 43.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (13)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1 &693164680
 GameObject:
   m_ObjectHideFlags: 0
@@ -14992,6 +14781,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -15251,63 +15044,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3898105971428281162, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
   m_PrefabInstance: {fileID: 1931196624}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &712760714
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 32.200012
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.199997
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (2)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!4 &713969520 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7204775778148951701, guid: f4c3718cc746bab47ab7451776577675, type: 3}
@@ -15536,6 +15272,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -15765,6 +15505,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -15783,63 +15527,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3898105971428281162, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
   m_PrefabInstance: {fileID: 288467527}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &728193227
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 10.589996
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.4400024
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (11)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1 &729562153
 GameObject:
   m_ObjectHideFlags: 0
@@ -16543,6 +16230,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -16742,6 +16433,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -16938,6 +16633,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -17033,6 +16732,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -17128,6 +16831,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -17984,6 +17691,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -18179,6 +17890,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -18269,6 +17984,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -18421,6 +18140,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -18511,6 +18234,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -18524,68 +18251,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
---- !u!4 &882573471 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 443685005}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &883257074
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 22.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -4.600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (8)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!4 &887636341 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2121300355597503504, guid: 21254afac69d12840a79684fcc921431, type: 3}
@@ -18935,6 +18600,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -19020,6 +18689,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -19688,6 +19361,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -19839,6 +19516,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -20098,6 +19779,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -20675,63 +20360,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4a2abf0f475551d42838686b17ceaf5b, type: 3}
   m_PrefabInstance: {fileID: 454881962}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &976394594
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.199997
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (19)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &977525791
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21237,6 +20865,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 37.996918
@@ -21649,6 +21281,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -21802,63 +21438,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1014595974}
   m_CullTransparentMesh: 1
---- !u!1001 &1015940724
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 8.700012
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -4.600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (9)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1 &1016052944
 GameObject:
   m_ObjectHideFlags: 0
@@ -22580,6 +22159,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -22768,6 +22351,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -22858,6 +22445,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -22887,6 +22478,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 88.79
@@ -23231,6 +22826,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 99.52548
@@ -23663,63 +23262,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 69eb13444ce0cc94c834f2b4da393425, type: 3}
   m_PrefabInstance: {fileID: 652960756}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1100688341
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 13.690002
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -4.3600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &1102028388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24084,6 +23626,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -24407,125 +23953,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c70516bc1cc7eb141bc2cb5fa2934b1d, type: 3}
---- !u!1001 &1131285130
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 29.100006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.6000061
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (12)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!4 &1134261063 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6568918761806315110, guid: 03c10a64d61551546a0e44e101eb2d45, type: 3}
   m_PrefabInstance: {fileID: 2686902756663264577}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1134703853
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 79.100006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.300003
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (15)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &1136434422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24598,6 +24030,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -24683,6 +24119,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -25029,6 +24469,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -25075,7 +24519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d5d232bc0bcb8d4db2adac52d31c258, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainCharacter
-  speed: 10
+  speed: 16
 --- !u!143 &1153088466
 CharacterController:
   m_ObjectHideFlags: 0
@@ -25461,6 +24905,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -25543,11 +24991,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 446152a4c83d7ee4aa8824c7dec24cce, type: 3}
---- !u!4 &1163772686 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1235151651}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1164046864
 GameObject:
   m_ObjectHideFlags: 0
@@ -25712,63 +25155,6 @@ MonoBehaviour:
   cowboyPack: {fileID: 1156787369}
   roninPack: {fileID: 1865546316}
   guardPack: {fileID: 1781590982}
---- !u!1001 &1167818685
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 60.899994
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 4.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (14)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &1169195289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25841,6 +25227,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -26641,6 +26031,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -27084,6 +26478,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -27133,63 +26531,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ca9341fec3c7b0242b6fc566548681f5, type: 3}
   m_PrefabInstance: {fileID: 951489082}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1235151651
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 97.600006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.100006
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (6)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!4 &1235706245 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7204775778148951701, guid: f4c3718cc746bab47ab7451776577675, type: 3}
@@ -27426,6 +26767,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -27543,6 +26888,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -27618,11 +26967,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18d86726728885648a4133735ea0be5e, type: 3}
---- !u!4 &1256723186 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1015940724}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1256967699
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28919,6 +28263,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -29110,11 +28458,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 21254afac69d12840a79684fcc921431, type: 3}
---- !u!4 &1348517166 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 2070037470}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1348993592
 GameObject:
   m_ObjectHideFlags: 0
@@ -29370,11 +28713,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 91d14e6e3eb707442b9dfaf26a77ad2c, type: 3}
   m_PrefabInstance: {fileID: 1366583693}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1367528904 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1134703853}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1368655478 stripped
 Transform:
@@ -30045,6 +29383,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -30248,6 +29590,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -30880,6 +30226,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -31094,120 +30444,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca9341fec3c7b0242b6fc566548681f5, type: 3}
---- !u!1001 &1448336869
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 94.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 1.699997
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (16)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
---- !u!1001 &1451425809
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 39.200012
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -6.199997
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (7)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &1455391219
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31539,6 +30775,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -31680,6 +30920,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 69.3
@@ -32649,6 +31893,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -32987,11 +32235,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 477b560d5b4b93c428932152bc191e41, type: 3}
   m_PrefabInstance: {fileID: 1791323032}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1522800998 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 225392384}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1525523366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33131,6 +32374,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -33253,6 +32500,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -33338,6 +32589,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -33951,63 +33206,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: af18a657bc67b3b44be6feee03716099, type: 3}
   m_PrefabInstance: {fileID: 1035818653}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1570172946
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 46.399994
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -3.699997
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (3)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &1573585591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34543,6 +33741,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -35879,11 +35081,6 @@ Transform:
   - {fileID: 351896176}
   m_Father: {fileID: 47285400}
   m_LocalEulerAnglesHint: {x: 400.323, y: 90, z: -90}
---- !u!4 &1645998401 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1167818685}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1649176160
 GameObject:
   m_ObjectHideFlags: 0
@@ -36225,11 +35422,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
   m_PrefabInstance: {fileID: 1063362355}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1680322974 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 1823317923}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1681709898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36420,6 +35612,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 57.183044
@@ -36666,11 +35862,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1683984865}
   m_CullTransparentMesh: 1
---- !u!4 &1684479618 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-  m_PrefabInstance: {fileID: 691344643}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1693538286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36743,6 +35934,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -36828,6 +36023,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -37093,6 +36292,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -37693,6 +36896,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -38768,6 +37975,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 7445953542131174459, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1153088468}
     - target: {fileID: 7852125175805757948, guid: 33d3e6396d666bf41aa5bf350be67908, type: 3}
       propertyPath: m_LocalPosition.x
       value: 83.89465
@@ -39119,8 +38330,8 @@ MonoBehaviour:
   gunPivot: {fileID: 133458853}
   bulletTrail: {fileID: 610132950}
   prepareTime: 0.3
-  fireTime: 0.5
-  recoveryTime: 0.5
+  fireTime: 0.1
+  recoveryTime: 1
   rotatePivot: {fileID: 133376188}
   attackAngles: {x: 130, y: 0, z: 0}
 --- !u!4 &1782899362 stripped
@@ -40273,6 +39484,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -40393,63 +39608,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7fc8eb95c87090648b68b270880d54f1, type: 3}
   m_PrefabInstance: {fileID: 1213402963}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &1823317923
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 19.399994
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.199997
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (18)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!4 &1826464767 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3898105971428281162, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
@@ -40754,6 +39912,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -41018,6 +40180,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -42735,63 +41901,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00680a7a9d020aa4f80a53c00ce2d653, type: 3}
---- !u!1001 &1913803574
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.2975769
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 4.875229
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.5564903
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.83085406
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -112.373
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (10)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &1918207112
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42990,6 +42099,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -43251,6 +42364,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -43403,6 +42520,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -43514,6 +42635,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -44319,6 +43444,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -44774,6 +43903,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -44890,6 +44023,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -45366,6 +44503,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -45721,6 +44862,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -46141,6 +45286,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -46154,63 +45303,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
---- !u!1001 &2070037470
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 450028249}
-    m_Modifications:
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 64
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -2.300003
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8418894
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.5396502
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -65.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 769937202085230406, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2982091210306969420, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
-      propertyPath: m_Name
-      value: WaterEnemies (4)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 03a81e11f9a7dc542a3dda7a341b0302, type: 3}
 --- !u!1001 &2075608517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46283,6 +45375,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -46440,6 +45536,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 
@@ -47003,6 +46103,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1153088468}
+    - target: {fileID: 7403237168713282063, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
+      propertyPath: healthPotionPrefab
+      value: 
+      objectReference: {fileID: 4154949807574272566, guid: fc42b7e068f44b647be8ad9087819c93, type: 3}
     - target: {fileID: 7759045660760666159, guid: 095e1ff9b22eeb74b84d6ca906ff6d0d, type: 3}
       propertyPath: player
       value: 

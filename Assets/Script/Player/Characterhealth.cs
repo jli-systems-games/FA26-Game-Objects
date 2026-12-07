@@ -7,6 +7,7 @@ public class CharacterHealth : MonoBehaviour
     public GameObject[] Hearts;
 
     public GameObject loseUI;
+    private int maxHealth;
 
     void Start()
     {
@@ -24,35 +25,40 @@ public class CharacterHealth : MonoBehaviour
         }
     }
 
-    void OnEnable(){
-        for (int i = 0; i < Hearts.Length; i++)
-        {
-            if (health>i) Hearts[i].SetActive(true);
-            else Hearts[i].SetActive(false);
-
-        }
+    void OnEnable()
+    {
+        RefreshHearts();
+        maxHealth = health;
     }
 
     void OnTriggerEnter(Collider other)
     {
+        if (other.CompareTag("potion")&& health < maxHealth)
+        {
+            health += 1;
+            RefreshHearts();
+            Destroy(other.gameObject);
+            return;
+        }
+
         if (!other.CompareTag("EnemyAttack")) return;
         if (health <= 0) return;
         if (invincibleTime > 0f) return;
 
         health -= 1;
-
-        for (int i = 0; i < Hearts.Length; i++)
-        {
-            if (health>i) Hearts[i].SetActive(true);
-            else Hearts[i].SetActive(false);
-
-        }  
+        RefreshHearts();
 
         if (health <= 0)
-        Lose();
-        
+            Lose();
+    }
 
-
+    void RefreshHearts()
+    {
+        for (int i = 0; i < Hearts.Length; i++)
+        {
+            if (health > i) Hearts[i].SetActive(true);
+            else Hearts[i].SetActive(false);
+        }
     }
 
     void Lose()
@@ -60,6 +66,5 @@ public class CharacterHealth : MonoBehaviour
         Debug.Log("lose");
         loseUI.SetActive(true);
         Time.timeScale = 0f;
-
     }
 }

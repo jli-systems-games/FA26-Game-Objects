@@ -7,6 +7,7 @@ public class SaberAttack : MonoBehaviour
     public GameObject saberModel;
     public ChasingLogic chasingLogic;
     public GameObject Hint;
+    public Collider damageCollider;
 
     public float attackRange = 2f;
     public float prepareTime = 0.3f;  // 前摇
@@ -17,12 +18,16 @@ public class SaberAttack : MonoBehaviour
 
     void OnEnable()
     {
+        damageCollider.enabled = false;
+
         if (isAttacking)
             chasingLogic.allowChase = false;
     }
 
     void OnDisable()
     {
+        damageCollider.enabled = false;
+
         if (isAttacking)
             chasingLogic.allowChase = true;
     }
@@ -50,6 +55,7 @@ public class SaberAttack : MonoBehaviour
 
         if (timer < prepareTime) return;
 
+        damageCollider.enabled = timer < prepareTime + attackTime;
         saberModel.transform.Rotate(0f, 360f / attackTime * Time.deltaTime, 0f);
 
         if (timer >= prepareTime + attackTime)

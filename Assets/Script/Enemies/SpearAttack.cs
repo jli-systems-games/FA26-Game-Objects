@@ -7,6 +7,7 @@ public class SpearAttack : MonoBehaviour
     public GameObject spearModel;
     public ChasingLogic chasingLogic;
     public GameObject Hint;
+    public Collider damageCollider;
 
     public float attackRange = 3f;      //攻击判定举例  attackRange
     public float aimSpeed = 180f;       //瞄准速度  aimSpeed
@@ -24,6 +25,7 @@ public class SpearAttack : MonoBehaviour
     void OnEnable()
     {
         startPosition = spearModel.transform.localPosition;
+        damageCollider.enabled = false;
 
         playerInAttackRange = false;
         isAttacking = false;
@@ -32,6 +34,8 @@ public class SpearAttack : MonoBehaviour
 
     void OnDisable()
     {
+        damageCollider.enabled = false;
+
         if (isAttacking)
             chasingLogic.allowChase = true;
     }
@@ -85,6 +89,7 @@ public class SpearAttack : MonoBehaviour
         if (timer < prepareTime) return;
 
         float thrustTime = timer - prepareTime;
+        damageCollider.enabled = thrustTime < attackTime;
 
         Vector3 endPosition = startPosition;
         endPosition.z += thrustDistance;

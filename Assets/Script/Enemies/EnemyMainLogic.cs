@@ -4,6 +4,7 @@ public class EnemyMainLogic : MonoBehaviour
 {
     public int weaponID = -1;  //-1 means random weapon
     public GameObject[] weapons;
+    public GameObject healthPotionPrefab;
 
     public int health = 3;
 
@@ -23,11 +24,16 @@ public class EnemyMainLogic : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("PlayerAttack")) return;
+        if (!other.CompareTag("PlayerAttack") || health <= 0) return;
 
         health -= 1;
+        if (health > 0) return;
 
-        if (health <= 0)
-            Destroy(gameObject);
+        if (healthPotionPrefab != null && Random.Range(0, 100) < 20)
+        {
+            Instantiate(healthPotionPrefab, transform.position, healthPotionPrefab.transform.rotation);
+        }
+
+        Destroy(gameObject);
     }
 }
