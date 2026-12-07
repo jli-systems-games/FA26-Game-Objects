@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EnemyVision : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class EnemyVision : MonoBehaviour
         canSeeMBox = CanSeeMBox();
 
         if (canSeePlayer)
-            enemy.MBox.ResetLevel();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     bool CanSeePlayer()

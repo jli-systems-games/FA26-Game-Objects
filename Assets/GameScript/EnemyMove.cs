@@ -30,9 +30,9 @@ public class EnemyMove : MonoBehaviour
     private EnemyVision vision;
 
     private Vector2Int currentCell;
-    private Vector2Int noiseCell;
+    private Vector2Int noisePos;
 
-    private bool noisePending;
+    private bool Pending;
     private bool investigating;
     private bool foundMedo;
     private bool ignoreMedo;
@@ -59,31 +59,21 @@ public class EnemyMove : MonoBehaviour
 
     void Update()
     {
-        if (noisePending || investigating)
+        if (Pending || (investigating && !foundMedo))
             return;
 
         if (!Input.GetKeyDown(KeyCode.Space))
             return;
 
-        Vector2Int cell = grid.WorldToCell(player.position);
+        noisePos = grid.WorldToCell(player.position);
+        Pending = true;
 
-        foreach (Vector2Int direction in MazeGrid.directions)
-        {
-            if (grid.HasWall(
-                grid.CellToWorld(cell),
-                grid.CellToWorld(cell + direction)))
-            {
-                noiseCell = cell;
-                noisePending = true;
+        player.GetComponent<PlayerMove>().PlayShout();
 
-                if (foundMedo)
-                    ignoreMedo = true;
+        if (foundMedo)
+            ignoreMedo = true;
 
-                foundMedo = false;
-
-                break;
-            }
-        }
+        foundMedo = false;
     }
 
     void LateUpdate()
@@ -95,7 +85,7 @@ public class EnemyMove : MonoBehaviour
             foundMedo = false;
 
         bool showPear = foundMedo;
-        bool showHear = (noisePending || investigating)
+        bool showHear = (Pending || investigating)
             && !showPear;
 
         if (showHear != hearShowing)
@@ -124,7 +114,7 @@ public class EnemyMove : MonoBehaviour
 
         while (true)
         {
-            if (noisePending)
+            if (Pending)
             {
                 investigating = true;
 
@@ -164,7 +154,7 @@ public class EnemyMove : MonoBehaviour
 
         for (int i = 0; i < patrolSteps; i++)
         {
-            if (noisePending || CanNoticeMedo())
+            if (Pending || CanNoticeMedo())
                 yield break;
 
             Vector2Int next = currentCell + chosen;
@@ -178,14 +168,14 @@ public class EnemyMove : MonoBehaviour
 
     IEnumerator Investigate()
     {
-        Vector2Int target = noiseCell;
-        noisePending = false;
+        Vector2Int target = noisePos;
+        Pending = false;
 
         yield return new WaitForSeconds(listenTime);
 
         float timer = 0;
 
-        while (true)
+        while (!Pending)
         {
             if (CanNoticeMedo())
             {
@@ -233,7 +223,7 @@ public class EnemyMove : MonoBehaviour
     {
         foundMedo = true;
 
-        while (!MBox.AtStart && !noisePending)
+        while (!MBox.AtStart && !Pending)
         {
             if (MBox.Pushing)
             {
@@ -255,7 +245,7 @@ public class EnemyMove : MonoBehaviour
             yield return Move(next, pushing);
         }
 
-        if (!MBox.AtStart && !noisePending)
+        if (!MBox.AtStart && !Pending)
             ignoreMedo = vision.canSeeMBox;
 
         foundMedo = false;

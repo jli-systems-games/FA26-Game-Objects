@@ -12,6 +12,8 @@ public class PlayerMove : MonoBehaviour
 
     private Rigidbody2D rb;
     private Animator anim;
+    private AudioSource shout;
+
     private Vector2Int currentCell;
     private bool moving;
 
@@ -19,14 +21,15 @@ public class PlayerMove : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        shout = GetComponent<AudioSource>();
 
         currentCell = grid.PrepareBody(rb);
         MBox.Register(rb, currentCell);
 
         anim.SetFloat("Horiz", 0);
         anim.SetFloat("Vert", 0);
-        anim.SetFloat("LastHoriz", 0);
-        anim.SetFloat("LastVert", -1);
+        anim.SetFloat("LastH", 0);
+        anim.SetFloat("LastV", -1);
     }
 
     void Update()
@@ -45,9 +48,6 @@ public class PlayerMove : MonoBehaviour
         if (direction == Vector2Int.zero)
             return;
 
-        anim.SetFloat("LastHoriz", x);
-        anim.SetFloat("LastVert", y);
-
         Vector2Int next = currentCell + direction;
 
         if (MBox.TryStep(rb, currentCell, next, true, out bool pushing))
@@ -60,6 +60,8 @@ public class PlayerMove : MonoBehaviour
 
         anim.SetFloat("Horiz", direction.x);
         anim.SetFloat("Vert", direction.y);
+        anim.SetFloat("LastH", direction.x);
+        anim.SetFloat("LastV", direction.y);
 
         yield return MBox.MoveStep(rb, next, moveSpeed, pushing);
 
@@ -71,5 +73,11 @@ public class PlayerMove : MonoBehaviour
         yield return new WaitForSeconds(moveInterval);
 
         moving = false;
+    }
+
+    public void PlayShout()
+    {
+        if (shout != null)
+            shout.Play();
     }
 }

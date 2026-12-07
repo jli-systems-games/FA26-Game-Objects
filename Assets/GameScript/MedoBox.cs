@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class MedoBox : MonoBehaviour
@@ -17,7 +16,6 @@ public class MedoBox : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2Int boxTarget;
-    private bool resetting;
 
     private Dictionary<Rigidbody2D, (Vector2Int from, Vector2Int to)> actors
         = new Dictionary<Rigidbody2D, (Vector2Int from, Vector2Int to)>();
@@ -248,15 +246,5 @@ public class MedoBox : MonoBehaviour
         }
 
         return null;
-    }
-
-    public void ResetLevel()
-    {
-        if (resetting)
-            return;
-
-        resetting = true;
-
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
