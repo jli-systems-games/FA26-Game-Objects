@@ -6,24 +6,33 @@ public class Movement : MonoBehaviour
 {
     public float speed = 5f;
 
+    private Rigidbody rb;
 
-    void Update()
+    void Start()
     {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 movement = Vector3.zero;
+
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) {
-            transform.position += new Vector3(0, 0, speed) * Time.deltaTime;
+            movement += new Vector3(0, speed, 0);
         }
 
         if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) {
-            transform.position += new Vector3(0, 0, -speed) * Time.deltaTime;
+            movement += new Vector3(0, -speed, 0);
         }
 
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) {
-            transform.position += new Vector3(-speed, 0, 0) * Time.deltaTime;
+            movement += new Vector3(-speed, 0, 0);
         }
 
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) {
-            transform.position += new Vector3(speed, 0, 0) * Time.deltaTime;
+            movement += new Vector3(speed, 0, 0);
         }
+
+        rb.MovePosition(rb.position + movement.normalized * speed * Time.fixedDeltaTime);
     }
-   
 }
