@@ -5,12 +5,27 @@ public class SaberAttack : MonoBehaviour
     public Transform enemy;
     public Transform player;
     public GameObject saberModel;
+    public ChasingLogic chasingLogic;
+    public GameObject Hint;
 
     public float attackRange = 2f;
+    public float prepareTime = 0.3f;  // 前摇
     public float attackTime = 0.5f;
 
     private bool isAttacking = false;
     private float timer = 0f;
+
+    void OnEnable()
+    {
+        if (isAttacking)
+            chasingLogic.allowChase = false;
+    }
+
+    void OnDisable()
+    {
+        if (isAttacking)
+            chasingLogic.allowChase = true;
+    }
 
     void Update()
     {
@@ -23,17 +38,24 @@ public class SaberAttack : MonoBehaviour
         if ( Vector3.Distance(enemy.position, player.position) <= attackRange)
         {
             isAttacking = true;
+            chasingLogic.allowChase = false;
             timer = 0f;
+            Hint.SetActive(true);
         }
     }
 
     void SaberAttackAction()
     {
-
-        saberModel.transform.Rotate(0f, 360f / attackTime * Time.deltaTime, 0f);
         timer += Time.deltaTime;
 
-        if (timer >= attackTime)
+        if (timer < prepareTime) return;
+
+        saberModel.transform.Rotate(0f, 360f / attackTime * Time.deltaTime, 0f);
+
+        if (timer >= prepareTime + attackTime)
+        {
             isAttacking = false;
+            chasingLogic.allowChase = true;
+        }
     }
 }

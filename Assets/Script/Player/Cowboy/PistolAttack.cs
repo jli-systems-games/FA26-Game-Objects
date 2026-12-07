@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class PistolAttack : MonoBehaviour
 {
-    public Transform gunPivot;       
-    public GameObject bulletTrail;   
+    public Transform gunPivot;
+    public GameObject bulletTrail;
 
     public float prepareTime = 0f;       // 前摇
     public float fireTime = 0.06f;       // 攻击时间
@@ -12,9 +12,9 @@ public class PistolAttack : MonoBehaviour
 
     private bool isAttacking = false;
     private float timer = 0f;
-    private CharacterController controller;
-    private bool movementLocked = false;    
-    
+    // private CharacterController controller;
+    // private bool movementLocked = false;
+
     public static bool allowAttack = true;
 
     public Transform rotatePivot;
@@ -23,7 +23,7 @@ public class PistolAttack : MonoBehaviour
 
     void OnEnable()
     {
-        controller = GetComponentInParent<CharacterController>();
+        // controller = GetComponentInParent<CharacterController>();
         bulletTrail.SetActive(false);
         isAttacking = false;
         timer = 0f;
@@ -56,11 +56,11 @@ public class PistolAttack : MonoBehaviour
         timer = 0f;
         isAttacking = true;
 
-        if (controller.enabled)
-        {
-            controller.enabled = false;
-            movementLocked = true;
-        }
+        // if (controller.enabled)
+        // {
+        //     controller.enabled = false;
+        //     movementLocked = true;
+        // }
 
         if (prepareTime == 0f)
             bulletTrail.SetActive(true);
@@ -90,22 +90,18 @@ public class PistolAttack : MonoBehaviour
         }
 
         bulletTrail.SetActive(false);
-        RestoreMovement();
+        // RestoreMovement();
 
         if (timer >= prepareTime + fireTime + recoveryTime)
             isAttacking = false;
     }
 
-    void RestoreMovement()
-    {
-        if (movementLocked)
-        {
-            controller.enabled = true;
-            movementLocked = false;
-        }
-    }
-
-
-
-
+    // void RestoreMovement()
+    // {
+    //     if (movementLocked)
+    //     {
+    //         controller.enabled = true;
+    //         movementLocked = false;
+    //     }
+    // }
 }

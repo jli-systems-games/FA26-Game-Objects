@@ -5,6 +5,8 @@ public class LaserRifleAttack : MonoBehaviour
     public Transform enemy;
     public Transform player;
     public GameObject laserBeam;      // 子弹
+    public ChasingLogic chasingLogic;
+    public GameObject Hint;
 
     public float attackRange = 7f;
     public float aimSpeed = 180f;
@@ -23,6 +25,12 @@ public class LaserRifleAttack : MonoBehaviour
         playerInAttackRange = false;
         isAttacking = false;
         timer = 0f;
+    }
+
+    void OnDisable()
+    {
+        if (isAttacking)
+            chasingLogic.allowChase = true;
     }
 
     void OnTriggerEnter(Collider other)
@@ -49,6 +57,8 @@ public class LaserRifleAttack : MonoBehaviour
         {
             timer = 0f;
             isAttacking = true;
+            chasingLogic.allowChase = false;
+            Hint.SetActive(true);
             return;
         }
 
@@ -76,6 +86,9 @@ public class LaserRifleAttack : MonoBehaviour
         laserBeam.SetActive(false);
 
         if (timer >= prepareTime + fireTime + recoveryTime)
+        {
             isAttacking = false;
+            chasingLogic.allowChase = true;
+        }
     }
 }

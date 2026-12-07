@@ -7,10 +7,13 @@ public class ChasingLogic : MonoBehaviour
     public int attackRange = 2;  
     public int sightRange = 10;   
     public float speed = 1f; 
-    public float turnSpeed = 360f;     
+    public float turnSpeed = 360f;  
+    public bool allowChase = true;  
 
     void Update()
     {
+        if (!allowChase) return;
+
         if (Vector3.Distance(player.position, enemy.position) > sightRange ||
          Vector3.Distance(player.position, enemy.position) < attackRange)
         {
