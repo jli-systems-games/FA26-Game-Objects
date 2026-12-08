@@ -24,19 +24,13 @@ public class SaberAttack : MonoBehaviour
             chasingLogic.allowChase = false;
     }
 
-    void OnDisable()
-    {
-        damageCollider.enabled = false;
-
-        if (isAttacking)
-            chasingLogic.allowChase = true;
-    }
 
     void Update()
     {
         if (isAttacking)
         {
             SaberAttackAction();
+            
             return;
         }
 
@@ -54,6 +48,9 @@ public class SaberAttack : MonoBehaviour
         timer += Time.deltaTime;
 
         if (timer < prepareTime) return;
+
+        if (!damageCollider.enabled && timer < prepareTime + attackTime) //Only play once
+        GetComponent<AudioSource>().Play();
 
         damageCollider.enabled = timer < prepareTime + attackTime;
         saberModel.transform.Rotate(0f, 360f / attackTime * Time.deltaTime, 0f);

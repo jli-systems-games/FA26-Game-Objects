@@ -32,6 +32,7 @@ public class PistolAttack : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;// Pause
+
         if (isAttacking)
         {
             CowboyAttackAction();
@@ -63,7 +64,7 @@ public class PistolAttack : MonoBehaviour
         // }
 
         if (prepareTime == 0f)
-            bulletTrail.SetActive(true);
+            ShowBulletTrail();
     }
 
     void CowboyAttackAction()
@@ -79,13 +80,11 @@ public class PistolAttack : MonoBehaviour
 
         rotatePivot.localRotation = Quaternion.Euler(attackAngles * swingRate);
 
-
-
         if (timer < prepareTime) return;
 
         if (timer < prepareTime + fireTime)
         {
-            bulletTrail.SetActive(true);
+            ShowBulletTrail();
             return;
         }
 
@@ -94,6 +93,15 @@ public class PistolAttack : MonoBehaviour
 
         if (timer >= prepareTime + fireTime + recoveryTime)
             isAttacking = false;
+    }
+
+    void ShowBulletTrail()
+    {
+        if (!bulletTrail.activeSelf)
+        {
+            bulletTrail.SetActive(true);
+            GetComponent<AudioSource>().Play();
+        }
     }
 
     // void RestoreMovement()

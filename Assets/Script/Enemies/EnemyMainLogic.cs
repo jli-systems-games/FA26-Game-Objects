@@ -5,6 +5,7 @@ public class EnemyMainLogic : MonoBehaviour
     public int weaponID = -1;  //-1 means random weapon
     public GameObject[] weapons;
     public GameObject healthPotionPrefab;
+    public GameObject deathSoundPrefab;
 
     public int health = 3;
 
@@ -33,6 +34,7 @@ public class EnemyMainLogic : MonoBehaviour
         {
             Instantiate(healthPotionPrefab, transform.position, healthPotionPrefab.transform.rotation);
         }
+        Instantiate(deathSoundPrefab, transform.position, deathSoundPrefab.transform.rotation);
 
         Destroy(gameObject);
     }

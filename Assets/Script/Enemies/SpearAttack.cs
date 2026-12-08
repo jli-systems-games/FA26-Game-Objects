@@ -55,6 +55,7 @@ public class SpearAttack : MonoBehaviour
         if (isAttacking)
         {
             SpearAttackAction();
+            
             Debug.Log("attack");
             return;
         }
@@ -87,6 +88,9 @@ public class SpearAttack : MonoBehaviour
         timer += Time.deltaTime;
 
         if (timer < prepareTime) return;
+
+        if (!damageCollider.enabled && timer < prepareTime + attackTime)
+            GetComponent<AudioSource>().Play();
 
         float thrustTime = timer - prepareTime;
         damageCollider.enabled = thrustTime < attackTime;

@@ -78,6 +78,9 @@ public class BossArm : MonoBehaviour
 
             float fallTimer = timer - prepareTime;
             pos.y = Mathf.Lerp(startY, groundY, fallTimer / fallTime);
+            
+            if (timer >= fallEnd) GetComponent<AudioSource>().Play();
+            
         }
 
         else if (timer < riseEnd)

@@ -8,7 +8,9 @@ public class CharacterHealth : MonoBehaviour
 
     public GameObject loseUI;
     private int maxHealth;
-
+    public GameObject healingEffect;
+    public GameObject damageEffect;
+    //RefreshHearts 刷血量UI
     void Start()
     {
         invincibleTime = 0f;
@@ -38,7 +40,9 @@ public class CharacterHealth : MonoBehaviour
             health += 1;
             RefreshHearts();
             Destroy(other.gameObject);
+            healingEffect.SetActive(true);
             return;
+
         }
 
         if (!other.CompareTag("EnemyAttack")) return;
@@ -47,6 +51,7 @@ public class CharacterHealth : MonoBehaviour
 
         health -= 1;
         RefreshHearts();
+        damageEffect.SetActive(true);
 
         if (health <= 0)
             Lose();
