@@ -3,32 +3,60 @@ using TMPro;
 using UnityEngine;
 
 [System.Serializable]
+
+public class Level
+{
+    public string levelName;
+
+    public GameObject levelObjects;
+    public GameObject levelCanvas;
+
+    public GameObject galleryhouse;
+}
+[System.Serializable]
 public class Upgrade
 {
-    public string upgradeName;          
+    public string upgradeName;
+    public int levelIndex = 0; // Which game level this upgrade belongs to
+
     public double cost = 10;
     public double costMultiplier = 1.15;
     public double cpsIncrease = 1;
     public int level = 0;
+
     public TMP_Text ClickUpgradeText;
-   
     public double cpclickIncrease = 0;
 
     [Header("Visual & UI")]
-    public List<GameObject> levelObjects = new List<GameObject>(); 
+    public List<GameObject> levelObjects = new List<GameObject>();
     public TMP_Text buttonText;
-
-    public bool allLevelsCompleted = false; // Flag to indicate if all levels are completed
-    public bool allUpgradesMaxed = false; // Flag to indicate if all upgrades are maxed out
-
-}
+    }
 public class GameManager : MonoBehaviour
 {
+
+
+    [Header("Canvas References")]
     public GameObject endGameCanvas;
     public GameObject mainGameCanvas;
+    public GameObject galleryCanvas;
+
+
+    [Header("Camera References")]
+    public GameObject mainCamera;
+    public GameObject newCamera;
+
+
+
 
     public bool allLevelsCompleted = false; // Flag to indicate if all levels are completed
     public bool allUpgradesMaxed = false; // Flag to indicate if all upgrades are maxed out
+
+
+
+    [Header("Level System")]
+    public List<Level> levels = new List<Level>();
+    public int currentLevelIndex = 0;
+    public GameObject nextLevelButton;
 
     [Header("Currency")]
     public double coins = 0;
@@ -38,14 +66,26 @@ public class GameManager : MonoBehaviour
     [Header("Upgrades List")]
     public List<Upgrade> upgrades = new List<Upgrade>();
 
+
     [Header("Main UI")]
     public TMP_Text coinsText;
     public TMP_Text cpsText;
 
     public TMP_Text cpClickText;
 
+
     void Start()
     {
+        // Activate the correct level
+        for (int i = 0; i < levels.Count; i++)
+        {
+            bool isCurrentLevel = (i == currentLevelIndex);
+
+            levels[i].levelObjects.SetActive(isCurrentLevel);
+            levels[i].levelCanvas.SetActive(isCurrentLevel);
+        }
+
+        // Your existing upgrade setup
         foreach (Upgrade u in upgrades)
         {
             for (int i = 0; i < u.levelObjects.Count; i++)
@@ -59,19 +99,21 @@ public class GameManager : MonoBehaviour
     }
 
     void Update()
-{
-    coins += coinsPerSecond * Time.deltaTime;
-    UpdateUI();
+    {
+        coins += coinsPerSecond * Time.deltaTime;
+        UpdateUI();
 
-    allUpgradesMaxed = upgrades.Count > 0 &&
-                       upgrades.TrueForAll(u =>
-                           u != null && u.level >= u.levelObjects.Count);
+        // Only check upgrades belonging to the current level
+        allUpgradesMaxed = upgrades.Exists(u => u != null && u.levelIndex == currentLevelIndex) &&
+                           upgrades.TrueForAll(u =>
+                               u == null ||
+                               u.levelIndex != currentLevelIndex ||
+                               u.level >= u.levelObjects.Count);
 
-    allLevelsCompleted = allUpgradesMaxed;
-
-        if (allUpgradesMaxed && allLevelsCompleted)
+        // Show Next Level button when current level upgrades are completed
+        if (nextLevelButton != null)
         {
-            EndGame();
+            nextLevelButton.SetActive(allUpgradesMaxed);
         }
     }
 
@@ -134,10 +176,7 @@ public class GameManager : MonoBehaviour
 
     }
 
-    public void NextLevel()
-    {
-        //if all upgrades are maxed out go to next level
-    }
+  
 
     void UpdateUI()
     {
@@ -160,5 +199,55 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+    }
+    public void NextLevel()
+    {
+        // Make sure all upgrades are completed
+        if (!allUpgradesMaxed)
+        {
+            Debug.Log("Complete all upgrades first!");
+            return;
+        }
+
+        // Make sure another level exists
+        if (currentLevelIndex >= levels.Count - 1)
+        {
+            Debug.Log("All levels completed!");
+            return;
+        }
+
+        // Turn off current level
+        levels[currentLevelIndex].levelObjects.SetActive(false);
+        levels[currentLevelIndex].levelCanvas.SetActive(false);
+
+        // Move to next level
+        currentLevelIndex++;
+
+        // Turn on next level
+        levels[currentLevelIndex].levelObjects.SetActive(true);
+        levels[currentLevelIndex].levelCanvas.SetActive(true);
+        levels[currentLevelIndex-1].galleryhouse.SetActive(true);
+
+        Debug.Log("Moved to " + levels[currentLevelIndex].levelName);
+
+        nextLevelButton.SetActive(false);
+    }
+
+    public void GalleryCam()
+    {
+        newCamera.SetActive(true);
+        mainCamera.SetActive(false);
+        
+        galleryCanvas.SetActive(true);
+        mainGameCanvas.SetActive(false);
+        
+
+    }
+    public void MainCam()
+    {
+        mainCamera.SetActive(true);
+        newCamera.SetActive(false);
+        mainGameCanvas.SetActive(true);
+        galleryCanvas.SetActive(false);
     }
 }
