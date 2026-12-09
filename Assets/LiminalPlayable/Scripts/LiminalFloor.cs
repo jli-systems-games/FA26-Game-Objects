@@ -8,6 +8,7 @@ public sealed class LiminalFloor : MonoBehaviour
     public Transform environment,follow;
     public Material concrete;
     public bool instanceRendering=true;
+    public float quake;
     public int TileCount {get{return records.Count;}}
     public float TileThickness {get;private set;}
     sealed class Tile {public Mesh mesh;public Matrix4x4 matrix;public Vector3 center,size;public float delta,previous;public Renderer renderer;}
@@ -44,11 +45,13 @@ public sealed class LiminalFloor : MonoBehaviour
             Step(0);
         }
     }
+    public Vector3 NearestGap(Vector3 point)
+    {return new Vector3(minX+(Mathf.Round((point.x-minX)/pitch-.5f)+.5f)*pitch,0,minZ+(Mathf.Round((point.z-minZ)/pitch-.5f)+.5f)*pitch);}
     public void SetOpening(Vector3 point,float p){mechanism=point;opening=Mathf.Clamp01(p);}
     public void SetBirthOpening(Vector3 point,float p){birth=point;birthOpening=Mathf.Clamp01(p);}
     Vector3 Offset(Tile rec,float t)
     {
-        Vector3 off=Vector3.up*(Mathf.Sin(t*.55f+rec.center.x*.21f+rec.center.z*.34f)*.10f);
+        Vector3 off=Vector3.up*(Mathf.Sin(t*.55f+rec.center.x*.21f+rec.center.z*.34f)*.025f+Mathf.Sin(t*14+rec.center.x*.3f+rec.center.z*.5f)*.045f*quake);
         AddSplit(rec.center,mechanism,opening,ref off);AddSplit(rec.center,birth,birthOpening,ref off);return off;
     }
     static void AddSplit(Vector3 c,Vector3 point,float p,ref Vector3 off)

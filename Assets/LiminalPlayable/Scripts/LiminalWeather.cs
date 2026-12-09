@@ -6,7 +6,7 @@ public sealed class LiminalWeather : MonoBehaviour
     public Transform follow;
     public Material skyTemplate,dustMaterial,lightningMaterial;
     public Light upperLight,lowerLight;
-    public bool lightningEnabled=true;
+    public bool lightningEnabled=false;
     public float otherSide;
     Material sky;
     ParticleSystem ash;
@@ -17,18 +17,20 @@ public sealed class LiminalWeather : MonoBehaviour
     bool audioStarted;
     void Start()
     {
+        lightningEnabled=false;
         sky=new Material(skyTemplate);RenderSettings.skybox=sky;
         var g=new GameObject("Windblown_ash");g.transform.SetParent(transform,false);ash=g.AddComponent<ParticleSystem>();
         var main=ash.main;main.playOnAwake=false;main.startLifetime=new ParticleSystem.MinMaxCurve(3,6);main.startSpeed=0;main.startSize=new ParticleSystem.MinMaxCurve(.025f,.09f);main.startColor=new Color(.63f,.60f,.51f,.45f);main.maxParticles=450;main.simulationSpace=ParticleSystemSimulationSpace.World;
         var shape=ash.shape;shape.shapeType=ParticleSystemShapeType.Box;shape.scale=new Vector3(65,16,60);
         var em=ash.emission;em.rateOverTime=55;
         var velocity=ash.velocityOverLifetime;velocity.enabled=true;velocity.space=ParticleSystemSimulationSpace.World;velocity.x=new ParticleSystem.MinMaxCurve(-12,-8);velocity.y=new ParticleSystem.MinMaxCurve(-.2f,.2f);velocity.z=new ParticleSystem.MinMaxCurve(1,3);
-        var r=g.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=dustMaterial;r.renderMode=ParticleSystemRenderMode.Stretch;r.lengthScale=2;r.velocityScale=.08f;r.shadowCastingMode=ShadowCastingMode.Off;ash.Play();
+        var r=g.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=dustMaterial;r.renderMode=ParticleSystemRenderMode.Billboard;r.shadowCastingMode=ShadowCastingMode.Off;ash.Play();
         var lightning=new GameObject("Distant_lightning");lightning.transform.SetParent(transform,false);bolt=lightning.AddComponent<LineRenderer>();bolt.sharedMaterial=lightningMaterial;bolt.startWidth=.08f;bolt.endWidth=.015f;bolt.positionCount=9;bolt.useWorldSpace=true;bolt.enabled=false;
         windClip=Noise("Storm_wind",8,false);thunderClip=Noise("Distant_thunder",3,true);
         wind=gameObject.AddComponent<AudioSource>();wind.clip=windClip;wind.loop=true;wind.playOnAwake=false;wind.volume=.25f;
         thunder=gameObject.AddComponent<AudioSource>();thunder.clip=thunderClip;thunder.playOnAwake=false;thunder.volume=.18f;
     }
+    public void PlayGroundRumble(){if(thunder){thunder.volume=.35f;thunder.Play();}}
     public void StartAudioFromGesture(){if(!audioStarted&&wind){wind.Play();audioStarted=true;}}
     public void SetOtherSide(float p){otherSide=Mathf.Clamp01(p);}
     void Update()

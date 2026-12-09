@@ -23,6 +23,9 @@ public sealed class LiminalMechanismController : MonoBehaviour
     Vector2 moveInput,lookInput;
     bool spaceHeld, usingGamepad;
     float triggerPressure;
+    bool jumpRequested,automaticQuake;
+    public float eyeHeight=1.85f,jumpHeight=1.0f;
+    public float QuakeStrength {get;private set;}
     float yaw,pitch=8,verticalSpeed,stateTime;
     Quaternion gravityFrame=Quaternion.identity,fallRotationStart,fallRotationEnd,fallFrameEnd,eyeRotationStart;
     Vector3 fallStart,fallEnd,eyeStart,eyeEnd,lastFoot;
@@ -33,6 +36,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
     int supportIndex=-1;
     GUIStyle textStyle,smallStyle;
     string failure;
+    public LiminalFinalPresentation presentation;
 
     // Also usable by gamepad adapters and the editor's end-to-end input test.
     public void SetControlInput(Vector2 move,bool held,Vector2 look)
@@ -41,6 +45,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
     {
         if(!field||!playerCamera||!capsule||!body){failure="Scene setup incomplete. Use Tools > Liminal Playable > Rebuild Preview Scene.";enabled=false;return;}
         if(!GetComponent<LiminalHaptics>())gameObject.AddComponent<LiminalHaptics>().source=this;
+        if(!presentation)presentation=gameObject.AddComponent<LiminalFinalPresentation>();
+        presentation.player=this;
         field.Initialize();
         skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         var filters=body.GetComponentsInChildren<MeshFilter>(true);
@@ -49,12 +55,15 @@ public sealed class LiminalMechanismController : MonoBehaviour
         foreach(var f in filters)pieces[k++]=f.transform;
         piecePositions=new Vector3[pieces.Length];pieceRotations=new Quaternion[pieces.Length];pieceScales=new Vector3[pieces.Length];
         for(int i=0;i<pieces.Length;i++){piecePositions[i]=pieces[i].localPosition;pieceRotations[i]=pieces[i].localRotation;pieceScales[i]=pieces[i].localScale;}
+        speed=4.8f;capsule.height=2.0f;capsule.center=new Vector3(0,1,0);
         Restart();
     }
     public void Restart()
     {
         if(!capsule)return;capsule.enabled=false;
         gravityFrame=Quaternion.identity;yaw=0;pitch=8;verticalSpeed=0;supportIndex=-1;stateTime=0;
+        automaticQuake=false;QuakeStrength=0;jumpRequested=false;field.quake=0;
+        if(presentation)presentation.ResetJourney();
         phase=Phase.Dormant;life=mechanismProgress=0;spaceHeld=false;
         transform.rotation=Quaternion.identity;
         birthPoint.y=field.SurfaceAt(birthPoint,false)-.90f;transform.position=birthPoint;
@@ -68,7 +77,10 @@ public sealed class LiminalMechanismController : MonoBehaviour
         {
             moveInput=Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")),1);
             spaceHeld=Input.GetKey(KeyCode.Space);
-            lookInput=Input.GetMouseButton(1)?new Vector2(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y")):Vector2.zero;
+            jumpRequested=Input.GetKeyDown(KeyCode.Space);
+            if(Input.GetKeyDown(KeyCode.Escape)){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+            if(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space)){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
+            lookInput=Cursor.lockState==CursorLockMode.Locked?new Vector2(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y")):Vector2.zero;
             if(Input.GetKeyDown(KeyCode.V))thirdPerson=!thirdPerson;
             if(Input.GetKeyDown(KeyCode.R))Restart();
             triggerPressure=spaceHeld?1:0;
@@ -80,11 +92,12 @@ public sealed class LiminalMechanismController : MonoBehaviour
                 float pressure=pad.rightTrigger.ReadValue();
                 bool active=stick.sqrMagnitude>.01f||view.sqrMagnitude>.01f||pad.buttonSouth.isPressed||pressure>.05f||pad.buttonNorth.wasPressedThisFrame;
                 if(active)usingGamepad=true;
-                if(moveInput.sqrMagnitude>.01f||Input.GetKeyDown(KeyCode.Space)||Input.GetMouseButton(1))usingGamepad=false;
+                if(moveInput.sqrMagnitude>.01f||Input.GetKeyDown(KeyCode.Space)||(Mathf.Abs(Input.GetAxis("Mouse X"))+Mathf.Abs(Input.GetAxis("Mouse Y"))>.01f))usingGamepad=false;
                 if(usingGamepad)
                 {
                     moveInput=Vector2.ClampMagnitude(stick,1);
                     lookInput=view*(90f*Time.deltaTime);
+                    jumpRequested=pad.buttonSouth.wasPressedThisFrame;
                     bool birth=phase==Phase.Dormant||phase==Phase.Forming;
                     spaceHeld=birth?pad.buttonSouth.isPressed:pressure>.08f;
                     triggerPressure=birth?(spaceHeld?1:0):Mathf.InverseLerp(.08f,.95f,pressure);
@@ -110,17 +123,18 @@ public sealed class LiminalMechanismController : MonoBehaviour
             yaw+=lookInput.x*2.0f;pitch=Mathf.Clamp(pitch-lookInput.y*2,-55,65);
             transform.rotation=gravityFrame*Quaternion.Euler(0,yaw,0);
             Move(dt);
-            if(phase==Phase.FreeUpper&&spaceHeld&&DistanceToMechanism()<=triggerRadius)
+            if(phase==Phase.FreeUpper&&!presentation&&spaceHeld&&DistanceToMechanism()<=triggerRadius)
             {phase=Phase.Arming;capsule.enabled=false;mechanismProgress=0;stateTime=0;lastFoot=transform.position;}
         }
         else if(phase==Phase.Arming)
         {
-            mechanismProgress=Mathf.MoveTowards(mechanismProgress,spaceHeld?triggerPressure:0,dt/Mathf.Max(.1f,mechanismHoldSeconds));
+            mechanismProgress=automaticQuake?Mathf.SmoothStep(0,1,Mathf.InverseLerp(.9f,3.0f,stateTime)):Mathf.MoveTowards(mechanismProgress,spaceHeld?triggerPressure:0,dt/Mathf.Max(.1f,mechanismHoldSeconds));
+            QuakeStrength=automaticQuake?Mathf.Sin(Mathf.Clamp01(stateTime/3.1f)*Mathf.PI):0;field.quake=QuakeStrength;
             field.SetOpening(mechanismPoint,mechanismProgress);
             Vector3 p=Vector3.Lerp(lastFoot,new Vector3(mechanismPoint.x,lastFoot.y,mechanismPoint.z),Smooth(mechanismProgress));
             p.y=field.SurfaceAt(mechanismPoint,false)+.04f;transform.position=p;
             if(mechanismProgress>=1)BeginFall();
-            else if(!spaceHeld&&mechanismProgress<=0){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;}
+            else if(!automaticQuake&&!spaceHeld&&mechanismProgress<=0){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;}
         }
         else if(phase==Phase.Falling)
         {
@@ -145,16 +159,25 @@ public sealed class LiminalMechanismController : MonoBehaviour
         }
         UpdateBody();
     }
+    public void BeginEarthquake()
+    {
+        if(phase!=Phase.FreeUpper)return;
+        mechanismPoint=field.NearestGap(transform.position);automaticQuake=true;
+        phase=Phase.Arming;capsule.enabled=false;mechanismProgress=0;stateTime=0;lastFoot=transform.position;
+        if(weather)weather.PlayGroundRumble();
+    }
+    public void RequestJump(){jumpRequested=true;}
     void BeginFall()
     {
+        QuakeStrength=0;field.quake=0;
         phase=Phase.Falling;stateTime=0;capsule.enabled=false;
         fallStart=transform.position;
         fallEnd=new Vector3(mechanismPoint.x,field.SurfaceAt(mechanismPoint,true)-.04f,mechanismPoint.z);
         fallRotationStart=transform.rotation;
         Quaternion flip=Quaternion.AngleAxis(180,transform.right);
         fallRotationEnd=flip*fallRotationStart;fallFrameEnd=flip*gravityFrame;
-        eyeStart=mechanismPoint+Vector3.up*(fallStart.y+1.40f);
-        eyeEnd=fallEnd+Vector3.down*1.40f;
+        eyeStart=mechanismPoint+Vector3.up*(fallStart.y+eyeHeight);
+        eyeEnd=fallEnd+Vector3.down*eyeHeight;
         eyeRotationStart=fallRotationStart;
         pitch=0;
     }
@@ -163,14 +186,17 @@ public sealed class LiminalMechanismController : MonoBehaviour
         Vector3 up=transform.up;
         if(supportIndex>=0)capsule.Move(Vector3.up*field.HeightDelta(supportIndex));
         bool grounded=false;int index=-1;
-        Vector3[] offsets={Vector3.zero,transform.right*.23f,-transform.right*.23f,transform.forward*.23f,-transform.forward*.23f};
+        Vector3[] offsets={Vector3.zero,transform.right*.23f,-transform.right*.23f,transform.forward*.23f,-transform.forward*.23f,(transform.right+transform.forward)*.23f,(transform.right-transform.forward)*.23f,(-transform.right+transform.forward)*.23f,(-transform.right-transform.forward)*.23f};
         foreach(var off in offsets)
         {
             if(Physics.Raycast(transform.position+up*.14f+off,-up,out RaycastHit h,.43f,1,QueryTriggerInteraction.Ignore))
             {grounded=true;var tile=h.collider.GetComponent<LiminalTileCollider>();if(tile)index=tile.index;break;}
         }
         supportIndex=index;
-        verticalSpeed=grounded?-1:Mathf.Max(-12,verticalSpeed-13*dt);
+        if(grounded&&verticalSpeed<=0)verticalSpeed=-1;
+        else verticalSpeed=Mathf.Max(-12,verticalSpeed-13*dt);
+        if(grounded&&jumpRequested){verticalSpeed=Mathf.Sqrt(26*jumpHeight);supportIndex=-1;}
+        jumpRequested=false;
         Vector3 direction=transform.right*moveInput.x+transform.forward*moveInput.y;
         capsule.Move((direction*speed+up*verticalSpeed)*dt);
         Vector3 p=transform.position;p.x=Mathf.Clamp(p.x,-43,43);p.z=Mathf.Clamp(p.z,-43,43);transform.position=p;
@@ -205,13 +231,13 @@ public sealed class LiminalMechanismController : MonoBehaviour
     void UpdateCamera(float dt)
     {
         Vector3 up=transform.up,look=transform.position+up*.70f;
-        Vector3 pos=thirdPerson?transform.TransformPoint(new Vector3(2.1f,1.9f,-3.6f)):transform.TransformPoint(new Vector3(0,1.40f,0));
+        Vector3 pos=thirdPerson?transform.TransformPoint(new Vector3(2.1f,1.9f,-3.6f)):transform.TransformPoint(new Vector3(0,eyeHeight,0));
         Quaternion rot=thirdPerson?Quaternion.LookRotation(look-pos,up):transform.rotation*Quaternion.Euler(pitch,0,0);
         if(thirdPerson&&(phase==Phase.FreeUpper||phase==Phase.FreeLower)&&Physics.SphereCast(look,.12f,(pos-look).normalized,out RaycastHit h,Vector3.Distance(look,pos),1,QueryTriggerInteraction.Ignore))pos=look+(pos-look).normalized*Mathf.Max(.4f,h.distance-.08f);
         if(phase==Phase.Arming)
         {
             float s=Smooth(mechanismProgress);
-            pos=Vector3.Lerp(pos,new Vector3(mechanismPoint.x,transform.position.y+1.40f,mechanismPoint.z),s);
+            pos=Vector3.Lerp(pos,new Vector3(mechanismPoint.x,transform.position.y+eyeHeight,mechanismPoint.z),s);
             rot=Quaternion.Slerp(rot,transform.rotation,s);
         }
         else if(phase==Phase.Falling)
@@ -225,12 +251,17 @@ public sealed class LiminalMechanismController : MonoBehaviour
             float s=Smooth(Mathf.Clamp01(stateTime/Mathf.Max(.1f,settleSeconds)));
             pos=Vector3.Lerp(eyeEnd,pos,s);rot=Quaternion.Slerp(fallRotationEnd,rot,s);
         }
+        playerCamera.cullingMask=thirdPerson?~0:~(1<<2);
+        pos+=transform.right*(Mathf.Sin(Time.time*17)*.025f*QuakeStrength)+up*(Mathf.Sin(Time.time*23)*.018f*QuakeStrength);
+        rot*=Quaternion.Euler(0,0,Mathf.Sin(Time.time*11)*.65f*QuakeStrength);
         playerCamera.transform.SetPositionAndRotation(pos,rot);
     }
     public float DistanceToMechanism(){Vector3 d=transform.position-mechanismPoint;d.y=0;return d.magnitude;}
     static float Smooth(float p){p=Mathf.Clamp01(p);return p*p*(3-2*p);}
+    void OnDisable(){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     void OnGUI()
     {
+        if(presentation){presentation.Draw(usingGamepad);return;}
         if(textStyle==null){textStyle=new GUIStyle(GUI.skin.label){fontSize=18,alignment=TextAnchor.MiddleCenter};textStyle.normal.textColor=new Color(.85f,.86f,.80f);smallStyle=new GUIStyle(textStyle){fontSize=12};}
         string title="",hint="";
         switch(phase)
@@ -268,3 +299,4 @@ public sealed class LiminalMechanismController : MonoBehaviour
         if(progress>=0){Color old=GUI.color;GUI.color=new Color(.55f,.66f,.57f,.8f);GUI.DrawTexture(new Rect(Screen.width*.4f,Screen.height-21,Screen.width*.2f*progress,2),Texture2D.whiteTexture);GUI.color=old;}
     }
 }
+

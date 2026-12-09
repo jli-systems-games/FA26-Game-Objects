@@ -1,0 +1,25 @@
+Shader "LiminalPlayable/ConcreteIllustrated"
+{
+ Properties { _BaseMap("Concrete",2D)="white"{} _BaseColor("Pigment",Color)=(.7,.72,.67,1) }
+ SubShader { Tags {"RenderType"="Opaque" "RenderPipeline"="UniversalPipeline"}
+ Pass { Tags {"LightMode"="UniversalForward"} HLSLPROGRAM
+ #pragma vertex vert
+ #pragma fragment frag
+ #pragma multi_compile_instancing
+ #pragma multi_compile_fog
+ #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+ struct A {float4 p:POSITION;float3 n:NORMAL;float2 uv:TEXCOORD0;UNITY_VERTEX_INPUT_INSTANCE_ID};
+ struct V {float4 p:SV_POSITION;float3 n:TEXCOORD0;float3 world:TEXCOORD1;float2 uv:TEXCOORD2;float fog:TEXCOORD3;UNITY_VERTEX_INPUT_INSTANCE_ID};
+ TEXTURE2D(_BaseMap);SAMPLER(sampler_BaseMap);
+ CBUFFER_START(UnityPerMaterial) float4 _BaseMap_ST,_BaseColor; CBUFFER_END
+ V vert(A i){V o;UNITY_SETUP_INSTANCE_ID(i);UNITY_TRANSFER_INSTANCE_ID(i,o);o.world=TransformObjectToWorld(i.p.xyz);o.p=TransformWorldToHClip(o.world);o.n=TransformObjectToWorldNormal(i.n);o.uv=TRANSFORM_TEX(i.uv,_BaseMap);o.fog=ComputeFogFactor(o.p.z);return o;}
+ half4 frag(V i):SV_Target {UNITY_SETUP_INSTANCE_ID(i);float3 n=normalize(i.n);float light=dot(n,normalize(float3(-.4,.8,-.3)))*.5+.5;
+ float band=.49+.16*smoothstep(.37,.40,light)+.20*smoothstep(.72,.75,light);
+ float paper=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).r;
+ float3 c=_BaseColor.rgb*band*(.89+paper*.18);
+ float rim=1-abs(dot(n,normalize(GetWorldSpaceViewDir(i.world))));c*=1-.16*smoothstep(.75,.94,rim);
+ float depth=distance(GetCameraPositionWS(),i.world);c=lerp(c,unity_FogColor.rgb,1-exp(-depth*depth*.00009));return half4(c,1);}
+ ENDHLSL }
+ }
+}
+
