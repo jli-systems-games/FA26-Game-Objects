@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.AI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 // Replacement for the board-game Gamecontroller.cs supplied by the user.
 // Route tiles in ChessBoard use tags: BuffTile, DebuffTile, or MazeTile.
@@ -36,6 +37,14 @@ public class Gamecontroller : MonoBehaviour
     public PlayerMovement2D MazePlayerMovement;
     public Transform MazeStartPoint;
 
+    [Header("Key collection and victory")]
+    public GameObject WinCanvas;
+    public Button RestartButton;
+    public TextMeshProUGUI KeyCounterText;
+    public int keysNeeded = 6;
+    public float keyPickupRadius = 0.55f;
+    public int keysCollected;
+
     private enum SpecialMode { None, Buff, Debuff, Maze }
     private SpecialMode specialMode = SpecialMode.None;
     private readonly LinkedList<int> pendingMoves = new LinkedList<int>();
@@ -48,6 +57,8 @@ public class Gamecontroller : MonoBehaviour
     private float mazeTimeRemaining;
     private Vector3 mazeStartPosition;
     private Rigidbody2D mazePlayerBody;
+    private bool gameWon;
+    private readonly HashSet<GameObject> collectedKeyObjects = new HashSet<GameObject>();
 
     private void ButtonClick()
     {
@@ -141,8 +152,72 @@ public class Gamecontroller : MonoBehaviour
             if (Text != null) Text.SetText("Dice: " + DiceRoll + "  Steps left: " + stepsleft);
             // Ignore special tiles passed during this roll. Only check the final tile.
             if (pendingMoves.Count == 0)
+            {
+                CollectKeysAtCurrentTile();
+                if (!gameWon)
+                    HandleSpecialTile(currentChessBoard);
                 HandleSpecialTile(currentChessBoard);
+            }
         }
+    }
+
+    private GameObject FindTaggedKey(Transform item)
+    {
+        while (item != null)
+        {
+            if (item.CompareTag("key"))
+                return item.gameObject;
+            item = item.parent;
+        }
+        return null;
+    }
+
+    private void CollectKeysAtCurrentTile()
+    {
+        if (Monkey == null) return;
+
+        Collider[] nearbyColliders = Physics.OverlapSphere(
+            Monkey.transform.position,
+            keyPickupRadius,
+            ~0,
+            QueryTriggerInteraction.Collide);
+
+        foreach (Collider nearbyCollider in nearbyColliders)
+        {
+            GameObject keyObject = FindTaggedKey(nearbyCollider.transform);
+            if (keyObject == null || !collectedKeyObjects.Add(keyObject))
+                continue;
+
+            keyObject.SetActive(false);
+            keysCollected++;
+            if (KeyCounterText != null)
+                KeyCounterText.SetText("Keys: " + keysCollected + "/" + keysNeeded);
+        }
+
+        if (keysCollected >= keysNeeded)
+            ShowWinCanvas();
+    }
+
+    private void ShowWinCanvas()
+    {
+        if (WinCanvas == null)
+        {
+            Debug.LogError("Assign WinCanvas in the Gamecontroller Inspector.");
+            return;
+        }
+
+        gameWon = true;
+        pendingMoves.Clear();
+        stepsleft = 0;
+        isMovingOneTile = false;
+        WinCanvas.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void HandleSpecialTile(GameObject tile)
@@ -306,6 +381,9 @@ public class Gamecontroller : MonoBehaviour
         if (BuffCanvas != null) BuffCanvas.SetActive(false);
         if (DebuffCanvas != null) DebuffCanvas.SetActive(false);
         if (MazeCanvas != null) MazeCanvas.SetActive(false);
+        if (WinCanvas != null) WinCanvas.SetActive(false);
+        if (RestartButton != null) RestartButton.onClick.AddListener(RestartGame);
+        if (KeyCounterText != null) KeyCounterText.SetText("Keys: " + keysCollected + "/" + keysNeeded);
 
         if (MazePlayerMovement == null && MazeCanvas != null)
             MazePlayerMovement = MazeCanvas.GetComponentInChildren<PlayerMovement2D>(true);
@@ -319,6 +397,8 @@ public class Gamecontroller : MonoBehaviour
 
     private void Update()
     {
+        if (gameWon) return;
+
         if (specialMode == SpecialMode.Buff || specialMode == SpecialMode.Debuff)
         {
             if (Input.GetKeyDown(KeyCode.Escape)) CloseStepPanel();
