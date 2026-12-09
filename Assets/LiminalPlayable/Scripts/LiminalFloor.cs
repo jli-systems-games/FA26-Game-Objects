@@ -24,7 +24,7 @@ public sealed class LiminalFloor : MonoBehaviour
     {
         if(initialized&&(!Application.isPlaying||colliders!=null))return;
         records.Clear();grid.Clear();initialized=true;
-        if(Application.isPlaying)instanceRendering=instanceRendering&&SystemInfo.supportsInstancing;
+        if(Application.isPlaying)instanceRendering=false; // Stable persistent renderers isolate one-frame submission/culling issues.
         minX=minZ=float.MaxValue;
         foreach(var mf in environment.GetComponentsInChildren<MeshFilter>(true))
         {
@@ -66,6 +66,7 @@ public sealed class LiminalFloor : MonoBehaviour
         {
             var rec=records[i];Vector3 o=Offset(rec,time);rec.previous=rec.delta;rec.delta=o.y;
             matrices[i]=Matrix4x4.Translate(o)*rec.matrix;
+            if(Application.isPlaying&&!instanceRendering){rec.renderer.enabled=true;rec.renderer.transform.position=(Vector3)rec.matrix.GetColumn(3)+o; }
         }
         if(colliders==null)return;
         Vector3 f=follow?follow.position:Vector3.zero;

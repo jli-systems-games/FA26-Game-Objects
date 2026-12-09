@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public sealed class LiminalMechanismController : MonoBehaviour
 {
-    public enum Phase { Dormant, Forming, FreeUpper, Arming, Falling, Settling, FreeLower }
+    public enum Phase { Dormant, Forming, FreeUpper, Arming, Falling, Settling, FreeLower, EdgeFalling, FreeSecret }
     public Phase phase;
     public Camera playerCamera;
     public CharacterController capsule;
@@ -19,7 +19,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
     public bool thirdPerson=true, readDeviceInput=true;
     [Range(0,1)] public float life, mechanismProgress;
     public bool IsLower { get { return phase==Phase.FreeLower || phase==Phase.Settling; } }
-    public bool ControlsUnlocked { get { return phase==Phase.FreeUpper||phase==Phase.FreeLower; } }
+    public bool ControlsUnlocked { get { return phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret; } }
     Vector2 moveInput,lookInput;
     bool spaceHeld, usingGamepad;
     float triggerPressure;
@@ -118,13 +118,20 @@ public sealed class LiminalMechanismController : MonoBehaviour
             field.SetBirthOpening(birthPoint,Mathf.Sin(life*Mathf.PI)*.25f);
             if(life>=1){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;stateTime=0;}
         }
-        else if(phase==Phase.FreeUpper||phase==Phase.FreeLower)
+        else if(phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret)
         {
             yaw+=lookInput.x*2.0f;pitch=Mathf.Clamp(pitch-lookInput.y*2,-55,65);
             transform.rotation=gravityFrame*Quaternion.Euler(0,yaw,0);
             Move(dt);
+            if((phase==Phase.FreeUpper&&transform.position.y< -8)||(phase==Phase.FreeLower&&transform.position.y>8)){phase=Phase.EdgeFalling;stateTime=0;capsule.enabled=false;}
+            if(phase==Phase.FreeSecret&&transform.position.y< -35)Restart();
             if(phase==Phase.FreeUpper&&!presentation&&spaceHeld&&DistanceToMechanism()<=triggerRadius)
             {phase=Phase.Arming;capsule.enabled=false;mechanismProgress=0;stateTime=0;lastFoot=transform.position;}
+        }
+        else if(phase==Phase.EdgeFalling)
+        {
+            transform.position-=transform.up*8*dt;
+            if(stateTime>2)EnterSecret();
         }
         else if(phase==Phase.Arming)
         {
@@ -158,6 +165,15 @@ public sealed class LiminalMechanismController : MonoBehaviour
             if(stateTime>=settleSeconds){phase=Phase.FreeLower;capsule.enabled=true;stateTime=0;}
         }
         UpdateBody();
+    }
+    void EnterSecret()
+    {
+        if(!transform.parent.Find("The_forgotten_platform"))
+        {
+            var g=GameObject.CreatePrimitive(PrimitiveType.Cube);g.name="The_forgotten_platform";g.transform.SetParent(transform.parent,false);g.transform.position=new Vector3(0,-24,0);g.transform.localScale=new Vector3(24,1,24);g.GetComponent<Renderer>().sharedMaterial=field.concrete;
+            for(int i=0;i<5;i++){var stone=GameObject.CreatePrimitive(PrimitiveType.Cube);stone.name="Forgotten_fragment_"+i;stone.transform.SetParent(g.transform.parent,false);stone.transform.position=new Vector3(-6+i*3,-22.5f,7);stone.transform.localScale=new Vector3(.7f,2,.7f);stone.GetComponent<Renderer>().sharedMaterial=field.concrete;}
+        }
+        capsule.enabled=false;gravityFrame=Quaternion.identity;transform.rotation=Quaternion.identity;yaw=0;pitch=0;transform.position=new Vector3(0,-23.46f,-5);verticalSpeed=-1;supportIndex=-1;phase=Phase.FreeSecret;capsule.enabled=true;
     }
     public void BeginEarthquake()
     {
@@ -199,7 +215,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         jumpRequested=false;
         Vector3 direction=transform.right*moveInput.x+transform.forward*moveInput.y;
         capsule.Move((direction*speed+up*verticalSpeed)*dt);
-        Vector3 p=transform.position;p.x=Mathf.Clamp(p.x,-43,43);p.z=Mathf.Clamp(p.z,-43,43);transform.position=p;
+        // No invisible X/Z clamp: the physical slab edge is walkable and can be crossed.
     }
     void UpdateBody()
     {

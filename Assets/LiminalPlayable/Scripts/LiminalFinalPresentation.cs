@@ -16,6 +16,13 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
     {
         if(!player)player=GetComponent<LiminalMechanismController>();
         player.thirdPerson=false;
+        // Bounding boxes around hollow architecture used to block its visible openings.
+        foreach(var mf in player.field.environment.GetComponentsInChildren<MeshFilter>())
+        {
+            if(mf.name.StartsWith("Slab_")||!mf.sharedMesh)continue;
+            foreach(var box in mf.GetComponents<BoxCollider>()){box.enabled=false;Destroy(box);}
+            var mesh=mf.GetComponent<MeshCollider>();if(!mesh)mesh=mf.gameObject.AddComponent<MeshCollider>();mesh.sharedMesh=mf.sharedMesh;
+        }
         var marker=transform.parent.Find("MECHANISM__crossing_at_Z4");if(marker){seam=marker.GetComponent<LineRenderer>();if(seam)seam.enabled=false;}
         player.weather.lightningEnabled=false;
         var template=Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_Illustrated");
@@ -84,6 +91,7 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
             else text="something beneath you has shifted";
         }
         else if(p==LiminalMechanismController.Phase.Arming){text="";help="";}
+        if(p==LiminalMechanismController.Phase.FreeSecret)text="you found what the ground forgot";
         GUI.Label(new Rect(0,Screen.height-108,Screen.width,30),text,caption);
         GUI.Label(new Rect(0,Screen.height-77,Screen.width,24),help,small);
         float v=(p==LiminalMechanismController.Phase.Dormant||p==LiminalMechanismController.Phase.Forming)?player.life:p==LiminalMechanismController.Phase.Arming?player.mechanismProgress:-1;
