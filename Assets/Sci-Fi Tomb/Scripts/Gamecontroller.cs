@@ -4,6 +4,8 @@ using UnityEngine.UI;
 using UnityEngine.AI;
 using TMPro;
 
+// Replacement for the board-game Gamecontroller.cs supplied by the user.
+// Route tiles in ChessBoard use tags: BuffTile, DebuffTile, or MazeTile.
 public class Gamecontroller : MonoBehaviour
 {
     public GameObject Monkey;
@@ -25,38 +27,79 @@ public class Gamecontroller : MonoBehaviour
     public Camera Camera;
     public LayerMask LayerMask;
 
+    [Header("Special tile panels")]
+    public GameObject BuffCanvas;
+    public GameObject DebuffCanvas;
+    public GameObject MazeCanvas;
+    public TextMeshProUGUI MazeTimerText;
+    public float mazeTimeLimit = 10f;
+    public PlayerMovement2D MazePlayerMovement;
+    public Transform MazeStartPoint;
+
+    private enum SpecialMode { None, Buff, Debuff, Maze }
+    private SpecialMode specialMode = SpecialMode.None;
+    private readonly LinkedList<int> pendingMoves = new LinkedList<int>();
     private bool isMovingOneTile;
     private int targetTileIndex;
+    private int activeDirection = 1;
     private Vector3 targetWorldPosition;
     private float stepMoveSpeed = 4f;
+    private float previousTimeScale = 1f;
+    private float mazeTimeRemaining;
+    private Vector3 mazeStartPosition;
+    private Rigidbody2D mazePlayerBody;
 
-    void ButtonClick()
+    private void ButtonClick()
     {
-        if (DiceRolled || stepsleft > 0 || isMovingOneTile) return;
+        if (specialMode != SpecialMode.None || DiceRolled || pendingMoves.Count > 0 || isMovingOneTile)
+            return;
+
+        ThrowDice();
+    }
+
+    private void ThrowDice()
+    {
+        if (Dice == null || DeterministicDice == null)
+        {
+            Debug.LogError("Gamecontroller: assign Dice and DeterministicDice in the Inspector.");
+            return;
+        }
+
+        Rigidbody diceBody = Dice.GetComponent<Rigidbody>();
+        if (diceBody == null)
+        {
+            Debug.LogError("Gamecontroller: Dice needs a Rigidbody.");
+            return;
+        }
+
         Force = new Vector3(Random.Range(-100, 100), Random.Range(100, 200), Random.Range(-100, 100));
         Torque = new Vector3(Random.Range(100, 1000), Random.Range(100, 1000), Random.Range(100, 1000));
-        Dice.GetComponent<Rigidbody>().AddForce(Force * Random.Range(5, 10));
-        Dice.GetComponent<Rigidbody>().AddTorque(Torque * Random.Range(5, 100));
-        Dice.GetComponent<Rigidbody>().WakeUp();
+        diceBody.AddForce(Force * Random.Range(5, 10));
+        diceBody.AddTorque(Torque * Random.Range(5, 100));
+        diceBody.WakeUp();
         DeterministicDice.diceSleeping = false;
         DiceRolled = true;
     }
 
     public void CalculatePosition(int currentPostion)
     {
-        newPosition = currentPosition + 1;
-        currentPosition = newPosition >= maxPosition ? newPosition - maxPosition : newPosition;
+        int routeLength = ChessBoard == null ? 0 : ChessBoard.Count;
+        if (routeLength == 0) return;
+        currentPosition = (currentPosition + 1) % routeLength;
+        newPosition = currentPosition;
     }
 
     public void MoveMonkey1Step()
     {
+        if (pendingMoves.Count == 0 || isMovingOneTile) return;
         if (ChessBoard == null || ChessBoard.Count == 0 || Monkey == null)
         {
-            StopOnRouteError("Route blocked: the Monkey or grid route is missing.");
+            StopOnRouteError("Route blocked: the Monkey or ChessBoard route is missing.");
             return;
         }
 
-        targetTileIndex = (currentPosition + 1) % ChessBoard.Count;
+        activeDirection = pendingMoves.First.Value;
+        targetTileIndex = (currentPosition + activeDirection + ChessBoard.Count) % ChessBoard.Count;
         currentChessBoard = ChessBoard[targetTileIndex];
         if (currentChessBoard == null)
         {
@@ -64,8 +107,6 @@ public class Gamecontroller : MonoBehaviour
             return;
         }
 
-        // ChessBoard is the ordered list of black-and-white route squares. Move only
-        // between consecutive tile centers, so tan floor tiles can never become a target.
         Vector3 tilePosition = currentChessBoard.transform.position;
         targetWorldPosition = new Vector3(tilePosition.x, Monkey.transform.position.y, tilePosition.z);
         isMovingOneTile = true;
@@ -73,6 +114,7 @@ public class Gamecontroller : MonoBehaviour
 
     private void StopOnRouteError(string message)
     {
+        pendingMoves.Clear();
         stepsleft = 0;
         isMovingOneTile = false;
         if (Text != null) Text.SetText(message);
@@ -92,29 +134,159 @@ public class Gamecontroller : MonoBehaviour
         {
             Monkey.transform.position = targetWorldPosition;
             currentPosition = targetTileIndex;
-            stepsleft = Mathf.Max(0, stepsleft - 1);
+            if (pendingMoves.Count > 0) pendingMoves.RemoveFirst();
+            stepsleft = pendingMoves.Count;
             isMovingOneTile = false;
+
             if (Text != null) Text.SetText("Dice: " + DiceRoll + "  Steps left: " + stepsleft);
+            // Ignore special tiles passed during this roll. Only check the final tile.
+            if (pendingMoves.Count == 0)
+                HandleSpecialTile(currentChessBoard);
         }
     }
 
-    void Start()
+    private void HandleSpecialTile(GameObject tile)
     {
-        MonkeyAgent = Monkey.GetComponent<NavMeshAgent>();
-        if (MonkeyAgent != null)
+        if (tile == null || specialMode != SpecialMode.None) return;
+
+        switch (tile.tag)
         {
-            // The dice game moves the Monkey through explicit grid centers, not by free navigation.
-            Rigidbody monkeyBody = Monkey.GetComponent<Rigidbody>();
-            if (monkeyBody != null)
-            {
-                monkeyBody.isKinematic = true;
-                monkeyBody.useGravity = false;
-            }
-            stepMoveSpeed = Mathf.Max(0.1f, MonkeyAgent.speed);
-            MonkeyAgent.enabled = false;
+            case "BuffTile":
+                OpenStepPanel(BuffCanvas, SpecialMode.Buff);
+                break;
+            case "DebuffTile":
+                OpenStepPanel(DebuffCanvas, SpecialMode.Debuff);
+                break;
+            case "MazeTile":
+                StartMazeChallenge();
+                break;
+        }
+    }
+
+    private void OpenStepPanel(GameObject panel, SpecialMode mode)
+    {
+        if (panel == null)
+        {
+            Debug.LogError("Assign the matching BuffCanvas or DebuffCanvas in Gamecontroller.");
+            return;
         }
 
-        if (Monkey != null && ChessBoard != null && ChessBoard.Count > 0)
+        specialMode = mode;
+        previousTimeScale = Time.timeScale;
+        panel.SetActive(true);
+        Time.timeScale = 0f;
+    }
+
+    private void CloseStepPanel()
+    {
+        if (specialMode == SpecialMode.Buff)
+        {
+            if (BuffCanvas != null) BuffCanvas.SetActive(false);
+            specialMode = SpecialMode.None;
+            Time.timeScale = previousTimeScale;
+            PrependMoves(1, 2);
+        }
+        else if (specialMode == SpecialMode.Debuff)
+        {
+            if (DebuffCanvas != null) DebuffCanvas.SetActive(false);
+            specialMode = SpecialMode.None;
+            Time.timeScale = previousTimeScale;
+            PrependMoves(-1, 2);
+        }
+    }
+
+    private void StartMazeChallenge()
+    {
+        if (MazeCanvas == null || MazePlayerMovement == null)
+        {
+            Debug.LogError("Assign MazeCanvas and MazePlayerMovement in Gamecontroller.");
+            return;
+        }
+
+        specialMode = SpecialMode.Maze;
+        mazeTimeRemaining = mazeTimeLimit;
+
+        if (MazeStartPoint != null)
+        {
+            mazeStartPosition = MazeStartPoint.position;
+            MazePlayerMovement.transform.position = mazeStartPosition;
+            mazePlayerBody = MazePlayerMovement.GetComponent<Rigidbody2D>();
+            if (mazePlayerBody != null)
+                mazePlayerBody.position = new Vector2(mazeStartPosition.x, mazeStartPosition.y);
+        }
+
+        MazeCanvas.SetActive(true);
+        MazePlayerMovement.enabled = true;
+        UpdateMazeTimerText();
+    }
+
+    private void UpdateMazeTimer()
+    {
+        mazeTimeRemaining -= Time.unscaledDeltaTime;
+        UpdateMazeTimerText();
+        if (mazeTimeRemaining <= 0f)
+            FinishMazeChallenge(false);
+    }
+
+    private void UpdateMazeTimerText()
+    {
+        if (MazeTimerText != null)
+            MazeTimerText.SetText("Time: " + Mathf.Max(0f, mazeTimeRemaining).ToString("F1"));
+    }
+
+    // Called by MazeGoal when the 2D player reaches the exit.
+    public void MazeSucceeded()
+    {
+        FinishMazeChallenge(true);
+    }
+
+    private void FinishMazeChallenge(bool succeeded)
+    {
+        if (specialMode != SpecialMode.Maze) return;
+
+        specialMode = SpecialMode.None;
+        if (MazePlayerMovement != null) MazePlayerMovement.enabled = false;
+        if (MazeCanvas != null) MazeCanvas.SetActive(false);
+
+        // Win: forward 3 spaces. Timeout: backward 3 spaces.
+        PrependMoves(succeeded ? 1 : -1, 3);
+        if (Text != null)
+            Text.SetText(succeeded ? "Maze cleared! Move forward 3." : "Time's up! Move back 3.");
+    }
+
+    private void PrependMoves(int direction, int count)
+    {
+        for (int i = 0; i < count; i++)
+            pendingMoves.AddFirst(direction);
+        stepsleft = pendingMoves.Count;
+    }
+
+    private void AppendMoves(int direction, int count)
+    {
+        for (int i = 0; i < count; i++)
+            pendingMoves.AddLast(direction);
+        stepsleft = pendingMoves.Count;
+    }
+
+    private void Start()
+    {
+        if (Monkey != null)
+        {
+            MonkeyAgent = Monkey.GetComponent<NavMeshAgent>();
+            if (MonkeyAgent != null)
+            {
+                Rigidbody monkeyBody = Monkey.GetComponent<Rigidbody>();
+                if (monkeyBody != null)
+                {
+                    monkeyBody.isKinematic = true;
+                    monkeyBody.useGravity = false;
+                }
+                stepMoveSpeed = Mathf.Max(0.1f, MonkeyAgent.speed);
+                MonkeyAgent.enabled = false;
+            }
+        }
+
+        if (ChessBoard != null && ChessBoard.Count > 0 && Monkey != null)
         {
             currentPosition = ((currentPosition % ChessBoard.Count) + ChessBoard.Count) % ChessBoard.Count;
             GameObject startTile = ChessBoard[currentPosition];
@@ -124,47 +296,75 @@ public class Gamecontroller : MonoBehaviour
                 Monkey.transform.position = new Vector3(start.x, Monkey.transform.position.y, start.z);
                 currentChessBoard = startTile;
             }
+            if (maxPosition <= 0) maxPosition = ChessBoard.Count;
         }
-        DeterministicDice = Dice.GetComponent<DeterministicDice>();
-        Button btn = Button.GetComponent<Button>();
-        btn.onClick.AddListener(ButtonClick);
+
+        if (Dice != null) DeterministicDice = Dice.GetComponent<DeterministicDice>();
+        if (Button != null) Button.onClick.AddListener(ButtonClick);
         Camera = Camera.main;
-        if (maxPosition <= 0) maxPosition = ChessBoard.Count;
+
+        if (BuffCanvas != null) BuffCanvas.SetActive(false);
+        if (DebuffCanvas != null) DebuffCanvas.SetActive(false);
+        if (MazeCanvas != null) MazeCanvas.SetActive(false);
+
+        if (MazePlayerMovement == null && MazeCanvas != null)
+            MazePlayerMovement = MazeCanvas.GetComponentInChildren<PlayerMovement2D>(true);
+        if (MazePlayerMovement != null)
+        {
+            mazePlayerBody = MazePlayerMovement.GetComponent<Rigidbody2D>();
+            mazeStartPosition = MazeStartPoint != null ? MazeStartPoint.position : MazePlayerMovement.transform.position;
+            MazePlayerMovement.enabled = false;
+        }
     }
 
-    void Update()
+    private void Update()
     {
-        if (DiceRolled && DeterministicDice.diceSleeping)
+        if (specialMode == SpecialMode.Buff || specialMode == SpecialMode.Debuff)
+        {
+            if (Input.GetKeyDown(KeyCode.Escape)) CloseStepPanel();
+            return;
+        }
+
+        if (specialMode == SpecialMode.Maze)
+        {
+            UpdateMazeTimer();
+            return;
+        }
+
+        if (DiceRolled && DeterministicDice != null && DeterministicDice.diceSleeping)
         {
             DiceRoll = DeterministicDice.diceRoll;
-            Text.SetText("Dice Rolled: " + DiceRoll);
             DiceRolled = false;
-            stepsleft = Mathf.Max(0, DiceRoll);
+            AppendMoves(1, Mathf.Max(0, DiceRoll));
+            if (Text != null) Text.SetText("Dice Rolled: " + DiceRoll);
         }
 
         UpdateStepMovement();
+        if (specialMode != SpecialMode.None) return;
 
-        if (!isMovingOneTile && stepsleft > 0)
-        {
+        if (!isMovingOneTile && pendingMoves.Count > 0)
             MoveMonkey1Step();
-        }
 
-        if (!DiceRolled && stepsleft == 0 && !isMovingOneTile && Input.GetMouseButtonDown(0))
+        if (!DiceRolled && pendingMoves.Count == 0 && !isMovingOneTile &&
+            Input.GetMouseButtonDown(0) && Camera != null && Dice != null)
         {
             Vector3 mousePosition = Input.mousePosition;
-            mousePosition.z = Camera.main.nearClipPlane;
-            Ray ray = Camera.main.ScreenPointToRay(mousePosition);
-            RaycastHit hitData;
-            if (Physics.Raycast(ray, out hitData, 1000, ~LayerMask))
+            mousePosition.z = Camera.nearClipPlane;
+            Ray ray = Camera.ScreenPointToRay(mousePosition);
+            if (Physics.Raycast(ray, out RaycastHit hitData, 1000, ~LayerMask))
             {
                 Vector3 worldPosition = hitData.point;
                 Force = ((Dice.transform.position - worldPosition) * -1) * Random.Range(4, 8);
                 Torque = new Vector3(Random.Range(100, 1000), Random.Range(100, 1000), Random.Range(100, 1000));
-                Dice.GetComponent<Rigidbody>().AddForce(Force * Random.Range(5, 10));
-                Dice.GetComponent<Rigidbody>().AddTorque(Torque * Random.Range(5, 100));
-                Dice.GetComponent<Rigidbody>().WakeUp();
-                DeterministicDice.diceSleeping = false;
-                DiceRolled = true;
+                Rigidbody diceBody = Dice.GetComponent<Rigidbody>();
+                if (diceBody != null && DeterministicDice != null)
+                {
+                    diceBody.AddForce(Force * Random.Range(5, 10));
+                    diceBody.AddTorque(Torque * Random.Range(5, 100));
+                    diceBody.WakeUp();
+                    DeterministicDice.diceSleeping = false;
+                    DiceRolled = true;
+                }
             }
         }
     }

@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class MazeGoal : MonoBehaviour
 {
-    public GameObject mazeCanvas;
+    public Gamecontroller gameController;
+    private bool completed;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
-        {
-            mazeCanvas.SetActive(false);
-        }
+        if (completed || !other.CompareTag("Player")) return;
+
+        completed = true;
+        if (gameController != null)
+            gameController.MazeSucceeded();
+        else
+            Debug.LogError("Assign Gamecontroller to MazeGoal in the Inspector.");
     }
 }
