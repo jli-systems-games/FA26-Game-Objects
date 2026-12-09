@@ -6,6 +6,7 @@ public sealed class LiminalPlayableBootstrap : MonoBehaviour
 {
     public const string ResourceRoot="LiminalPlayable/";
     public bool ready;
+    public bool secondScenePreview;
     void Awake(){if(Application.isPlaying&&!transform.Find("GENERATED_PLAYABLE"))Build();}
     public GameObject Build()
     {
@@ -39,7 +40,7 @@ public sealed class LiminalPlayableBootstrap : MonoBehaviour
         var weather=weatherObj.AddComponent<LiminalWeather>();weather.follow=player.transform;weather.skyTemplate=sky;weather.dustMaterial=Resources.Load<Material>(ResourceRoot+"M_Dust");weather.lightningMaterial=Resources.Load<Material>(ResourceRoot+"M_Lightning");
         weather.upperLight=Directional(root.transform,"Overcast_upper",new Vector3(42,-24,0),new Color(.79f,.84f,.77f),.90f);
         weather.lowerLight=Directional(root.transform,"Overcast_other_side",new Vector3(222,-24,0),new Color(.60f,.72f,.90f),0);
-        var controller=player.AddComponent<LiminalMechanismController>();controller.body=body.transform;controller.playerCamera=camera;controller.capsule=capsule;controller.field=floor;controller.weather=weather;
+        var controller=player.AddComponent<LiminalMechanismController>();controller.body=body.transform;controller.playerCamera=camera;controller.capsule=capsule;controller.field=floor;controller.weather=weather;controller.startOnOtherSide=secondScenePreview;
         var crack=new GameObject("MECHANISM__crossing_at_Z4");crack.transform.SetParent(root.transform,false);crack.transform.position=new Vector3(0,0,4);
         // A restrained crack, aligned to the existing grid rather than an unrelated glowing portal.
         var line=crack.AddComponent<LineRenderer>();line.sharedMaterial=Resources.Load<Material>(ResourceRoot+"M_Seam");line.positionCount=3;line.useWorldSpace=true;line.startWidth=line.endWidth=.025f;line.SetPositions(new[]{new Vector3(-1.1f,.14f,4),new Vector3(0,.14f,4),new Vector3(0,.14f,5.1f)});

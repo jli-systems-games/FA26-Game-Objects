@@ -37,6 +37,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
     GUIStyle textStyle,smallStyle;
     string failure;
     public LiminalFinalPresentation presentation;
+    public SceneTwoLivingConcrete chapterTwo;
+    public bool startOnOtherSide;
 
     // Also usable by gamepad adapters and the editor's end-to-end input test.
     public void SetControlInput(Vector2 move,bool held,Vector2 look)
@@ -47,6 +49,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
         if(!GetComponent<LiminalHaptics>())gameObject.AddComponent<LiminalHaptics>().source=this;
         if(!presentation)presentation=gameObject.AddComponent<LiminalFinalPresentation>();
         presentation.player=this;
+        if(!chapterTwo)chapterTwo=gameObject.AddComponent<SceneTwoLivingConcrete>();
+        chapterTwo.player=this;
         field.Initialize();
         skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         var filters=body.GetComponentsInChildren<MeshFilter>(true);
@@ -57,11 +61,13 @@ public sealed class LiminalMechanismController : MonoBehaviour
         for(int i=0;i<pieces.Length;i++){piecePositions[i]=pieces[i].localPosition;pieceRotations[i]=pieces[i].localRotation;pieceScales[i]=pieces[i].localScale;}
         speed=4.8f;capsule.height=2.0f;capsule.center=new Vector3(0,1,0);
         Restart();
+        if(startOnOtherSide)EnterSecondSidePreview();
     }
     public void Restart()
     {
         if(!capsule)return;capsule.enabled=false;
         gravityFrame=Quaternion.identity;yaw=0;pitch=8;verticalSpeed=0;supportIndex=-1;stateTime=0;
+        if(chapterTwo)chapterTwo.ResetChapter();
         automaticQuake=false;QuakeStrength=0;jumpRequested=false;field.quake=0;
         if(presentation)presentation.ResetJourney();
         phase=Phase.Dormant;life=mechanismProgress=0;spaceHeld=false;
@@ -165,6 +171,12 @@ public sealed class LiminalMechanismController : MonoBehaviour
             if(stateTime>=settleSeconds){phase=Phase.FreeLower;capsule.enabled=true;stateTime=0;}
         }
         UpdateBody();
+    }
+    public void EnterSecondSidePreview()
+    {
+        capsule.enabled=false;gravityFrame=Quaternion.Euler(180,0,0);transform.rotation=gravityFrame;yaw=0;pitch=0;
+        Vector3 point=new Vector3(0,0,34);point.y=field.SurfaceAt(point,true)-.04f;transform.position=point;
+        life=1;phase=Phase.FreeLower;verticalSpeed=-1;supportIndex=-1;weather.SetOtherSide(1);capsule.enabled=true;UpdateBody();UpdateCamera(0);
     }
     void EnterSecret()
     {

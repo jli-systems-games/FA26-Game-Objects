@@ -53,6 +53,7 @@ public sealed class LiminalHaptics : MonoBehaviour
         float age=Time.time-impactTime;
         if(age<.22f&&phase!=LiminalMechanismController.Phase.Falling){float decay=Mathf.Exp(-age*22);low=Mathf.Max(low,.55f*decay);high=Mathf.Max(high,.25f*decay);}
         if(phase==LiminalMechanismController.Phase.Falling||phase==LiminalMechanismController.Phase.Dormant){low=high=resistance=0;impactTime=-10;}
+        if(source.chapterTwo&&source.chapterTwo.Active){low=Mathf.Max(low,source.chapterTwo.TouchFeedback);high=Mathf.Max(high,source.chapterTwo.TouchFeedback*.35f);}
         if(!feedbackEnabled||!focused)low=high=resistance=0;
         Low=Mathf.Clamp(low*intensity,0,maximumStrength);High=Mathf.Clamp(high*intensity,0,maximumStrength);RequestedResistance=resistance;
         onFeedback.Invoke(Low,High);

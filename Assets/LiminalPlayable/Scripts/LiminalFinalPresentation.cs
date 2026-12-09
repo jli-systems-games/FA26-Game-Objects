@@ -91,6 +91,7 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
             else text="something beneath you has shifted";
         }
         else if(p==LiminalMechanismController.Phase.Arming){text="";help="";}
+        if(p==LiminalMechanismController.Phase.FreeLower&&player.chapterTwo)text=player.chapterTwo.Caption(pad,out help);
         if(p==LiminalMechanismController.Phase.FreeSecret)text="you found what the ground forgot";
         GUI.Label(new Rect(0,Screen.height-108,Screen.width,30),text,caption);
         GUI.Label(new Rect(0,Screen.height-77,Screen.width,24),help,small);
