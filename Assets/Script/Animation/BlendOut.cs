@@ -7,12 +7,6 @@ public class BlendOut : MonoBehaviour
     private Image image;
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        gameObject.SetActive(false);
-    }
-
     
     void OnEnable()
     {

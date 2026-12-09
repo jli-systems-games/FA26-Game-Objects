@@ -9,14 +9,21 @@ public class PlayerWeaponSelect : MonoBehaviour
     public GameObject roninPack;
     public GameObject guardPack;
 
+
+    public GameObject[] NeedtoDisable;
+
     void OnEnable()
     {
         cowboyPack.SetActive(false);
         roninPack.SetActive(false);
         guardPack.SetActive(false);
 
+
         cover.SetActive(true);
         selectCanvas.SetActive(false);
+        
+        foreach (var obj in NeedtoDisable)
+            obj.SetActive(false);
 
         Time.timeScale = 0f;
     }
@@ -27,12 +34,14 @@ public class PlayerWeaponSelect : MonoBehaviour
 
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
             ShowCharacterSelect();
+        
     }
 
     public void ShowCharacterSelect()
     {
         cover.SetActive(false);
         selectCanvas.SetActive(true);
+
     }
 
     public void ChooseCowboy()
@@ -40,6 +49,8 @@ public class PlayerWeaponSelect : MonoBehaviour
         cowboyPack.SetActive(true);
         selectCanvas.SetActive(false);
         Time.timeScale = 1f;
+        foreach (var obj in NeedtoDisable)
+            obj.SetActive(true);
     }
 
     public void ChooseRonin()
@@ -47,6 +58,8 @@ public class PlayerWeaponSelect : MonoBehaviour
         roninPack.SetActive(true);
         selectCanvas.SetActive(false);
         Time.timeScale = 1f;
+        foreach (var obj in NeedtoDisable)
+            obj.SetActive(true);
     }
 
     public void ChooseGuard()
@@ -54,5 +67,7 @@ public class PlayerWeaponSelect : MonoBehaviour
         guardPack.SetActive(true);
         selectCanvas.SetActive(false);
         Time.timeScale = 1f;
+        foreach (var obj in NeedtoDisable)
+            obj.SetActive(true);
     }
 }

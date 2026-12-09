@@ -8,10 +8,11 @@ public class GuardSkill : MonoBehaviour
 
     private float timer;
 
-    public float CD = 10f;
+    public float CD = 15f;
     private float cdTimer = 0f;
 
     public GameObject cdCover;
+    public float duration = 3f;
 
     void OnEnable()
     {
@@ -33,7 +34,7 @@ public class GuardSkill : MonoBehaviour
 
         if (cdTimer <= 0f && !shieldModel.activeSelf && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            CharacterHealth.invincibleTime += 1f;
+            CharacterHealth.invincibleTime += duration;
             PistolAttack.allowAttack = false;
             shieldModel.SetActive(true);
         }
