@@ -27,7 +27,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
     {
         if(!player)player=GetComponent<LiminalMechanismController>();
         var world=new GameObject("SCENE_TWO__CONCRETE_LEARNS_TO_LIVE");WorldRoot=world.transform;WorldRoot.SetParent(transform.parent,false);WorldRoot.position=new Vector3(0,-2.7f,0);WorldRoot.rotation=Quaternion.Euler(180,0,0);
-        var concrete=player.field.concrete;livingMesh=BuildLifeMesh();
+        var concrete=new Material(Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_Illustrated"));concrete.SetFloat("_Industrial",0);concrete.SetColor("_BaseColor",new Color(.86f,.88f,.83f));owned.Add(concrete);livingMesh=BuildLifeMesh();
         Color[] centers={new Color(.78f,.39f,.47f),new Color(.72f,.65f,.32f),new Color(.43f,.48f,.76f)};
         Color[] edges={new Color(.30f,.64f,.54f),new Color(.55f,.41f,.65f),new Color(.32f,.67f,.65f)};
         for(int i=0;i<3;i++)

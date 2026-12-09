@@ -47,6 +47,7 @@ public sealed class LiminalFloor : MonoBehaviour
     }
     public Vector3 NearestGap(Vector3 point)
     {return new Vector3(minX+(Mathf.Round((point.x-minX)/pitch-.5f)+.5f)*pitch,0,minZ+(Mathf.Round((point.z-minZ)/pitch-.5f)+.5f)*pitch);}
+    public void SetMaterial(Material material){concrete=material;foreach(var tile in records)if(tile.renderer)tile.renderer.sharedMaterial=material;}
     public void SetOpening(Vector3 point,float p){mechanism=point;opening=Mathf.Clamp01(p);}
     public void SetBirthOpening(Vector3 point,float p){birth=point;birthOpening=Mathf.Clamp01(p);}
     Vector3 Offset(Tile rec,float t)

@@ -30,6 +30,7 @@ public sealed class LiminalWeather : MonoBehaviour
         wind=gameObject.AddComponent<AudioSource>();wind.clip=windClip;wind.loop=true;wind.playOnAwake=false;wind.volume=.25f;
         thunder=gameObject.AddComponent<AudioSource>();thunder.clip=thunderClip;thunder.playOnAwake=false;thunder.volume=.18f;
     }
+    public void PlayPressureRelease(Vector3 point){if(thunderClip)AudioSource.PlayClipAtPoint(thunderClip,point,.3f);}
     public void PlayGroundRumble(){if(thunder){thunder.volume=.35f;thunder.Play();}}
     public void StartAudioFromGesture(){if(!audioStarted&&wind){wind.Play();audioStarted=true;}}
     public void SetOtherSide(float p){otherSide=Mathf.Clamp01(p);}
@@ -60,3 +61,4 @@ public sealed class LiminalWeather : MonoBehaviour
     }
     void OnDestroy(){if(sky)Destroy(sky);if(windClip)Destroy(windClip);if(thunderClip)Destroy(thunderClip);}
 }
+
