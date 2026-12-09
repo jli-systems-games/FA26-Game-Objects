@@ -1,5 +1,8 @@
 using System;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 public sealed class LiminalMechanismController : MonoBehaviour
 {
@@ -18,7 +21,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
     public bool IsLower { get { return phase==Phase.FreeLower || phase==Phase.Settling; } }
     public bool ControlsUnlocked { get { return phase==Phase.FreeUpper||phase==Phase.FreeLower; } }
     Vector2 moveInput,lookInput;
-    bool spaceHeld;
+    bool spaceHeld, usingGamepad;
+    float triggerPressure;
     float yaw,pitch=8,verticalSpeed,stateTime;
     Quaternion gravityFrame=Quaternion.identity,fallRotationStart,fallRotationEnd,fallFrameEnd,eyeRotationStart;
     Vector3 fallStart,fallEnd,eyeStart,eyeEnd,lastFoot;
@@ -32,10 +36,11 @@ public sealed class LiminalMechanismController : MonoBehaviour
 
     // Also usable by gamepad adapters and the editor's end-to-end input test.
     public void SetControlInput(Vector2 move,bool held,Vector2 look)
-    { moveInput=Vector2.ClampMagnitude(move,1);spaceHeld=held;lookInput=look; }
+    { moveInput=Vector2.ClampMagnitude(move,1);spaceHeld=held;triggerPressure=held?1:0;usingGamepad=false;lookInput=look; }
     void Start()
     {
         if(!field||!playerCamera||!capsule||!body){failure="Scene setup incomplete. Use Tools > Liminal Playable > Rebuild Preview Scene.";enabled=false;return;}
+        if(!GetComponent<LiminalHaptics>())gameObject.AddComponent<LiminalHaptics>().source=this;
         field.Initialize();
         skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         var filters=body.GetComponentsInChildren<MeshFilter>(true);
@@ -66,6 +71,29 @@ public sealed class LiminalMechanismController : MonoBehaviour
             lookInput=Input.GetMouseButton(1)?new Vector2(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y")):Vector2.zero;
             if(Input.GetKeyDown(KeyCode.V))thirdPerson=!thirdPerson;
             if(Input.GetKeyDown(KeyCode.R))Restart();
+            triggerPressure=spaceHeld?1:0;
+#if ENABLE_INPUT_SYSTEM
+            var pad=Gamepad.current;
+            if(pad!=null)
+            {
+                Vector2 stick=pad.leftStick.ReadValue(), view=pad.rightStick.ReadValue();
+                float pressure=pad.rightTrigger.ReadValue();
+                bool active=stick.sqrMagnitude>.01f||view.sqrMagnitude>.01f||pad.buttonSouth.isPressed||pressure>.05f||pad.buttonNorth.wasPressedThisFrame;
+                if(active)usingGamepad=true;
+                if(moveInput.sqrMagnitude>.01f||Input.GetKeyDown(KeyCode.Space)||Input.GetMouseButton(1))usingGamepad=false;
+                if(usingGamepad)
+                {
+                    moveInput=Vector2.ClampMagnitude(stick,1);
+                    lookInput=view*(90f*Time.deltaTime);
+                    bool birth=phase==Phase.Dormant||phase==Phase.Forming;
+                    spaceHeld=birth?pad.buttonSouth.isPressed:pressure>.08f;
+                    triggerPressure=birth?(spaceHeld?1:0):Mathf.InverseLerp(.08f,.95f,pressure);
+                    if(pad.buttonNorth.wasPressedThisFrame)thirdPerson=!thirdPerson;
+                    if(pad.selectButton.wasPressedThisFrame)Restart();
+                }
+            }
+            else usingGamepad=false;
+#endif
         }
         float dt=Mathf.Min(Time.deltaTime,.05f);stateTime+=dt;
         field.Step(Time.time);
@@ -87,7 +115,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         }
         else if(phase==Phase.Arming)
         {
-            mechanismProgress=Mathf.MoveTowards(mechanismProgress,spaceHeld?1:0,dt/Mathf.Max(.1f,mechanismHoldSeconds));
+            mechanismProgress=Mathf.MoveTowards(mechanismProgress,spaceHeld?triggerPressure:0,dt/Mathf.Max(.1f,mechanismHoldSeconds));
             field.SetOpening(mechanismPoint,mechanismProgress);
             Vector3 p=Vector3.Lerp(lastFoot,new Vector3(mechanismPoint.x,lastFoot.y,mechanismPoint.z),Smooth(mechanismProgress));
             p.y=field.SurfaceAt(mechanismPoint,false)+.04f;transform.position=p;
@@ -226,6 +254,13 @@ public sealed class LiminalMechanismController : MonoBehaviour
             GUI.Box(new Rect(x-130,y-18,260,36),GUIContent.none);
             GUI.Label(new Rect(x-130,y-18,260,36),marker,textStyle);
             title=distance<=triggerRadius?"HOLD SPACE — OPEN THE CRACK":"WALK TOWARDS THE CRACK MARKER";
+        }
+        if(usingGamepad)
+        {
+            if(phase==Phase.Dormant||phase==Phase.Forming)title="HOLD X — BECOME A BODY";
+            else if(phase==Phase.FreeUpper)title=DistanceToMechanism()<=triggerRadius?"SQUEEZE R2 — OPEN THE CRACK":"FOLLOW THE CRACK MARKER";
+            else if(phase==Phase.Arming)title="SQUEEZE R2 FULLY — LET GO TO CANCEL";
+            hint="Left stick: move · Right stick: look · Triangle: view · Create: restart";
         }
         if(!string.IsNullOrEmpty(failure))title=failure;
         GUI.Label(new Rect(0,Screen.height-83,Screen.width,30),title,textStyle);GUI.Label(new Rect(0,Screen.height-52,Screen.width,25),hint,smallStyle);
