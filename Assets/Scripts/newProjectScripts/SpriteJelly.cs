@@ -18,11 +18,11 @@ public class Sprite : MonoBehaviour
             transform.position += new Vector3(0, speed, 0) * Time.deltaTime;
         }
 
-        if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) {
+        else if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) {
             transform.position += new Vector3(0, -speed, 0) * Time.deltaTime;
         }
 
-        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) {
+        else if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) {
             transform.position += new Vector3(-speed, 0, 0) * Time.deltaTime;
         }
 
