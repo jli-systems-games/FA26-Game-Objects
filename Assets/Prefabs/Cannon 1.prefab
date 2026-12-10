@@ -100,6 +100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2237141416968603972}
+  - component: {fileID: 4745188503257913899}
   m_Layer: 0
   m_Name: Appearance
   m_TagString: Untagged
@@ -124,6 +125,27 @@ Transform:
   - {fileID: 7872800769013206817}
   m_Father: {fileID: 7852125175805757948}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &4745188503257913899
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3291214837340516570}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 3, z: 3}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3350773899092633100
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,7 +373,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7ac40ff14da644c80421ad4bf074ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisappearOnTime
-  duration: 0.5
+  duration: 0.7
 --- !u!82 &5423188165511875276
 AudioSource:
   m_ObjectHideFlags: 0
@@ -477,7 +499,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 2.7275}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6180471164855137560}
@@ -500,7 +522,7 @@ MonoBehaviour:
   player: {fileID: 0}
   laserBeam: {fileID: 9083365059173533365}
   Hint: {fileID: 4481954913958298958}
-  attackRange: 15
+  attackRange: 25
   aimSpeed: 90
   prepareTime: 1
   fireTime: 2
@@ -1168,7 +1190,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: b854c0cf9897e0441ab35a99fdd5b483, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 4b8d9e097cc3351408f2bf01598e41e2, type: 2}
+      objectReference: {fileID: 2100000, guid: 030a1ca4185f01041b52b2216e0a393d, type: 2}
     - target: {fileID: 919132149155446097, guid: b854c0cf9897e0441ab35a99fdd5b483, type: 3}
       propertyPath: m_Name
       value: turret03
@@ -1234,7 +1256,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: ab7ed6b7a8f01ab4591b833f8ffe2f3b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 4b8d9e097cc3351408f2bf01598e41e2, type: 2}
+      objectReference: {fileID: 2100000, guid: 0168f8d4830d5e944b4858eb06da0da1, type: 2}
     - target: {fileID: 919132149155446097, guid: ab7ed6b7a8f01ab4591b833f8ffe2f3b, type: 3}
       propertyPath: m_Name
       value: turretBase

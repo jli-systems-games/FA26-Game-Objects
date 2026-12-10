@@ -11,7 +11,7 @@ public class AreaText : MonoBehaviour
     public string message;
     public Sprite picture;
 
-    public GameObject blackBackground;
+
 
     void OnTriggerEnter(Collider other)
     {
@@ -20,7 +20,7 @@ public class AreaText : MonoBehaviour
         text.text = message;
         guidePicture.sprite = picture;
         guidePicture.gameObject.SetActive(picture != null);
-        blackBackground.SetActive(true);
+
     }
 
     void OnTriggerExit(Collider other)
@@ -30,6 +30,6 @@ public class AreaText : MonoBehaviour
         guidePicture.sprite = null;
         guidePicture.gameObject.SetActive(false);
         text.text = "";
-        blackBackground.SetActive(false);
+
     }
 }

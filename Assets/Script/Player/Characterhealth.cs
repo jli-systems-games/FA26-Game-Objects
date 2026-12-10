@@ -5,9 +5,12 @@ public class CharacterHealth : MonoBehaviour
     public int health = 5;
     public static float invincibleTime = 0f;
     public GameObject[] Hearts;
-
+    public GameObject[] EmptyHearts;
     public GameObject loseUI;
     private int maxHealth;
+
+    public GameObject fullHpHint;
+
     public GameObject healingEffect;
     public GameObject damageEffect;
     //RefreshHearts 刷血量UI
@@ -31,12 +34,21 @@ public class CharacterHealth : MonoBehaviour
     {
         RefreshHearts();
         maxHealth = health;
+        for (int i = 0; i < EmptyHearts.Length; i++)
+        {
+            EmptyHearts[i].SetActive(maxHealth > i);
+        }
     }
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("potion")&& health < maxHealth)
+        if (other.CompareTag("potion"))
         {
+            if (health >= maxHealth) {
+                fullHpHint.SetActive(true);
+                return;
+            }
+            
             health += 1;
             RefreshHearts();
             Destroy(other.gameObject);

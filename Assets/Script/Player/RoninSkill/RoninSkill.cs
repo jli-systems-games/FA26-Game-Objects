@@ -75,4 +75,11 @@ public class RoninSkill : MonoBehaviour
         float scale = Mathf.Max(0f, cdTimer / CD);
         cdCover.transform.localScale = new Vector3(scale, scale, 1f);
     }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Portal") ) return;
+        cdTimer = 0f;
+
+    }
 }

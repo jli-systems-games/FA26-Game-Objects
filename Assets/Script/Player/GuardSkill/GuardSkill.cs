@@ -61,8 +61,13 @@ public class GuardSkill : MonoBehaviour
         cdCover.transform.localScale = new Vector3(scale, scale, 1f);
     }
 
-    void OnTriggerStay(Collider other)
+    void OnTriggerEnter(Collider other)
     {
+        if (other.CompareTag("Portal") )
+        {
+            cdTimer = 0f;
+        }
+
         if (!other.CompareTag("EnemyAttack")) return;
         if (CharacterHealth.invincibleTime <= 0f) return;
         if (shockwave.activeSelf) return;
@@ -70,4 +75,5 @@ public class GuardSkill : MonoBehaviour
         timer = 0f;
         shockwave.SetActive(true);
     }
+
 }

@@ -108,7 +108,7 @@ MonoBehaviour:
   enemy: {fileID: 3898105971428281162}
   player: {fileID: 0}
   attackRange: 7
-  sightRange: 10
+  sightRange: 15
   speed: 3
   turnSpeed: 180
   allowChase: 1
@@ -129,7 +129,7 @@ MonoBehaviour:
   laserBeam: {fileID: 7633310399914911601}
   chasingLogic: {fileID: 1140923293092646432}
   Hint: {fileID: 5286090384901557623}
-  attackRange: 7
+  attackRange: 10
   aimSpeed: 180
   prepareTime: 0.5
   fireTime: 0.3
@@ -153,8 +153,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5, y: 1, z: 7}
-  m_Center: {x: 0, y: 1, z: 3.5}
+  m_Size: {x: 0.5, y: 1, z: 9}
+  m_Center: {x: 0, y: 1, z: 5}
 --- !u!82 &8555588124530959749
 AudioSource:
   m_ObjectHideFlags: 0
@@ -507,7 +507,7 @@ Transform:
   m_GameObject: {fileID: 2427438009819508512}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 0, z: 0.082}
+  m_LocalPosition: {x: 0, y: 0, z: 0.021}
   m_LocalScale: {x: 0.4, y: 31.352999, z: 0.14285713}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -792,7 +792,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6206985329667400514
 Transform:
   m_ObjectHideFlags: 0
@@ -1184,8 +1184,8 @@ Transform:
   m_GameObject: {fileID: 6235967187533562874}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.1, z: 3.68}
-  m_LocalScale: {x: 0.6227347, y: 6.905862, z: 1}
+  m_LocalPosition: {x: 0, y: 0.1, z: 5.07}
+  m_LocalScale: {x: 0.6227347, y: 10.3484335, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6206985329667400514}
@@ -1414,7 +1414,7 @@ MonoBehaviour:
   enemy: {fileID: 3898105971428281162}
   player: {fileID: 0}
   attackRange: 3
-  sightRange: 10
+  sightRange: 14
   speed: 6
   turnSpeed: 270
   allowChase: 1
@@ -1759,8 +1759,8 @@ Transform:
   m_GameObject: {fileID: 7633310399914911601}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.81, z: 3.5}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 6.1381598}
+  m_LocalPosition: {x: 0, y: 0.81, z: 5.22}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 9.016343}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4019021271729414237}
@@ -2374,8 +2374,8 @@ MonoBehaviour:
   enemy: {fileID: 3898105971428281162}
   player: {fileID: 0}
   attackRange: 2
-  sightRange: 10
-  speed: 7
+  sightRange: 14
+  speed: 10
   turnSpeed: 180
   allowChase: 1
 --- !u!114 &9008530200486514297

@@ -34,7 +34,11 @@ public class EnemyMainLogic : MonoBehaviour
         {
             Instantiate(healthPotionPrefab, transform.position, healthPotionPrefab.transform.rotation);
         }
-        Instantiate(deathSoundPrefab, transform.position, deathSoundPrefab.transform.rotation);
+        if (deathSoundPrefab != null)
+        {
+            Instantiate(deathSoundPrefab, transform.position, deathSoundPrefab.transform.rotation);
+        }
+        
 
         Destroy(gameObject);
     }

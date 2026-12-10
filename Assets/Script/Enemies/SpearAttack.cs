@@ -89,7 +89,7 @@ public class SpearAttack : MonoBehaviour
 
         if (timer < prepareTime) return;
 
-        if (!damageCollider.enabled && timer < prepareTime + attackTime)
+        if (!damageCollider.enabled && timer < prepareTime + attackTime) //Only play once
             GetComponent<AudioSource>().Play();
 
         float thrustTime = timer - prepareTime;
