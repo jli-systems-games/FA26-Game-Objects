@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Chaseing : MonoBehaviour
 {
@@ -45,7 +47,7 @@ public class Chaseing : MonoBehaviour
 
         if (elapsed >= progressClip.length)
         {
-            FinishChase();
+            StartCoroutine(FinishChase());
             return;
         }
 
@@ -77,14 +79,25 @@ public class Chaseing : MonoBehaviour
         headAnimator.SetFloat("ProgressTime", elapsed / progressClip.length);
     }
 
-    void FinishChase()
+    IEnumerator FinishChase()
     {
         Finished = true;
 
         progress.SetActive(false);
         progressEnd.SetActive(true);
 
+        Animator endAnimator = progressEnd.GetComponentInChildren<Animator>();
+
         medoLiAnimator.SetLayerWeight(catchLayer, 1f);
         medoLiAnimator.Play("Catch.Catch", catchLayer, 0f);
+
+        yield return null;
+
+        yield return new WaitUntil(() =>
+            endAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f &&
+            medoLiAnimator.GetCurrentAnimatorStateInfo(catchLayer).normalizedTime >= 1f
+        );
+
+        SceneManager.LoadScene("End");
     }
 }

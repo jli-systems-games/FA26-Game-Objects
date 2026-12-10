@@ -1,17 +1,24 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class RunPlayer : MonoBehaviour
 {
     public Chaseing chase;
     public Animator playerAnimator;
-    public BoxCollider2D standingCollider;
-    public BoxCollider2D downCollider;
 
-    public float jumpHeight = 3.5f;
-    public float jumpDuration = 0.8f;
+    public float jumpHeight = 4f;
+
+    [Min(0.01f)]
+    public float jumpDuration = 1.5f;
+
+    [Range(0.1f, 1f)]
+    public float downHeightRatio = 0.5f;
 
     private Rigidbody2D body;
+    private BoxCollider2D hitbox;
+    private Vector2 standingSize;
+    private Vector2 standingOffset;
+
     private float groundY;
     private float jumpTime;
     private bool jumping;
@@ -20,33 +27,37 @@ public class RunPlayer : MonoBehaviour
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
-        groundY = body.position.y;
+        hitbox = GetComponent<BoxCollider2D>();
 
-        standingCollider.enabled = true;
-        downCollider.enabled = false;
+        if (playerAnimator == null)
+            playerAnimator = GetComponentInChildren<Animator>();
+
+        groundY = body.position.y;
+        standingSize = hitbox.size;
+        standingOffset = hitbox.offset;
     }
 
     void Update()
     {
         if (chase.Finished)
         {
-            SetCrouch(false);
-
             if (jumping)
-            {
-                jumping = false;
-                body.position = new Vector2(body.position.x, groundY);
-            }
+                Land();
 
+            SetCrouch(false);
             return;
         }
 
-        SetCrouch(!jumping && Input.GetKey(KeyCode.DownArrow));
+        if (jumping)
+            return;
 
-        if (!jumping && !crouching && Input.GetKeyDown(KeyCode.UpArrow))
+        SetCrouch(Input.GetKey(KeyCode.DownArrow));
+
+        if (!crouching && Input.GetKeyDown(KeyCode.UpArrow))
         {
-            jumping = true;
             jumpTime = 0f;
+            jumping = true;
+            playerAnimator.enabled = false;
         }
     }
 
@@ -56,13 +67,26 @@ public class RunPlayer : MonoBehaviour
             return;
 
         jumpTime += Time.fixedDeltaTime;
-        float t = Mathf.Clamp01(jumpTime / jumpDuration);
+
+        if (jumpTime >= jumpDuration)
+        {
+            Land();
+            return;
+        }
+
+        float t = jumpTime / jumpDuration;
         float height = 4f * jumpHeight * t * (1f - t);
 
         body.MovePosition(new Vector2(body.position.x, groundY + height));
+    }
 
-        if (t >= 1f)
-            jumping = false;
+    void Land()
+    {
+        jumping = false;
+        body.position = new Vector2(body.position.x, groundY);
+
+        playerAnimator.enabled = true;
+        playerAnimator.Play("Base Layer.Chasing", 0, 0f);
     }
 
     void SetCrouch(bool value)
@@ -71,8 +95,12 @@ public class RunPlayer : MonoBehaviour
             return;
 
         crouching = value;
-        standingCollider.enabled = !crouching;
-        downCollider.enabled = crouching;
+
+        float height = crouching ? standingSize.y * downHeightRatio : standingSize.y;
+        float offsetY = standingOffset.y - (standingSize.y - height) / 2f;
+
+        hitbox.size = new Vector2(standingSize.x, height);
+        hitbox.offset = new Vector2(standingOffset.x, offsetY);
 
         string state = crouching ? "Base Layer.Down" : "Base Layer.Chasing";
         playerAnimator.Play(state, 0, 0f);
