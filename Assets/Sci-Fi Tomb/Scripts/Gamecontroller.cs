@@ -235,7 +235,50 @@ public class Gamecontroller : MonoBehaviour
             case "MazeTile":
                 StartMazeChallenge();
                 break;
+            case "teleport":
+                TeleportMonkeyToRandomFloor();
+                break;
         }
+    }
+
+    private void TeleportMonkeyToRandomFloor()
+    {
+        if (Monkey == null || ChessBoard == null || ChessBoard.Count == 0)
+            return;
+
+        List<int> destinations = new List<int>();
+
+        // Select another teleport tile from the route, excluding the current tile.
+        for (int i = 0; i < ChessBoard.Count; i++)
+        {
+            if (i != currentPosition &&
+                ChessBoard[i] != null &&
+                ChessBoard[i].CompareTag("teleport"))
+            {
+                destinations.Add(i);
+            }
+        }
+
+        if (destinations.Count == 0)
+        {
+            Debug.LogWarning("No other ChessBoard tile tagged 'teleport' was found.");
+            return;
+        }
+
+        int destinationIndex = destinations[Random.Range(0, destinations.Count)];
+        GameObject destination = ChessBoard[destinationIndex];
+        Vector3 destinationPosition = destination.transform.position;
+
+        Monkey.transform.position = new Vector3(
+            destinationPosition.x,
+            Monkey.transform.position.y,
+            destinationPosition.z);
+
+        currentPosition = destinationIndex;
+        currentChessBoard = destination;
+
+        if (Text != null)
+            Text.SetText("Teleported!");
     }
 
     private void OpenStepPanel(GameObject panel, SpecialMode mode)
