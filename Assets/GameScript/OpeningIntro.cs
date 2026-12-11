@@ -17,7 +17,7 @@ public class OpeningIntro : MonoBehaviour
     {
         "Legend tells of an ancient recipe for the most delicious soup in the world.",
         "Its most important ingredient is a creature called MendoLi.",
-        "These creatures are said to live in an enchanted forest...",
+        "These creatures are said to live in the magical forest...",
         "And so Nico, a beastfolk gourmet, sets off to taste this legendary soup!"
     };
 
