@@ -4,6 +4,9 @@ public class PlayerSuika : MonoBehaviour
 {
     public float speed;
 
+    public GameObject spritePrefab;
+    public Transform sphereSpawn;
+
     // Update is called once per frame
     void Update()
     {
@@ -19,7 +22,11 @@ public class PlayerSuika : MonoBehaviour
         }
 
 
-        
+        //spawn object
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            Instantiate(spritePrefab, sphereSpawn.position, sphereSpawn.rotation);
+        }
         
     }
 }
