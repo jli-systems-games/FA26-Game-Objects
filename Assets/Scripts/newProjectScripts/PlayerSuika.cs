@@ -5,6 +5,7 @@ public class PlayerSuika : MonoBehaviour
     public float speed;
 
 
+
     // Update is called once per frame
     void Update()
     {
@@ -19,6 +20,6 @@ public class PlayerSuika : MonoBehaviour
             transform.position += new Vector3(speed, 0, 0) * Time.deltaTime;
         }
 
-        
+
     }
 }
