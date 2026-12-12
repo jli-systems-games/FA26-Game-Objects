@@ -17,8 +17,8 @@ public class Story : MonoBehaviour
     [TextArea]
     public string[] lines =
     {
-        "I made it! The magic forest!",
-        "I bet MedoLi live in groups! That's why I'm wearing this plushie. Maybe it'll lure one over!",
+        "Here am I! The magic forest!",
+        "I bet MedoLi live in groups! So I'm wearing a plushie!",
         "Let's look around!"
     };
 
@@ -113,12 +113,6 @@ public class Story : MonoBehaviour
     {
         int layer = nicoAnimator.GetLayerIndex(entranceLayer);
 
-        if (layer < 0)
-        {
-            Debug.LogError("Missing MoveIn animation layer.");
-            yield break;
-        }
-
         nicoAnimator.SetLayerWeight(layer, 1f);
         nicoAnimator.Play("Base Layer.Moving", 0, 0f);
         nicoAnimator.Update(0f);
@@ -144,6 +138,9 @@ public class Story : MonoBehaviour
 
     void Update()
     {
+        if (ExitMenu.IsOpen)
+            return;
+
         switch (phase)
         {
             case Phase.Talk:
@@ -254,6 +251,8 @@ public class Story : MonoBehaviour
         SetPhase(Phase.Waiting);
 
         yield return new WaitForSeconds(2f);
+        while (ExitMenu.IsOpen)
+            yield return null;
 
         SetPhase(Phase.Busy);
 
@@ -338,7 +337,10 @@ public class Story : MonoBehaviour
         {
             yield return null;
 
-            if (Input.GetMouseButtonDown(0) || letterDelay <= 0f)
+            if (ExitMenu.IsOpen)
+                continue;
+
+            if (ExitMenu.DialogueClick() || letterDelay <= 0f)
             {
                 dialogueText.maxVisibleCharacters = count;
                 break;
@@ -408,13 +410,13 @@ public class Story : MonoBehaviour
 
         if ((phase == Phase.Talk || phase == Phase.NpcDialogue)
             && nearby.Count > 0)
-            message = "Press E to talk";
+            message = "Press E to interact";
 
         else if (phase == Phase.FirstSpace)
-            message = "Hold Space to search";
+            message = "Hold Space to enter searching mode.";
 
         else if (phase == Phase.SecondSpace)
-            message = "Hold Space to search again";
+            message = "Hold Space to enter searching mode.";
 
         if (message == currentPrompt)
             return;
@@ -455,7 +457,7 @@ public class Story : MonoBehaviour
     {
         yield return null;
 
-        while (animator.GetCurrentAnimatorStateInfo(layer).normalizedTime < 1f)
+        while (ExitMenu.IsOpen || animator.GetCurrentAnimatorStateInfo(layer).normalizedTime < 1f)
             yield return null;
     }
 
@@ -465,6 +467,6 @@ public class Story : MonoBehaviour
         {
             yield return null;
         }
-        while (!Input.GetMouseButtonDown(0));
+        while (!ExitMenu.DialogueClick());
     }
 }

@@ -39,6 +39,9 @@ public class RunPlayer : MonoBehaviour
 
     void Update()
     {
+        if (ExitMenu.IsOpen)
+            return;
+
         if (chase.Finished)
         {
             if (jumping)

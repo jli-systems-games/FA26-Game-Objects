@@ -17,6 +17,11 @@ public class ForeverMenu : MonoBehaviour
         panel.SetActive(true);
     }
 
+    public void CloseDifficulties()
+    {
+        panel.SetActive(false);
+    }
+
     public void Easy()
     {
         Play(0);
@@ -35,6 +40,6 @@ public class ForeverMenu : MonoBehaviour
     void Play(int difficulty)
     {
         Difficulty = difficulty;
-        SceneManager.LoadScene("RunRunNew");
+        SceneManager.LoadScene("RunForever");
     }
 }

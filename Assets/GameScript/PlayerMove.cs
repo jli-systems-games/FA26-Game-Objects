@@ -34,6 +34,9 @@ public class PlayerMove : MonoBehaviour
 
     void Update()
     {
+        if (ExitMenu.IsOpen)
+            return;
+
         float horizontal = 0f;
         float vertical = 0f;
 
@@ -44,11 +47,8 @@ public class PlayerMove : MonoBehaviour
 
         move = new Vector2(horizontal, vertical).normalized;
 
-        if (horizontal < 0f)
-            spriteRenderer.flipX = true;
-
-        if (horizontal > 0f)
-            spriteRenderer.flipX = false;
+        if (horizontal != 0f)
+            spriteRenderer.flipX = horizontal < 0f;
 
         animator.speed = move == Vector2.zero ? 0f : 1f;
     }

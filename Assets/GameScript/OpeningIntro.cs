@@ -18,45 +18,39 @@ public class OpeningIntro : MonoBehaviour
         "Legend tells of an ancient recipe for the most delicious soup in the world.",
         "Its most important ingredient is a creature called MendoLi.",
         "These creatures are said to live in the magical forest...",
-        "And so Nico, a beastfolk gourmet, sets off to taste this legendary soup!"
+        "And so Nico, a beastfolk girl, sets off to taste this legendary soup!"
     };
-
-    private TMP_Text introText;
-
-    void Awake()
-    {
-        introText = GetComponent<TMP_Text>();
-        introText.maxVisibleCharacters = 0;
-        introText.text = string.Join("\n\n", lines);
-    }
 
     IEnumerator Start()
     {
+        TMP_Text introText = GetComponent<TMP_Text>();
+        introText.maxVisibleCharacters = 0;
+
+        if (ExitMenu.SkipOpening)
+        {
+            cameraAnimator.Play("Base Layer.Opening", 0, 1f);
+            cameraAnimator.Update(0f);
+            yield break;
+        }
+
+        introText.text = string.Join("\n\n", lines);
         introText.ForceMeshUpdate();
 
         WaitForSeconds letterWait = new WaitForSeconds(letterDelay);
         WaitForSeconds lineWait = new WaitForSeconds(linePause);
 
-        int count = introText.textInfo.characterCount;
-
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < introText.textInfo.characterCount; i++)
         {
             introText.maxVisibleCharacters = i + 1;
 
-            char character = introText.textInfo.characterInfo[i].character;
-
-            if (character == '\n')
-            {
-                if (i > 0 && introText.textInfo.characterInfo[i - 1].character != '\n')
-                    yield return lineWait;
-            }
-            else
-            {
+            if (introText.textInfo.characterInfo[i].character != '\n')
                 yield return letterWait;
-            }
+            else if (i > 0 && introText.textInfo.characterInfo[i - 1].character != '\n')
+                yield return lineWait;
         }
 
         yield return lineWait;
+
         cameraAnimator.Play("Base Layer.Opening", 0, 0f);
     }
 }
