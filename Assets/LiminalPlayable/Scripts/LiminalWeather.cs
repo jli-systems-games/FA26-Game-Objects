@@ -15,6 +15,7 @@ public sealed class LiminalWeather : MonoBehaviour
     AudioClip windClip,thunderClip;
     float nextStrike=8,flashAge=99;
     bool audioStarted;
+    public bool AudioStarted {get{return audioStarted;}}
     void Start()
     {
         lightningEnabled=false;

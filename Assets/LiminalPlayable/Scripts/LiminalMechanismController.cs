@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public sealed class LiminalMechanismController : MonoBehaviour
 {
-    public enum Phase { Dormant, Forming, FreeUpper, Arming, Falling, Settling, FreeLower, EdgeFalling, FreeSecret }
+    public enum Phase { Dormant, Forming, FreeUpper, Arming, Falling, Settling, FreeLower, EdgeFalling, FreeSecret, FreeGallery, FreeAftermath }
     public Phase phase;
     public Camera playerCamera;
     public CharacterController capsule;
@@ -19,10 +19,11 @@ public sealed class LiminalMechanismController : MonoBehaviour
     public bool thirdPerson=true, readDeviceInput=true;
     [Range(0,1)] public float life, mechanismProgress;
     public bool IsLower { get { return phase==Phase.FreeLower || phase==Phase.Settling; } }
-    public bool ControlsUnlocked { get { return phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret; } }
+    public bool ControlsUnlocked { get { return phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret||phase==Phase.FreeGallery||phase==Phase.FreeAftermath; } }
     Vector2 moveInput,lookInput;
     bool spaceHeld, usingGamepad;
     float triggerPressure;
+    float lastGrounded=-10,jumpBufferedUntil=-10;
     bool jumpRequested,automaticQuake;
     public float eyeHeight=1.85f,jumpHeight=1.0f;
     public float QuakeStrength {get;private set;}
@@ -39,6 +40,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
     public LiminalFinalPresentation presentation;
     public SceneTwoLivingConcrete chapterTwo;
     public bool startOnOtherSide;
+    public int startShowcaseChapter;
+    public LiminalShowcaseJourney journey;
 
     // Also usable by gamepad adapters and the editor's end-to-end input test.
     public void SetControlInput(Vector2 move,bool held,Vector2 look)
@@ -51,6 +54,10 @@ public sealed class LiminalMechanismController : MonoBehaviour
         presentation.player=this;
         if(!chapterTwo)chapterTwo=gameObject.AddComponent<SceneTwoLivingConcrete>();
         chapterTwo.player=this;
+        if(!journey)journey=gameObject.AddComponent<LiminalShowcaseJourney>();
+        journey.player=this;journey.startChapter=startShowcaseChapter;
+        if(!GetComponent<LiminalActionAudio>())gameObject.AddComponent<LiminalActionAudio>().player=this;
+        if(!GetComponent<LiminalAmbientScore>())gameObject.AddComponent<LiminalAmbientScore>().player=this;
         field.Initialize();
         skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
         var filters=body.GetComponentsInChildren<MeshFilter>(true);
@@ -68,6 +75,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
         if(!capsule)return;capsule.enabled=false;
         gravityFrame=Quaternion.identity;yaw=0;pitch=8;verticalSpeed=0;supportIndex=-1;stateTime=0;
         if(chapterTwo)chapterTwo.ResetChapter();
+        if(journey)journey.ResetJourney();
+        lastGrounded=-10;jumpBufferedUntil=-10;
         automaticQuake=false;QuakeStrength=0;jumpRequested=false;field.quake=0;
         if(presentation)presentation.ResetJourney();
         phase=Phase.Dormant;life=mechanismProgress=0;spaceHeld=false;
@@ -81,7 +90,10 @@ public sealed class LiminalMechanismController : MonoBehaviour
     {
         if(readDeviceInput)
         {
-            moveInput=Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")),1);
+            // Legacy Horizontal/Vertical include joystick axes: never use them to choose keyboard over gamepad.
+            float keyX=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
+            float keyY=(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow)?1:0)-(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow)?1:0);
+            moveInput=Vector2.ClampMagnitude(new Vector2(keyX,keyY),1);
             spaceHeld=Input.GetKey(KeyCode.Space);
             jumpRequested=Input.GetKeyDown(KeyCode.Space);
             if(Input.GetKeyDown(KeyCode.Escape)){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
@@ -116,7 +128,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         }
         float dt=Mathf.Min(Time.deltaTime,.05f);stateTime+=dt;
         field.Step(Time.time);
-        if(spaceHeld&&weather)weather.StartAudioFromGesture();
+        if(weather&&(spaceHeld||moveInput.sqrMagnitude>.01f||lookInput.sqrMagnitude>.01f||jumpRequested))weather.StartAudioFromGesture();
         if(phase==Phase.Dormant||phase==Phase.Forming)
         {
             if(spaceHeld){phase=Phase.Forming;life=Mathf.MoveTowards(life,1,dt/Mathf.Max(.1f,formationSeconds));}
@@ -124,7 +136,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
             field.SetBirthOpening(birthPoint,Mathf.Sin(life*Mathf.PI)*.25f);
             if(life>=1){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;stateTime=0;}
         }
-        else if(phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret)
+        else if(phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret||phase==Phase.FreeGallery||phase==Phase.FreeAftermath)
         {
             yaw+=lookInput.x*2.0f;pitch=Mathf.Clamp(pitch-lookInput.y*2,-55,65);
             transform.rotation=gravityFrame*Quaternion.Euler(0,yaw,0);
@@ -171,6 +183,10 @@ public sealed class LiminalMechanismController : MonoBehaviour
             if(stateTime>=settleSeconds){phase=Phase.FreeLower;capsule.enabled=true;stateTime=0;}
         }
         UpdateBody();
+    }
+    public void WarpToShowcase(Vector3 point,Phase chapter)
+    {
+        capsule.enabled=false;gravityFrame=Quaternion.identity;transform.rotation=Quaternion.identity;yaw=0;pitch=0;transform.position=point;life=1;phase=chapter;verticalSpeed=-1;supportIndex=-1;capsule.enabled=true;UpdateBody();UpdateCamera(0);
     }
     public void EnterSecondSidePreview()
     {
@@ -223,7 +239,9 @@ public sealed class LiminalMechanismController : MonoBehaviour
         supportIndex=index;
         if(grounded&&verticalSpeed<=0)verticalSpeed=-1;
         else verticalSpeed=Mathf.Max(-12,verticalSpeed-13*dt);
-        if(grounded&&jumpRequested){verticalSpeed=Mathf.Sqrt(26*jumpHeight);supportIndex=-1;}
+        if(grounded&&verticalSpeed<=0)lastGrounded=Time.time;
+        if(jumpRequested)jumpBufferedUntil=Time.time+.14f;
+        if(jumpBufferedUntil>=Time.time&&Time.time-lastGrounded<.12f){verticalSpeed=Mathf.Sqrt(26*jumpHeight);supportIndex=-1;jumpBufferedUntil=-10;lastGrounded=-10;}
         jumpRequested=false;
         Vector3 direction=transform.right*moveInput.x+transform.forward*moveInput.y;
         capsule.Move((direction*speed+up*verticalSpeed)*dt);
