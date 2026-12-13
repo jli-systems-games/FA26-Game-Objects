@@ -156,7 +156,6 @@ public class Gamecontroller : MonoBehaviour
                 CollectKeysAtCurrentTile();
                 if (!gameWon)
                     HandleSpecialTile(currentChessBoard);
-                HandleSpecialTile(currentChessBoard);
             }
         }
     }
