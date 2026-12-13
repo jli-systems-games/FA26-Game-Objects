@@ -3,7 +3,7 @@ using UnityEngine;
 public class FoodMovement : MonoBehaviour
 {
     public float fallSpeed = 5f;
-
+    public bool isBadFood = false;
     void Update()
     {
         transform.position += Vector3.down * fallSpeed * Time.deltaTime;
@@ -23,7 +23,14 @@ public class FoodMovement : MonoBehaviour
 
             if (manager != null)
             {
-                manager.AddScore();
+                if(isBadFood)
+                {
+                    manager.MinusScore();
+                }
+                else
+                {
+                    manager.AddScore();
+                }
             }
 
             Destroy(gameObject);

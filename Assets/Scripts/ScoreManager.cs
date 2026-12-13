@@ -17,6 +17,24 @@ public class ScoreManager : MonoBehaviour
         UpdateScore();
     }
 
+    public void MinusScore()
+    {
+        score -= 1;
+
+        if (score < 0)
+        {
+            score = 0;
+        }
+
+        UpdateScore();
+    }
+
+    public void ResetScore()
+    {
+        score = 0;
+        UpdateScore();
+    }
+
     void UpdateScore()
     {
         scoreText.text = "Score: " + score;
