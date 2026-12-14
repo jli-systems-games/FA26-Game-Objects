@@ -320,6 +320,8 @@ public class Gamecontroller : MonoBehaviour
             return;
         }
 
+        PrepareMazeLayoutForWebGL();
+
         specialMode = SpecialMode.Maze;
         mazeTimeRemaining = mazeTimeLimit;
 
@@ -335,6 +337,24 @@ public class Gamecontroller : MonoBehaviour
         MazeCanvas.SetActive(true);
         MazePlayerMovement.enabled = true;
         UpdateMazeTimerText();
+    }
+
+    // Keep screen-space maze UI consistent with the 16:9 WebGL reference size.
+    private void PrepareMazeLayoutForWebGL()
+    {
+        Canvas canvas = MazeCanvas.GetComponentInParent<Canvas>(true);
+        if (canvas != null && canvas.rootCanvas.renderMode != RenderMode.WorldSpace)
+        {
+            Canvas rootCanvas = canvas.rootCanvas;
+            CanvasScaler scaler = rootCanvas.GetComponent<CanvasScaler>();
+            if (scaler == null)
+                scaler = rootCanvas.gameObject.AddComponent<CanvasScaler>();
+
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
+        }
     }
 
     private void UpdateMazeTimer()
