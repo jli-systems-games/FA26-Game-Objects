@@ -9,7 +9,7 @@ public class Welt : MonoBehaviour
 
     void Start()
     {
-        transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 180f)); // random direction
+        transform.rotation = Quaternion.Euler(0, 0, Random.Range(0f, 180f));
         if (canBecomeItchy)
             Invoke(nameof(TryBecomeItchy), Random.Range(minDelay, maxDelay));
     }
