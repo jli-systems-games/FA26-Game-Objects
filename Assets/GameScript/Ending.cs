@@ -21,25 +21,17 @@ public class Ending : MonoBehaviour
         en1.SetActive(false);
         en2.SetActive(true);
 
-        yield return Say(
-            "Little puppy, I've been watching you."
-        );
+        yield return Say("Little puppy, I've been watching you.");
 
-        yield return Say(
-            "You have great potential. Become my personal detective!"
-        );
+        yield return Say("You have great potential. Become my personal detective!");
 
-        yield return Say(
-            "Of course, you have no choice, because I have this creature."
-        );
+        yield return Say("Of course, you have no choice, because I have this creature.");
 
         en2.SetActive(false);
 
-        yield return Say(
-            "To taste the soup, Nico still has a long way to go!"
-        );
+        yield return Say("To taste the soup, Nico still has a long way to go!");
 
-        yield return Say("To be continued...");
+        yield return Say("(A new mode just unlocked! Don't leave!)");
 
         SceneManager.LoadScene("MenuNew");
     }

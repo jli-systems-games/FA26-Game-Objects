@@ -21,6 +21,7 @@ public class RunPlayer : MonoBehaviour
 
     private float groundY;
     private float jumpTime;
+
     private bool jumping;
     private bool crouching;
 
@@ -39,7 +40,7 @@ public class RunPlayer : MonoBehaviour
 
     void Update()
     {
-        if (ExitMenu.IsOpen)
+        if (chase.Paused)
             return;
 
         if (chase.Finished)
@@ -66,7 +67,7 @@ public class RunPlayer : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!jumping || chase.Finished)
+        if (!jumping || chase.GameplayBlocked)
             return;
 
         jumpTime += Time.fixedDeltaTime;
@@ -80,7 +81,9 @@ public class RunPlayer : MonoBehaviour
         float t = jumpTime / jumpDuration;
         float height = 4f * jumpHeight * t * (1f - t);
 
-        body.MovePosition(new Vector2(body.position.x, groundY + height));
+        body.MovePosition(
+            new Vector2(body.position.x, groundY + height)
+        );
     }
 
     void Land()
@@ -99,13 +102,21 @@ public class RunPlayer : MonoBehaviour
 
         crouching = value;
 
-        float height = crouching ? standingSize.y * downHeightRatio : standingSize.y;
-        float offsetY = standingOffset.y - (standingSize.y - height) / 2f;
+        float height = crouching
+            ? standingSize.y * downHeightRatio
+            : standingSize.y;
+
+        float offsetY =
+            standingOffset.y -
+            (standingSize.y - height) / 2f;
 
         hitbox.size = new Vector2(standingSize.x, height);
         hitbox.offset = new Vector2(standingOffset.x, offsetY);
 
-        string state = crouching ? "Base Layer.Down" : "Base Layer.Chasing";
+        string state = crouching
+            ? "Base Layer.Down"
+            : "Base Layer.Chasing";
+
         playerAnimator.Play(state, 0, 0f);
     }
 }

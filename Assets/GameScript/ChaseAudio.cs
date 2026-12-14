@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class ChaseMusic : MonoBehaviour
+public class ChaseAudio : MonoBehaviour
 {
     [Header("Sounds")]
     public AudioSource upSound;
@@ -19,7 +19,8 @@ public class ChaseMusic : MonoBehaviour
     {
         chase = GetComponent<Chaseing>();
 
-        if (SceneManager.GetActiveScene().name != "RunForever")
+        if (SceneManager.GetActiveScene().name != "RunForever" ||
+            bgm == null)
             return;
 
         switch (ForeverMenu.Difficulty)
@@ -43,13 +44,13 @@ public class ChaseMusic : MonoBehaviour
 
     void Update()
     {
-        if (chase.Finished || ExitMenu.IsOpen)
+        if (chase.GameplayBlocked)
             return;
 
-        if (Input.GetKeyDown(KeyCode.UpArrow))
+        if (Input.GetKeyDown(KeyCode.UpArrow) && upSound != null)
             upSound.Play();
 
-        if (Input.GetKeyDown(KeyCode.DownArrow))
+        if (Input.GetKeyDown(KeyCode.DownArrow) && downSound != null)
             downSound.Play();
     }
 }

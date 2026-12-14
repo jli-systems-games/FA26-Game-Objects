@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -43,6 +44,7 @@ public class Story : MonoBehaviour
     public Collider2D secondClue;
     public GameObject hint1;
     public GameObject hint2;
+    public AudioSource clueSound;
 
     [Header("Chase")]
     public GameObject fmCamera;
@@ -71,6 +73,10 @@ public class Story : MonoBehaviour
     private PlayerMove movement;
     private Rigidbody2D body;
     private Image blackImage;
+    private GameObject firstHint;
+    private GameObject secondHint;
+    private SpriteRenderer[] firstHintSprite;
+    private SpriteRenderer[] secondHintSprite;
 
     private const float maxAlpha = 200f / 255f;
 
@@ -93,8 +99,13 @@ public class Story : MonoBehaviour
 
         turt.gameObject.SetActive(false);
 
-        SetClue(firstClue, false);
-        SetClue(secondClue, false);
+        firstHint = GetClueObject(firstClue);
+        secondHint = GetClueObject(secondClue);
+
+        firstHintSprite = firstHint.GetComponentsInChildren<SpriteRenderer>(true);
+        secondHintSprite = secondHint.GetComponentsInChildren<SpriteRenderer>(true);
+
+        RefreshClues();
 
         hint1.SetActive(false);
         hint2.SetActive(false);
@@ -151,31 +162,22 @@ public class Story : MonoBehaviour
                 break;
 
             case Phase.FirstSpace:
-
-                if (Input.GetKeyDown(KeyCode.Space))
-                    SetPhase(Phase.FirstClue);
-
-                break;
-
-            case Phase.SecondSpace:
-
-                if (Input.GetKeyDown(KeyCode.Space))
-                    SetPhase(Phase.SecondClue);
-
-                break;
-
             case Phase.FirstClue:
+            case Phase.SecondSpace:
             case Phase.SecondClue:
 
-                bool first = phase == Phase.FirstClue;
-                Collider2D clue = first ? firstClue : secondClue;
+                bool first = phase == Phase.FirstSpace || phase == Phase.FirstClue;
 
-                if (Input.GetKey(KeyCode.Space)
-                    && Input.GetKeyDown(KeyCode.E)
-                    && Overlaps(clue))
+                if (Input.GetKey(KeyCode.Space))
                 {
-                    StartCoroutine(InspectClue(first));
+                    if (phase == Phase.FirstSpace)
+                        SetPhase(Phase.FirstClue);
+                    else if (phase == Phase.SecondSpace)
+                        SetPhase(Phase.SecondClue);
                 }
+
+                if (Overlaps(first ? firstClue : secondClue))
+                    StartCoroutine(InspectClue(first));
 
                 break;
 
@@ -192,15 +194,10 @@ public class Story : MonoBehaviour
 
     void UpdateSearch()
     {
-        bool holding = Input.GetKey(KeyCode.Space);
+        RefreshClues();
 
-        bool showFirst = phase == Phase.FirstClue && holding;
-        bool showSecond = phase == Phase.SecondClue && holding;
-
-        SetClue(firstClue, showFirst);
-        SetClue(secondClue, showSecond);
-
-        bool searching = showFirst || showSecond;
+        bool searching = Input.GetKey(KeyCode.Space)
+            && (phase == Phase.FirstClue || phase == Phase.SecondClue);
 
         float targetAlpha = searching ? maxAlpha : 0f;
         float fadeSpeed = maxAlpha / Mathf.Max(fadeDuration, 0.01f);
@@ -270,7 +267,8 @@ public class Story : MonoBehaviour
 
         GameObject picture = first ? hint1 : hint2;
 
-        SetClue(first ? firstClue : secondClue, false);
+        if (clueSound != null)
+            clueSound.Play();
 
         picture.SetActive(true);
 
@@ -377,6 +375,7 @@ public class Story : MonoBehaviour
         );
 
         RefreshPrompt();
+        RefreshClues();
     }
 
     void SetMovement(bool canMove)
@@ -387,15 +386,34 @@ public class Story : MonoBehaviour
             body.linearVelocity = Vector2.zero;
     }
 
-    void SetClue(Collider2D clue, bool visible)
+    void RefreshClues()
     {
-        GameObject item = clue.gameObject;
+        bool first = phase == Phase.FirstSpace || phase == Phase.FirstClue;
+        bool second = phase == Phase.SecondSpace || phase == Phase.SecondClue;
+        bool holding = Input.GetKey(KeyCode.Space);
 
-        if (item.name == "Trigger" && clue.transform.parent != null)
-            item = clue.transform.parent.gameObject;
+        SetClue(firstHint, firstHintSprite, first, first && holding);
+        SetClue(secondHint, secondHintSprite, second, second && holding);
+    }
 
-        if (item.activeSelf != visible)
-            item.SetActive(visible);
+    GameObject GetClueObject(Collider2D clue)
+    {
+        if (clue.name == "Trigger" && clue.transform.parent != null)
+            return clue.transform.parent.gameObject;
+
+        return clue.gameObject;
+    }
+
+    void SetClue(GameObject item, SpriteRenderer[] sprites, bool available, bool visible)
+    {
+        foreach (SpriteRenderer sprite in sprites)
+        {
+            if (sprite.enabled != visible)
+                sprite.enabled = visible;
+        }
+
+        if (item.activeSelf != available)
+            item.SetActive(available);
     }
 
     bool Overlaps(Collider2D area)
@@ -412,11 +430,8 @@ public class Story : MonoBehaviour
             && nearby.Count > 0)
             message = "Press E to interact";
 
-        else if (phase == Phase.FirstSpace)
-            message = "Hold Space to enter searching mode.";
-
-        else if (phase == Phase.SecondSpace)
-            message = "Hold Space to enter searching mode.";
+        else if (phase == Phase.FirstSpace || phase == Phase.SecondSpace)
+            message = "Hold Space to search for clues.";
 
         if (message == currentPrompt)
             return;

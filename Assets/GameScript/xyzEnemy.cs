@@ -19,10 +19,14 @@ public class xyzEnemy : MonoBehaviour
         chase = game;
         speed = moveSpeed;
         endX = destroyX;
+        alreadyHit = false;
     }
 
     void FixedUpdate()
     {
+        if (chase == null)
+            return;
+
         if (chase.Finished || body.position.x <= endX)
         {
             Destroy(gameObject);
@@ -34,7 +38,7 @@ public class xyzEnemy : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (alreadyHit || chase.Finished)
+        if (chase == null || alreadyHit || chase.Finished)
             return;
 
         if (other.GetComponentInParent<RunPlayer>() != null)

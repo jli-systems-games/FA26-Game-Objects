@@ -45,6 +45,11 @@ public class Chaseing : MonoBehaviour
     public float shootInterval = 0.2f;
 
     public bool Finished { get; private set; }
+    public bool TutorialOpen => tutorial != null && tutorial.IsOpen;
+    public bool Paused => ExitMenu.IsOpen || TutorialOpen;
+    public bool GameplayBlocked => Finished || Paused;
+
+    private ChasTurt tutorial;
     private bool forever;
     private int difficulty;
     private int catchLayer = -1;
@@ -52,6 +57,9 @@ public class Chaseing : MonoBehaviour
     private float elapsed;
     private float spawnTimer;
     private float shootTimer;
+
+    private bool Medium => forever && difficulty == 1;
+    private bool Hard => forever && difficulty == 2;
 
     private readonly List<GameObject> hearts = new List<GameObject>();
 
@@ -66,51 +74,16 @@ public class Chaseing : MonoBehaviour
 
     void Start()
     {
+        tutorial = GetComponent<ChasTurt>();
         forever = SceneManager.GetActiveScene().name == "RunForever";
 
+        SetVisible(progress, !forever);
+        SetVisible(progressEnd, false);
+
         if (forever)
-        {
-            if (progress != null)
-                progress.SetActive(false);
-
-            if (progressEnd != null)
-                progressEnd.SetActive(false);
-
-            if (framePrefab != null && framePrefab.gameObject.scene.IsValid())
-                framePrefab.gameObject.SetActive(false);
-
-            if (bulletPrefab != null && bulletPrefab.gameObject.scene.IsValid())
-                bulletPrefab.gameObject.SetActive(false);
-
-            difficulty = ForeverMenu.Difficulty;
-
-            if (bulletHint != null)
-                bulletHint.SetActive(difficulty == 2);
-
-            if (frameHint != null)
-                frameHint.SetActive(difficulty == 1);
-
-            switch (difficulty)
-            {
-                case 0:
-                    EasyChasing();
-                    break;
-
-                case 1:
-                    MediumChasing();
-                    break;
-
-                case 2:
-                    HardChasing();
-                    break;
-            }
-        }
+            InitializeForever();
         else
-        {
-            progress.SetActive(true);
-            progressEnd.SetActive(false);
-            headAnimator.SetFloat("ProgressTime", 0f);
-        }
+            UpdateProgress();
 
         if (medoLiAnimator != null)
         {
@@ -123,16 +96,70 @@ public class Chaseing : MonoBehaviour
         spawnTimer = minInterval;
     }
 
+    void InitializeForever()
+    {
+        difficulty = ForeverMenu.Difficulty;
+
+        HideTemplate(framePrefab);
+        HideTemplate(bulletPrefab);
+
+        SetVisible(bulletHint, Hard);
+        SetVisible(frameHint, Medium);
+
+        switch (difficulty)
+        {
+            case 0:
+                SetDifficulty(5, 4f, 6f, 3f, 4.5f);
+                break;
+
+            case 1:
+                SetDifficulty(4, 5f, 8f, 2f, 3.5f);
+                break;
+
+            case 2:
+                SetDifficulty(3, 8f, 11f, 0.7f, 1.5f);
+                break;
+        }
+    }
+
+    void SetDifficulty(int count, float min, float max,
+                       float intervalMin, float intervalMax)
+    {
+        minSpeed = min;
+        maxSpeed = max;
+        minInterval = intervalMin;
+        maxInterval = intervalMax;
+
+        InitializeHp(count);
+    }
+
+    void InitializeHp(int count)
+    {
+        bool sceneHeart = hp.gameObject.scene.IsValid();
+
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 position = hp.position + Vector3.right * hpSpacing * i;
+
+            GameObject heart = i == 0 && sceneHeart
+                ? hp.gameObject
+                : Instantiate(hp.gameObject, position, hp.rotation);
+
+            heart.SetActive(true);
+            hearts.Add(heart);
+        }
+    }
+
     void Update()
     {
-        if (Finished || ExitMenu.IsOpen)
+        if (GameplayBlocked)
             return;
 
         if (!forever)
             StoryChasing();
-        else if (difficulty == 1)
+        else if (Medium)
             CheckTargets();
-        else if (difficulty == 2)
+        else if (Hard)
             Shoot();
 
         if (Finished)
@@ -149,74 +176,35 @@ public class Chaseing : MonoBehaviour
 
     void StoryChasing()
     {
-        elapsed = Mathf.Min(elapsed + Time.deltaTime, progressClip.length);
+        elapsed = Mathf.Min(
+            elapsed + Time.deltaTime,
+            progressClip.length
+        );
 
-        headAnimator.SetFloat("ProgressTime", elapsed / progressClip.length);
+        UpdateProgress();
 
         if (elapsed >= progressClip.length)
             StartCoroutine(FinishChase());
     }
 
-    void EasyChasing()
+    void UpdateProgress()
     {
-        InitializeHp(5);
-
-        minSpeed = 4f;
-        maxSpeed = 6f;
-        minInterval = 3f;
-        maxInterval = 4.5f;
-    }
-
-    void MediumChasing()
-    {
-        InitializeHp(4);
-
-        minSpeed = 5f;
-        maxSpeed = 8f;
-        minInterval = 2f;
-        maxInterval = 3.5f;
-    }
-
-    void HardChasing()
-    {
-        InitializeHp(3);
-
-        minSpeed = 8f;
-        maxSpeed = 11f;
-        minInterval = 0.7f;
-        maxInterval = 1.5f;
-    }
-
-    void InitializeHp(int count)
-    {
-        hp.gameObject.SetActive(true);
-        hearts.Add(hp.gameObject);
-
-        for (int i = 1; i < count; i++)
-        {
-            Vector3 position = hp.position + Vector3.right * hpSpacing * i;
-
-            GameObject heart = Instantiate(
-                hp.gameObject,
-                position,
-                hp.rotation
-            );
-
-            hearts.Add(heart);
-        }
+        headAnimator.SetFloat(
+            "ProgressTime",
+            elapsed / progressClip.length
+        );
     }
 
     void SpawnObstacle()
     {
+        if (obstacles == null || obstacles.Length == 0)
+            return;
+
         xyzEnemy prefab = obstacles[Random.Range(0, obstacles.Length)];
 
-        float y = Random.value < 0.5f ? -2f : 2f;
-
-        if (forever && difficulty == 1)
-            y = Random.Range(-2f, 2f);
-
-        else if (forever && difficulty == 2)
-            y = Random.Range(-hardRange, hardRange);
+        float y = Medium ? Random.Range(-2f, 2f) :
+                  Hard ? Random.Range(-hardRange, hardRange) :
+                  Random.value < 0.5f ? -2f : 2f;
 
         Vector3 position = new Vector3(
             spawn.position.x,
@@ -230,7 +218,7 @@ public class Chaseing : MonoBehaviour
             prefab.transform.rotation
         );
 
-        if (forever && difficulty == 2)
+        if (Hard)
             enemy.transform.localScale *= enemyScale;
 
         enemy.gameObject.SetActive(true);
@@ -241,14 +229,13 @@ public class Chaseing : MonoBehaviour
             end.position.x
         );
 
-        if (forever && difficulty == 1)
+        if (Medium)
             CreateTarget(enemy);
     }
 
     void CreateTarget(xyzEnemy enemy)
     {
         SpriteRenderer sprite = enemy.GetComponentInChildren<SpriteRenderer>();
-
         SpriteRenderer frame = Instantiate(framePrefab);
 
         frame.transform.position = new Vector3(
@@ -297,20 +284,20 @@ public class Chaseing : MonoBehaviour
                 continue;
             }
 
-            if (pressed && Mathf.Abs(distance) <= nearest)
+            float difference = Mathf.Abs(distance);
+
+            if (pressed && difference <= nearest)
             {
-                nearest = Mathf.Abs(distance);
+                nearest = difference;
                 selected = target;
             }
         }
 
-        if (selected != null)
-        {
-            xyzEnemy enemy = selected.enemy;
+        if (selected == null)
+            return;
 
-            RemoveTarget(selected);
-            StartCoroutine(FadeEnemy(enemy));
-        }
+        RemoveTarget(selected);
+        StartCoroutine(FadeEnemy(selected.enemy));
     }
 
     void RemoveTarget(Target target)
@@ -343,7 +330,7 @@ public class Chaseing : MonoBehaviour
 
         float timer = 0f;
 
-        while (timer < fadeDuration)
+        while (timer < fadeDuration && enemy != null)
         {
             timer += Time.deltaTime;
 
@@ -351,6 +338,9 @@ public class Chaseing : MonoBehaviour
 
             for (int i = 0; i < sprites.Length; i++)
             {
+                if (sprites[i] == null)
+                    continue;
+
                 Color color = colors[i];
                 color.a *= alpha;
                 sprites[i].color = color;
@@ -359,7 +349,8 @@ public class Chaseing : MonoBehaviour
             yield return null;
         }
 
-        Destroy(enemy.gameObject);
+        if (enemy != null)
+            Destroy(enemy.gameObject);
     }
 
     bool PressedOne()
@@ -397,10 +388,8 @@ public class Chaseing : MonoBehaviour
 
     public bool ShootEnemy(xyzEnemy enemy)
     {
-        if (Finished || ExitMenu.IsOpen || !forever || difficulty != 2)
-            return false;
-
-        if (enemy == null || !enemy.isActiveAndEnabled)
+        if (GameplayBlocked || !Hard ||
+            enemy == null || !enemy.isActiveAndEnabled)
             return false;
 
         StartCoroutine(FadeEnemy(enemy));
@@ -410,34 +399,29 @@ public class Chaseing : MonoBehaviour
 
     public void HitObstacle()
     {
-        if (Finished || ExitMenu.IsOpen)
+        if (GameplayBlocked)
             return;
 
-        if (forever)
+        if (!forever)
         {
-            if (hearts.Count == 0)
-                return;
-
-            int last = hearts.Count - 1;
-
-            Destroy(hearts[last]);
-            hearts.RemoveAt(last);
-
-            if (hearts.Count == 0)
-                GameOver();
-
+            elapsed = Mathf.Max(0f, elapsed - 5f);
+            UpdateProgress();
             return;
         }
 
-        elapsed = Mathf.Max(0f, elapsed - 5f);
+        if (hearts.Count == 0)
+            return;
 
-        headAnimator.SetFloat("ProgressTime", elapsed / progressClip.length);
-    }
+        int last = hearts.Count - 1;
 
-    void GameOver()
-    {
-        Finished = true;
-        SceneManager.LoadScene("MenuNew");
+        Destroy(hearts[last]);
+        hearts.RemoveAt(last);
+
+        if (hearts.Count == 0)
+        {
+            Finished = true;
+            SceneManager.LoadScene("MenuNew");
+        }
     }
 
     IEnumerator FinishChase()
@@ -449,17 +433,41 @@ public class Chaseing : MonoBehaviour
 
         Animator endAnimator = progressEnd.GetComponentInChildren<Animator>();
 
-        medoLiAnimator.SetLayerWeight(catchLayer, 1f);
-        medoLiAnimator.Play("Catch.Catch", catchLayer, 0f);
+        bool hasCatch = medoLiAnimator != null &&
+                        catchLayer >= 0 &&
+                        medoLiAnimator.HasState(
+                            catchLayer,
+                            Animator.StringToHash("Catch.Catch")
+                        );
+
+        if (hasCatch)
+        {
+            medoLiAnimator.SetLayerWeight(catchLayer, 1f);
+            medoLiAnimator.Play("Catch.Catch", catchLayer, 0f);
+        }
 
         yield return null;
 
         yield return new WaitUntil(() =>
             !ExitMenu.IsOpen &&
-            endAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f &&
-            medoLiAnimator.GetCurrentAnimatorStateInfo(catchLayer).normalizedTime >= 1f
+            (endAnimator == null ||
+             endAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f) &&
+            (!hasCatch ||
+             medoLiAnimator.GetCurrentAnimatorStateInfo(catchLayer).normalizedTime >= 1f)
         );
 
         SceneManager.LoadScene("End");
+    }
+
+    void SetVisible(GameObject obj, bool visible)
+    {
+        if (obj != null)
+            obj.SetActive(visible);
+    }
+
+    void HideTemplate(Component template)
+    {
+        if (template != null && template.gameObject.scene.IsValid())
+            template.gameObject.SetActive(false);
     }
 }
