@@ -4,7 +4,7 @@ using UnityEngine;
 public sealed class LiminalAmbientScore : MonoBehaviour
 {
     public LiminalMechanismController player;
-    [Range(0,1)] public float volume=.24f;
+    [Range(0,1)] public float volume=.85f;
     public bool musicEnabled=true;
     public bool IsPlaying {get{return dark&&dark.isPlaying&&musicEnabled;}}
     public float SampleEnergy {get;private set;}
@@ -19,7 +19,14 @@ public sealed class LiminalAmbientScore : MonoBehaviour
     void Update()
     {
         if(player.readDeviceInput&&Input.GetKeyDown(KeyCode.M))musicEnabled=!musicEnabled;
-        if(player.weather.AudioStarted&&!dark.isPlaying){dark.Play();warm.Play();}
+        if(!dark.isPlaying)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(!player.weather.AudioStarted)return;
+#endif
+            dark.Play();
+            warm.Play();
+        }
         float opening=player.phase==LiminalMechanismController.Phase.FreeLower||player.phase==LiminalMechanismController.Phase.FreeAftermath?.85f:player.phase==LiminalMechanismController.Phase.FreeGallery?.35f:0;
         float gain=musicEnabled?volume:0;
         dark.volume=Mathf.MoveTowards(dark.volume,gain*(1-opening*.7f),Time.deltaTime*.12f);
@@ -38,7 +45,7 @@ public sealed class LiminalAmbientScore : MonoBehaviour
                 double hz=65.4063913251*System.Math.Pow(2,notes[n]/12.0);double cycles=System.Math.Round(hz*seconds);
                 double angle=2*System.Math.PI*cycles*t/seconds;
                 double breath=.55+.22*System.Math.Sin(2*System.Math.PI*t/seconds+n*.8);
-                double gain=.11/(1+n*.5);
+                double gain=.14/(1+n*.5);
                 double note=(System.Math.Sin(angle)+.15*System.Math.Sin(angle*2))*.8;
                 left+=note*gain*breath*(.7+.3*System.Math.Sin(n+1));right+=note*gain*breath*(.7+.3*System.Math.Cos(n+1));
                 if(n>=3){double pulse=System.Math.Pow(System.Math.Max(0,System.Math.Sin(2*System.Math.PI*t/(seconds/4)+n)),10);left+=note*pulse*.018;right+=note*pulse*.018;}

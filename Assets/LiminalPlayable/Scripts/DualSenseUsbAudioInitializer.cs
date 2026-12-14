@@ -47,7 +47,7 @@ public static class DualSenseUsbAudioInitializer
                         try{if(HidP_GetCaps(parsed,caps)>=0){usage=(ushort)Marshal.ReadInt16(caps,0);page=(ushort)Marshal.ReadInt16(caps,2);outputSize=(ushort)Marshal.ReadInt16(caps,6);}}
                         finally{Marshal.FreeHGlobal(caps);HidD_FreePreparsedData(parsed);}
                         message="Sony HID caps: page="+page+", usage="+usage+", output="+outputSize; if(page!=1||usage!=5||(outputSize!=48&&outputSize!=63&&outputSize!=64))continue;
-                        var report=new byte[outputSize];report[0]=2;report[1]=0xA0;report[6]=0x49;report[8]=0x30;
+                        var report=new byte[outputSize];report[0]=2;report[1]=0xA0;report[6]=0x55;report[8]=0x30;
                         bool sent=WriteFile(handle,report,(uint)report.Length,out uint written,IntPtr.Zero)&&written==report.Length;
                         if(!sent)sent=HidD_SetOutputReport(handle,report,(uint)report.Length);
                         message=sent?"USB speaker route enabled":"USB speaker route write failed";

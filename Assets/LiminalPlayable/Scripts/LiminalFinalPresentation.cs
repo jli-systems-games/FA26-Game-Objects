@@ -108,6 +108,18 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
         if(p==LiminalMechanismController.Phase.FreeLower&&player.chapterTwo)text=player.chapterTwo.Caption(pad,out help);
         if((p==LiminalMechanismController.Phase.FreeGallery||p==LiminalMechanismController.Phase.FreeAftermath)&&player.journey)text=player.journey.Caption(pad,out help);
         if(p==LiminalMechanismController.Phase.FreeSecret)text="you found what the ground forgot";
+        if(p==LiminalMechanismController.Phase.FreeAftermath && player.journey && text.Length>0){
+            var saved=GUI.color;
+            int size=Mathf.Clamp(Screen.height/44,16,44);
+            float h=size*4.4f,y=Screen.height-h;
+            GUI.color=new Color(.035f,.044f,.052f,.96f);
+            GUI.DrawTexture(new Rect(0,y,Screen.width,h),Texture2D.whiteTexture);GUI.color=saved;
+            int prior=caption.fontSize;caption.fontSize=size;
+            GUI.Label(new Rect(0,y+size*.45f,Screen.width,size*1.5f),text,caption);
+            caption.fontSize=size*4/5;
+            GUI.Label(new Rect(0,y+size*2.1f,Screen.width,size*1.45f),(player.journey.EndingComplete?"END     /     ":"")+help,caption);
+            caption.fontSize=prior;return;
+        }
         GUI.Label(new Rect(0,Screen.height-108,Screen.width,30),text,caption);
         GUI.Label(new Rect(0,Screen.height-77,Screen.width,24),help,small);
         float v=(p==LiminalMechanismController.Phase.Dormant||p==LiminalMechanismController.Phase.Forming)?player.life:p==LiminalMechanismController.Phase.Arming?player.mechanismProgress:-1;

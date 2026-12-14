@@ -30,7 +30,7 @@ public sealed class LiminalPlayableBootstrap : MonoBehaviour
         var player=new GameObject("PLAYER__hold_SPACE_to_form");player.layer=2;player.transform.SetParent(root.transform,false);
         var body=Instantiate(playerAsset,player.transform);body.name="GEOMETRIC_BODY__Alive_blendshapes";body.transform.localPosition=Vector3.zero;body.transform.localRotation=Quaternion.identity;
         foreach(var t in body.GetComponentsInChildren<Transform>(true))t.gameObject.layer=2;
-        foreach(var r in body.GetComponentsInChildren<Renderer>(true)){r.sharedMaterial=cement;r.shadowCastingMode=ShadowCastingMode.On;}
+        foreach(var r in body.GetComponentsInChildren<Renderer>(true)){r.sharedMaterial=Resources.Load<Material>(ResourceRoot+"M_AuthoredLife");r.shadowCastingMode=ShadowCastingMode.On;}
         foreach(var a in body.GetComponentsInChildren<Animator>(true))a.enabled=false;
         var capsule=player.AddComponent<CharacterController>();capsule.height=1.5f;capsule.radius=.32f;capsule.center=new Vector3(0,.75f,0);capsule.stepOffset=.22f;capsule.skinWidth=.035f;capsule.minMoveDistance=0;capsule.slopeLimit=48;capsule.enabled=false;
         var cameraObj=new GameObject("Liminal_Playable_Camera");cameraObj.tag="MainCamera";cameraObj.transform.SetParent(root.transform,false);

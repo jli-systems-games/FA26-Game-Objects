@@ -13,7 +13,7 @@ using UnityEngine.InputSystem.Utilities;
 public sealed class LiminalDualSenseSpeaker : MonoBehaviour
 {
     public bool speakerEnabled=true;
-    [Range(0,.5f)]public float volume=.22f;
+    [Range(0,1)]public float volume=.65f;
     public bool Ready {get;private set;}
     public string Status {get;private set;}="Waiting for USB DualSense";
     public string DeviceName {get;private set;}="";
@@ -82,7 +82,7 @@ public sealed class LiminalDualSenseSpeaker : MonoBehaviour
         var format=new Format{tag=1,channels=2,rate=Rate,bytesPerSecond=Rate*4,blockAlign=4,bits=16,extra=0};
         uint result=waveOutOpen(out output,selected,ref format,IntPtr.Zero,IntPtr.Zero,0);
         if(result!=0){Status="Audio endpoint open failed: "+result;output=IntPtr.Zero;return false;}
-        var command=new SpeakerCommand{command=new InputDeviceCommand(new FourCC('H','I','D','O'),8+reportSize),report=2,flags0=0xA0,speakerVolume=0x49,routing=0x30};
+        var command=new SpeakerCommand{command=new InputDeviceCommand(new FourCC('H','I','D','O'),8+reportSize),report=2,flags0=0xA0,speakerVolume=0x55,routing=0x30};
         long routed=nativeRoute?0:pad.ExecuteCommand(ref command);
         if(routed<0&&DualSenseUsbAudioInitializer.EnableSpeaker(out string fallback))routed=0;
         if(routed<0){waveOutClose(output);output=IntPtr.Zero;Status="Speaker routing busy; will retry";return false;}
@@ -101,7 +101,7 @@ public sealed class LiminalDualSenseSpeaker : MonoBehaviour
         {
             var source=new float[clip.samples*clip.channels];if(!clip.GetData(source,0))return false;
             int frames=Mathf.Max(1,Mathf.RoundToInt(clip.length*Rate/Mathf.Max(.5f,pitch)));var pcm=new short[frames*2];
-            float level=Mathf.Clamp(gain*volume,0,.35f);
+            float level=Mathf.Clamp(gain*volume,0,.6f);
             for(int i=0;i<frames;i++)
             {
                 float index=i*clip.frequency*pitch/Rate;int a=Mathf.Min(clip.samples-1,(int)index),b=Mathf.Min(clip.samples-1,a+1);float value=0;

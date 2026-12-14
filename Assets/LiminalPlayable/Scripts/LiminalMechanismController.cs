@@ -108,7 +108,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
             {
                 Vector2 stick=pad.leftStick.ReadValue(), view=pad.rightStick.ReadValue();
                 float pressure=pad.rightTrigger.ReadValue();
-                bool active=stick.sqrMagnitude>.01f||view.sqrMagnitude>.01f||pad.buttonSouth.isPressed||pressure>.05f||pad.buttonNorth.wasPressedThisFrame;
+                bool active=pad.selectButton.wasPressedThisFrame||stick.sqrMagnitude>.01f||view.sqrMagnitude>.01f||pad.buttonSouth.isPressed||pressure>.05f||pad.buttonNorth.wasPressedThisFrame;
                 if(active)usingGamepad=true;
                 if(moveInput.sqrMagnitude>.01f||Input.GetKeyDown(KeyCode.Space)||(Mathf.Abs(Input.GetAxis("Mouse X"))+Mathf.Abs(Input.GetAxis("Mouse Y"))>.01f))usingGamepad=false;
                 if(usingGamepad)
@@ -190,6 +190,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
     }
     public void EnterSecondSidePreview()
     {
+        if(chapterTwo)chapterTwo.ResetChapter();
         capsule.enabled=false;gravityFrame=Quaternion.Euler(180,0,0);transform.rotation=gravityFrame;yaw=0;pitch=0;
         Vector3 point=new Vector3(0,0,34);point.y=field.SurfaceAt(point,true)-.04f;transform.position=point;
         life=1;phase=Phase.FreeLower;verticalSpeed=-1;supportIndex=-1;weather.SetOtherSide(1);capsule.enabled=true;UpdateBody();UpdateCamera(0);

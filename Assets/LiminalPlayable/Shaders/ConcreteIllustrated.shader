@@ -18,7 +18,12 @@ Shader "LiminalPlayable/ConcreteIllustrated"
  float paper=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).r;
  float stain=sin(i.world.x*.57+i.world.z*.29)*sin(i.world.y*.11+i.world.z*.13)*.5+.5;
  float streak=pow(abs(sin(i.world.x*3.1+i.world.z*2.3)),14)*.10;
- float3 white=_BaseColor.rgb*band*(.89+paper*.18);
+ float2 ground=i.world.xz;
+ float pores=frac(sin(dot(floor(ground*31+i.world.y*11),float2(127.1,311.7)))*43758.5453);
+ float grainVisibility=1-smoothstep(.018,.055,max(length(ddx(ground)),length(ddy(ground))));
+ float casting=.95+.035*sin(ground.y*.48+sin(ground.x*.26)*2);
+ casting-=.06*grainVisibility*smoothstep(.83,.99,pores);
+ float3 white=_BaseColor.rgb*band*(.80+paper*.28)*casting;
  float3 worn=_BaseColor.rgb*band*(.58+paper*.45)*(1-stain*.20-streak);
  float3 c=lerp(white,worn,_Industrial);
  float rim=1-abs(dot(n,normalize(GetWorldSpaceViewDir(i.world))));c*=1-.16*smoothstep(.75,.94,rim);

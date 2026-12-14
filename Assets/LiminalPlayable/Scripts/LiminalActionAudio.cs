@@ -4,7 +4,7 @@ using UnityEngine;
 public sealed class LiminalActionAudio : MonoBehaviour
 {
     public LiminalMechanismController player;
-    [Range(0,1)]public float volume=.4f;
+    [Range(0,1)]public float volume=.8f;
     public int PlayedEvents {get;private set;}
     public bool Ready {get{return voice&&stone&&birth&&jump&&land&&touch;}}
     LiminalDualSenseSpeaker controllerSpeaker;
@@ -19,7 +19,7 @@ public sealed class LiminalActionAudio : MonoBehaviour
         stone=Make("Concrete_foot",.14f,75,.8f);birth=Make("Concrete_separating",.32f,120,.9f);jump=Make("Body_lifting",.13f,170,.4f);land=Make("Concrete_weight",.25f,55,.85f);touch=Make("Living_response",.5f,260,.10f);
         previous=transform.position;lastLife=player.life;lastPhase=player.phase;
     }
-    void Play(AudioClip clip,float gain,float pitch=1){if(!clip||!Application.isFocused)return;if(controllerSpeaker&&controllerSpeaker.TryPlay(clip,gain,pitch)){PlayedEvents++;return;}voice.pitch=pitch;voice.PlayOneShot(clip,volume*gain);PlayedEvents++;}
+    void Play(AudioClip clip,float gain,float pitch=1){if(!clip||!Application.isFocused)return;if(controllerSpeaker&&controllerSpeaker.TryPlay(clip,gain*volume,pitch)){PlayedEvents++;return;}voice.pitch=pitch;voice.PlayOneShot(clip,volume*gain);PlayedEvents++;}
     void LateUpdate()
     {
         if(!Ready)return;

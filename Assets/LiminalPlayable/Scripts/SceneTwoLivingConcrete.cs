@@ -28,11 +28,10 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         if(!player)player=GetComponent<LiminalMechanismController>();
         var world=new GameObject("SCENE_TWO__CONCRETE_LEARNS_TO_LIVE");WorldRoot=world.transform;WorldRoot.SetParent(transform.parent,false);WorldRoot.position=new Vector3(0,-2.7f,0);WorldRoot.rotation=Quaternion.Euler(180,0,0);
         var concrete=new Material(Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_Illustrated"));concrete.SetFloat("_Industrial",0);concrete.SetColor("_BaseColor",new Color(.86f,.88f,.83f));owned.Add(concrete);livingMesh=BuildLifeMesh();
-        Color[] centers={new Color(.78f,.39f,.47f),new Color(.72f,.65f,.32f),new Color(.43f,.48f,.76f)};
-        Color[] edges={new Color(.30f,.64f,.54f),new Color(.55f,.41f,.65f),new Color(.32f,.67f,.65f)};
+        var life=Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_AuthoredLife");
         for(int i=0;i<3;i++)
         {
-            var o=new Organism();organisms[i]=o;o.root=new GameObject("Life_in_the_seam_"+i).transform;o.root.SetParent(WorldRoot,false);o.root.localPosition=sitePositions[i];o.pigment=Pigment(centers[i],edges[i]);
+            var o=new Organism();organisms[i]=o;o.root=new GameObject("Life_in_the_seam_"+i).transform;o.root.SetParent(WorldRoot,false);o.root.localPosition=sitePositions[i];o.pigment=life;
             // Broken, low concrete shells leave room to walk around and approach.
             for(int j=0;j<4;j++){float angle=j*Mathf.PI*.5f;var slab=Block("Split_concrete_shell",o.root,new Vector3(Mathf.Cos(angle)*2.2f,.18f,Mathf.Sin(angle)*2.2f),new Vector3(1.4f,.36f,1.1f),concrete,true);slab.localRotation=Quaternion.Euler(0,j*90+11,0);}
             for(int j=0;j<9;j++)
@@ -42,6 +41,15 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
                 var piece=Block("Geometric_life_fragment_"+j,o.root,pos,size,o.pigment,false);piece.GetComponent<MeshFilter>().sharedMesh=livingMesh;piece.localRotation=Quaternion.Euler(Mathf.Sin(a)*18,j*37,Mathf.Cos(a)*22);
                 o.pieces.Add(piece);o.positions.Add(pos);o.scales.Add(size);
             }
+        }
+        // Offset the openings so the silhouettes read in depth from the arrival point.
+        for(int i=0;i<5;i++)
+        {
+            float z=39+i*9;
+            float offset=Mathf.Sin(i*.85f)*8;
+            Block("Casting_pier",WorldRoot,new Vector3(offset-11,11,z),new Vector3(4,22,4),concrete,false);
+            Block("Casting_pier",WorldRoot,new Vector3(offset+11,11,z),new Vector3(4,22,4),concrete,false);
+            Block("Casting_lintel",WorldRoot,new Vector3(offset,22,z),new Vector3(26,3,4),concrete,false);
         }
         // Monumental broken ribs frame an open, traversable negative space.
         for(int i=0;i<6;i++)
@@ -63,8 +71,9 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
             float y=1.2f+step*.8f;float side=row%2==0?-1:1;
             Block("Impossible_terrace",WorldRoot,new Vector3(side*(23+step*.9f),y,-12+row*18),new Vector3(8,.5f,7),concrete,true);
         }
-        heartMaterial=Pigment(new Color(.78f,.49f,.40f),new Color(.35f,.62f,.65f));
+        heartMaterial=life;
         heart=Block("The_shared_body",WorldRoot,new Vector3(0,.12f,10),new Vector3(1.2f,.18f,1.2f),heartMaterial,false);
+        heart.GetComponent<MeshFilter>().sharedMesh=livingMesh;
         WorldRoot.gameObject.SetActive(false);
     }
     static Mesh BuildLifeMesh()
@@ -83,12 +92,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
             foreach(int idx in new[]{a,c,b,b,c,d}){t.Add(v.Count);v.Add(source[idx]);}
         }
         for(int j=0;j<sides;j++)foreach(var point in new[]{new Vector3(0,-.5f,0),source[(j+1)%sides],source[j],new Vector3(0,.5f,0),source[(rings-1)*sides+j],source[(rings-1)*sides+(j+1)%sides]}){t.Add(v.Count);v.Add(point);}
-        var mesh=new Mesh{name="Faceted_living_concrete"};mesh.SetVertices(v);mesh.SetTriangles(t,0);mesh.RecalculateNormals();mesh.RecalculateBounds();return mesh;
-    }
-    Material Pigment(Color a,Color b)
-    {
-        var template=Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_LivingPigment");
-        var material=new Material(template?template:player.field.concrete);material.SetColor("_ColorA",a);material.SetColor("_ColorB",b);owned.Add(material);return material;
+        var mesh=new Mesh{name="Faceted_living_concrete"};mesh.SetVertices(v);mesh.SetUVs(0,v.ConvertAll(p=>new Vector2(p.x+.5f+p.z*.4f,p.y+.5f)));mesh.SetTriangles(t,0);mesh.RecalculateNormals();mesh.RecalculateBounds();return mesh;
     }
     static Transform Block(string name,Transform parent,Vector3 position,Vector3 size,Material material,bool collision)
     {
@@ -122,7 +126,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
             Vector3 d=player.transform.position-o.root.position;d.y=0;
             if(free&&d.magnitude<4&&held&&o.charge<1){o.charge=Mathf.MoveTowards(o.charge,1,Time.deltaTime/Mathf.Max(.1f,touchSeconds));TouchFeedback=.08f+.13f*o.charge;}
             if(o.charge>=1)AwakenedCount++;
-            o.pigment.SetFloat("_Growth",o.charge);
+            
             for(int j=0;j<o.pieces.Count;j++)
             {
                 float life=.25f+.75f*o.charge;float breath=Mathf.Sin(Time.time*(.65f+o.charge*.35f)+j*.55f)*.025f*life;
@@ -131,7 +135,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
             }
         }
         float growth=AwakenedCount/3f;
-        heartMaterial.SetFloat("_Growth",growth);heart.localScale=Vector3.Lerp(new Vector3(1.2f,.18f,1.2f),new Vector3(2.2f,4.5f,2.2f),growth);heart.localPosition=new Vector3(0,heart.localScale.y*.5f,10);
+        heart.localScale=Vector3.Lerp(new Vector3(1.2f,.18f,1.2f),new Vector3(2.2f,4.5f,2.2f),growth);heart.localPosition=new Vector3(0,heart.localScale.y*.5f,10);
         Vector3 toHeart=player.transform.position-HeartWorld;toHeart.y=0;
         if(free&&AwakenedCount==3&&toHeart.magnitude<4)Complete=true;
     }
