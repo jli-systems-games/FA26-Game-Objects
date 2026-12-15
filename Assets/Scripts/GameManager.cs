@@ -15,6 +15,12 @@ public class GameManager : MonoBehaviour
     public Button retryButton;
     public Button startLevelButton;
 
+    public AudioSource audioSource;
+    public AudioClip levelSound;
+    public AudioClip timeUpSound;
+    public AudioClip winSound;
+    public AudioClip buttonSound;
+
     public int currentLevel = 1;
     public int targetScore = 15;
 
@@ -56,6 +62,7 @@ public class GameManager : MonoBehaviour
             isPlaying = false;
 
             resultText.text = "Time's Up!";
+            audioSource.PlayOneShot(timeUpSound);
             retryButton.gameObject.SetActive(true);
         }
 
@@ -85,6 +92,7 @@ public class GameManager : MonoBehaviour
             isPlaying = false;
 
             resultText.text = "You Win!";
+            audioSource.PlayOneShot(winSound);
             retryButton.gameObject.SetActive(false);
 
             Debug.Log("You Win!");
@@ -104,6 +112,8 @@ public class GameManager : MonoBehaviour
             "LEVEL " + currentLevel +
             "\nDIFFICULTY " + currentLevel;
 
+        audioSource.PlayOneShot(levelSound);
+
         startLevelButton.gameObject.SetActive(true);
 
         yield return null;
@@ -116,6 +126,7 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
+        audioSource.PlayOneShot(buttonSound);
 
         startLevelButton.gameObject.SetActive(false);
 
@@ -147,6 +158,8 @@ public class GameManager : MonoBehaviour
     // Retry current level
     public void RetryLevel()
     {
+        audioSource.PlayOneShot(buttonSound);
+
         StopAllCoroutines();
 
         Time.timeScale = 1f;

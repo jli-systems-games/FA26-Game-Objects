@@ -4,7 +4,7 @@ public class FoodSpawner : MonoBehaviour
 {
     public GameObject foodPrefab;
     public GameObject badFoodPrefab;
-    public float spawnInterval = 0.8f;
+    public float spawnInterval = 0.1f;
 
     public float level1Speed = 2f;
     public float level2Speed = 5f;

@@ -20,16 +20,30 @@ public class FoodMovement : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             ScoreManager manager = FindFirstObjectByType<ScoreManager>();
+            FoodSoundManager soundManager = FindFirstObjectByType<FoodSoundManager>();
 
-            if (manager != null)
+            if (isBadFood)
             {
-                if(isBadFood)
+                if (manager != null)
                 {
                     manager.MinusScore();
                 }
-                else
+                if (soundManager != null)
+                {
+                    soundManager.PlayBadFoodSound();
+                }
+
+            }
+            else
+            {
+                if (manager != null)
                 {
                     manager.AddScore();
+                }
+
+                if (soundManager != null)
+                {
+                    soundManager.PlayGoodFoodSound();
                 }
             }
 
