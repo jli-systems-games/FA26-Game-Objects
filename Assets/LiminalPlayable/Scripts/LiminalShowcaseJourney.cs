@@ -139,6 +139,23 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     Material horizon;
     public float Response=>current==4?pulse:0;
     public int Joined=>joined;
+    public bool CoralFirst=>first==1;
+    public void DrawTrace(Rect box){
+        var saved=GUI.matrix;var old=GUI.color;
+        foreach(var line in paths){
+            if(!line||line.positionCount<2)continue;
+            Vector2 prev=box.center;
+            for(int j=0;j<line.positionCount;j++){
+                var p=line.GetPosition(j)-OfferingWorld;
+                Vector2 q=box.center+new Vector2(Mathf.Clamp(p.x/35,-1,1)*box.width*.47f,-Mathf.Clamp(p.z/35,-1,1)*box.height*.47f);
+                var diff=q-prev;GUI.matrix=saved;GUIUtility.RotateAroundPivot(Mathf.Atan2(diff.y,diff.x)*Mathf.Rad2Deg,prev);
+                GUI.color=Color.black;GUI.DrawTexture(new Rect(prev.x,prev.y-3,diff.magnitude+1,6),Texture2D.whiteTexture);
+                GUI.color=Color.white;GUI.DrawTexture(new Rect(prev.x,prev.y-1,diff.magnitude+1,2),Texture2D.whiteTexture);
+                prev=q;
+            }
+        }
+        GUI.matrix=saved;GUI.color=old;
+    }
     public Vector3 Receiver(int i)=>EndingOrigin+new Vector3(i==0?-9:9,0,12);
     void Note(int i){
         pulse=.65f;
@@ -340,7 +357,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
             for(int i=0;i<3;i++)
             {
                 Vector3 d=transform.position-MemoryWorld(i);d.y=0;
-                if(d.magnitude<4&&!held&&speed<.7f)presence[i]=Mathf.Min(1,presence[i]+Time.deltaTime/Mathf.Max(.1f,presenceSeconds));
+                if(d.magnitude<4&&!held&&speed<.7f&&Vector3.Dot(player.playerCamera.transform.forward,(blooms[i].position-player.playerCamera.transform.position).normalized)>.58f)presence[i]=Mathf.Min(1,presence[i]+Time.deltaTime/Mathf.Max(.1f,presenceSeconds));
                 if(presence[i]>=1)MemoriesRecovered++;
                 float u=Mathf.SmoothStep(0,1,presence[i]);
                 float width=.62f+u*.84f+.04f*Mathf.Sin(chapterTime*1.6f+i);
@@ -361,10 +378,11 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     {
         hint="";if(current==3)
         {
-            if(MemoriesRecovered==3)return "the passage is open";
+            if(MemoriesRecovered==3){hint=LiminalFinalPresentation.Guide(player,GalleryOrigin+Vector3.forward*23);return "the passage is open";}
             if(Vector3.Distance(transform.position,GalleryOrigin+new Vector3(0,0,23))<7)return (3-MemoriesRecovered)+" records still sealed";
-            for(int i=0;i<3;i++){Vector3 d=transform.position-MemoryWorld(i);d.y=0;if(d.magnitude<4){hint="release. stay for a moment.";return "you do not have to make them respond";}}
-            return chapterTime<9?"III   /   outside the record":"";
+            for(int i=0;i<3;i++){Vector3 d=transform.position-MemoryWorld(i);d.y=0;if(d.magnitude<4){if(presence[i]>=1)continue;hint="face it and stay still    "+Mathf.RoundToInt(100*presence[i])+"%";return "listen without touching";}}
+            for(int i=0;i<3;i++)if(presence[i]<1){hint=LiminalFinalPresentation.Guide(player,MemoryWorld(i));break;}
+            return "III   /   outside the record      "+MemoriesRecovered+" / 3";
         }
         if(current==4)return CourtCaption(pad,out hint);
         return "";

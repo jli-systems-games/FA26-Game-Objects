@@ -20,6 +20,7 @@ public sealed class LiminalActionAudio : MonoBehaviour
         previous=transform.position;lastLife=player.life;lastPhase=player.phase;
     }
     void Play(AudioClip clip,float gain,float pitch=1){if(!clip||!Application.isFocused)return;if(controllerSpeaker&&controllerSpeaker.TryPlay(clip,gain*volume,pitch)){PlayedEvents++;return;}voice.pitch=pitch;voice.PlayOneShot(clip,volume*gain);PlayedEvents++;}
+    int lastValve,lastMemory;
     void LateUpdate()
     {
         if(!Ready)return;
@@ -40,6 +41,16 @@ public sealed class LiminalActionAudio : MonoBehaviour
         if(player.phase==LiminalMechanismController.Phase.Arming&&lastPhase!=player.phase)Play(birth,.8f,.6f);
         if(player.phase==LiminalMechanismController.Phase.Settling&&lastPhase!=player.phase)Play(land,1,.8f);
         if(player.chapterTwo&&player.chapterTwo.TouchFeedback>0&&Time.time-lastTouch>.65f){Play(touch,.5f,1+player.chapterTwo.AwakenedCount*.12f);lastTouch=Time.time;}
+        if(player.presentation){
+            int n=player.presentation.ObservedCount;
+            if(n>lastValve)Play(land,.82f,.72f+n*.15f);
+            lastValve=n;
+        }
+        if(player.journey){
+            int n=player.journey.MemoriesRecovered;
+            if(n>lastMemory)Play(touch,.73f,.8f+n*.22f);
+            lastMemory=n;
+        }
         previous=transform.position;lastLife=player.life;lastPhase=player.phase;previousVelocity=vy;
     }
     static AudioClip Make(string name,float length,float frequency,float grit)

@@ -44,6 +44,15 @@ public sealed class LiminalMechanismController : MonoBehaviour
     public LiminalShowcaseJourney journey;
 
     // Also usable by gamepad adapters and the editor's end-to-end input test.
+    public bool Responding{
+        get{
+            if(!readDeviceInput)return spaceHeld;
+#if ENABLE_INPUT_SYSTEM
+            if(Gamepad.current!=null&&Gamepad.current.rightTrigger.ReadValue()>.2f)return true;
+#endif
+            return Input.GetKey(KeyCode.E);
+        }
+    }
     public void SetControlInput(Vector2 move,bool held,Vector2 look)
     { moveInput=Vector2.ClampMagnitude(move,1);spaceHeld=held;triggerPressure=held?1:0;usingGamepad=false;lookInput=look; }
     void Start()

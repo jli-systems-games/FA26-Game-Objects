@@ -19,7 +19,9 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
     Organism[] organisms=new Organism[3];
     Transform heart;Material heartMaterial;float entryTime=-1;bool externalTouch;
     readonly List<Material> owned=new List<Material>();
-    Mesh livingMesh;
+    Mesh livingMesh,arches;
+    int escort=-1,delivered;
+    readonly Transform[] echoes=new Transform[3];
     public void SetTouchInput(bool held){externalTouch=held;}
     public Vector3 SiteWorld(int index){return WorldRoot.TransformPoint(sitePositions[index]);}
     public Vector3 HeartWorld {get{return WorldRoot.TransformPoint(new Vector3(0,0,10));}}
@@ -29,48 +31,29 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         var world=new GameObject("SCENE_TWO__CONCRETE_LEARNS_TO_LIVE");WorldRoot=world.transform;WorldRoot.SetParent(transform.parent,false);WorldRoot.position=new Vector3(0,-2.7f,0);WorldRoot.rotation=Quaternion.Euler(180,0,0);
         var concrete=new Material(Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_Illustrated"));concrete.SetFloat("_Industrial",0);concrete.SetColor("_BaseColor",new Color(.86f,.88f,.83f));owned.Add(concrete);livingMesh=BuildLifeMesh();
         var life=Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_AuthoredLife");
+        var dyes=new[]{Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"Ultraviolet"),Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"Vermilion"),life};
         for(int i=0;i<3;i++)
         {
-            var o=new Organism();organisms[i]=o;o.root=new GameObject("Life_in_the_seam_"+i).transform;o.root.SetParent(WorldRoot,false);o.root.localPosition=sitePositions[i];o.pigment=life;
+            var o=new Organism();organisms[i]=o;o.root=new GameObject("Life_in_the_seam_"+i).transform;o.root.SetParent(WorldRoot,false);o.root.localPosition=sitePositions[i];o.pigment=dyes[i];
+            var echo=echoes[i]=Block("Echo",WorldRoot,Vector3.zero,Vector3.one*.55f,dyes[i],false);
+            echo.GetComponent<MeshFilter>().sharedMesh=livingMesh;echo.gameObject.SetActive(false);
             // Broken, low concrete shells leave room to walk around and approach.
             for(int j=0;j<4;j++){float angle=j*Mathf.PI*.5f;var slab=Block("Split_concrete_shell",o.root,new Vector3(Mathf.Cos(angle)*2.2f,.18f,Mathf.Sin(angle)*2.2f),new Vector3(1.4f,.36f,1.1f),concrete,true);slab.localRotation=Quaternion.Euler(0,j*90+11,0);}
-            for(int j=0;j<9;j++)
+            for(int j=0;j<28;j++)
             {
-                float a=j*2.39996f;Vector3 pos=new Vector3(Mathf.Cos(a)*(.7f+j*.08f),.7f+j*.18f,Mathf.Sin(a)*(.7f+j*.08f));
-                Vector3 size=new Vector3(.48f+j*.025f,1.2f+j*.16f,.55f);
-                var piece=Block("Geometric_life_fragment_"+j,o.root,pos,size,o.pigment,false);piece.GetComponent<MeshFilter>().sharedMesh=livingMesh;piece.localRotation=Quaternion.Euler(Mathf.Sin(a)*18,j*37,Mathf.Cos(a)*22);
+                float a=j*2.39996f;float t=j/27f;
+                float radius=i==0?1.9f*(1-t):i==1?1+Mathf.Sin(6*t)*.75f:1.8f*t;
+                Vector3 pos=new Vector3(Mathf.Cos(a)*radius,.9f+t*4,Mathf.Sin(a)*radius);
+                Vector3 size=new Vector3(.24f+radius*.11f,1.9f+.7f*Mathf.Sin(a),.34f);
+                var piece=Block("Geometric_life_fragment_"+j,o.root,pos,size,o.pigment,false);piece.GetComponent<MeshFilter>().sharedMesh=livingMesh;piece.localRotation=Quaternion.Euler(Mathf.Sin(a)*(i+1)*23,j*37,Mathf.Cos(a)*42);
                 o.pieces.Add(piece);o.positions.Add(pos);o.scales.Add(size);
             }
         }
         // Offset the openings so the silhouettes read in depth from the arrival point.
-        for(int i=0;i<5;i++)
-        {
-            float z=39+i*9;
-            float offset=Mathf.Sin(i*.85f)*8;
-            Block("Casting_pier",WorldRoot,new Vector3(offset-11,11,z),new Vector3(4,22,4),concrete,false);
-            Block("Casting_pier",WorldRoot,new Vector3(offset+11,11,z),new Vector3(4,22,4),concrete,false);
-            Block("Casting_lintel",WorldRoot,new Vector3(offset,22,z),new Vector3(26,3,4),concrete,false);
-        }
-        // Monumental broken ribs frame an open, traversable negative space.
-        for(int i=0;i<6;i++)
-        {
-            float z=-26+i*12;float h=12+i*3;
-            Block("Distant_concrete_rib_L",WorldRoot,new Vector3(-30-i*2,h*.5f,z),new Vector3(3,h,6),concrete,true);
-            Block("Distant_concrete_rib_R",WorldRoot,new Vector3(30+i*2,h*.5f,z),new Vector3(3,h,6),concrete,true);
-            if(i%2==0)Block("Unfinished_beam",WorldRoot,new Vector3(-17,h,z),new Vector3(24,2.4f,4),concrete,true);
-        }
-        // Discontinuous fragments suggest a route without signs, arrows or invisible walls.
-        for(int i=0;i<26;i++)
-        {
-            float z=-33+i*2.3f;float x=Mathf.Sin(i*.29f)*5;
-            Block("Stone_memory_"+i,WorldRoot,new Vector3(x,.08f,z),new Vector3(.32f,.16f,.8f),concrete,false);
-        }
-        // Repeated terraces echo the architecture while leaving the middle open.
-        for(int row=0;row<3;row++)for(int step=0;step<7;step++)
-        {
-            float y=1.2f+step*.8f;float side=row%2==0?-1:1;
-            Block("Impossible_terrace",WorldRoot,new Vector3(side*(23+step*.9f),y,-12+row*18),new Vector3(8,.5f,7),concrete,true);
-        }
+        var vault=new WorksGeometry();vault.Conservatory(sitePositions);
+        concrete.shader=Resources.Load<Shader>(LiminalPlayableBootstrap.ResourceRoot+"OffsetPress");
+        concrete.SetColor("_Ink",new Color(.95f,.94f,1));concrete.SetFloat("_Paper",1);
+        arches=vault.Finish(WorldRoot,"02   NEGATIVE",new[]{concrete,dyes[0],dyes[1],dyes[2]});
         heartMaterial=life;
         heart=Block("The_shared_body",WorldRoot,new Vector3(0,.12f,10),new Vector3(1.2f,.18f,1.2f),heartMaterial,false);
         heart.GetComponent<MeshFilter>().sharedMesh=livingMesh;
@@ -101,7 +84,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
     }
     public void ResetChapter()
     {
-        AwakenedCount=0;Complete=false;TouchFeedback=0;entryTime=-1;externalTouch=false;
+        escort=-1;delivered=0;foreach(var e in echoes)if(e)e.gameObject.SetActive(false);AwakenedCount=0;Complete=false;TouchFeedback=0;entryTime=-1;externalTouch=false;
         if(organisms[0]!=null)foreach(var o in organisms)o.charge=0;
         if(WorldRoot)WorldRoot.gameObject.SetActive(false);
     }
@@ -124,29 +107,43 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         foreach(var o in organisms)
         {
             Vector3 d=player.transform.position-o.root.position;d.y=0;
-            if(free&&d.magnitude<4&&held&&o.charge<1){o.charge=Mathf.MoveTowards(o.charge,1,Time.deltaTime/Mathf.Max(.1f,touchSeconds));TouchFeedback=.08f+.13f*o.charge;}
-            if(o.charge>=1)AwakenedCount++;
+            if(free&&escort<0&&d.magnitude<4&&held&&o.charge<1){o.charge=Mathf.MoveTowards(o.charge,1,Time.deltaTime/Mathf.Max(.1f,touchSeconds));TouchFeedback=.08f+.13f*o.charge;}
+            if(o.charge>=1){
+                int k=System.Array.IndexOf(organisms,o);AwakenedCount++;
+                var e=echoes[k];
+                if(!e.gameObject.activeSelf){escort=k;e.position=o.root.position+Vector3.down*2;e.gameObject.SetActive(true);}
+                float orbit=Time.time*.67f+k*2.094f;
+                var dest=escort==k?transform.position+player.playerCamera.transform.forward*1.7f+player.playerCamera.transform.right*.69f+transform.up*1.34f:HeartWorld+WorldRoot.TransformVector(new Vector3(2*Mathf.Cos(orbit),2+.46f*Mathf.Sin(orbit*2),2*Mathf.Sin(orbit)));
+                e.position=Vector3.Lerp(e.position,dest,1-Mathf.Exp(-Time.deltaTime*5));
+                e.localRotation=Quaternion.Euler(20,Time.time*65,34);
+            }
             
             for(int j=0;j<o.pieces.Count;j++)
             {
-                float life=.25f+.75f*o.charge;float breath=Mathf.Sin(Time.time*(.65f+o.charge*.35f)+j*.55f)*.025f*life;
+                float life=.45f+.55f*o.charge;float breath=Mathf.Sin(Time.time*(.65f+o.charge*.35f)+j*.55f)*.025f*life;
                 Vector3 scale=o.scales[j];scale.y*=life+breath;
                 o.pieces[j].localScale=scale;var pos=o.positions[j];pos.y=pos.y*life+breath;o.pieces[j].localPosition=pos;
             }
         }
-        float growth=AwakenedCount/3f;
+        float growth=delivered/3f;
         heart.localScale=Vector3.Lerp(new Vector3(1.2f,.18f,1.2f),new Vector3(2.2f,4.5f,2.2f),growth);heart.localPosition=new Vector3(0,heart.localScale.y*.5f,10);
         Vector3 toHeart=player.transform.position-HeartWorld;toHeart.y=0;
-        if(free&&AwakenedCount==3&&toHeart.magnitude<4)Complete=true;
+        if(free&&escort>=0&&toHeart.magnitude<4&&!held){escort=-1;delivered++;TouchFeedback=.42f;player.weather.PlayPressureRelease(HeartWorld);}
+        if(delivered==3)Complete=true;
     }
     public string Caption(bool pad,out string hint)
     {
         hint="";if(!Active||player.phase!=LiminalMechanismController.Phase.FreeLower)return "";
         if(Complete)return "the ground is no longer alone";
-        foreach(var o in organisms){Vector3 d=player.transform.position-o.root.position;d.y=0;if(d.magnitude<4&&o.charge<1){hint=pad?"hold R2":"hold E";return "give it time";}}
-        if(AwakenedCount==3)return "something has gathered between them";
-        if(Time.time-entryTime<8)return "II   /   what the concrete kept";
-        return "";
+        if(escort>=0){
+            hint=LiminalFinalPresentation.Guide(player,HeartWorld);
+            if(Vector3.Distance(transform.position,HeartWorld)<4)hint="release";
+            return "bring the echo to the heart";
+        }
+        foreach(var o in organisms){Vector3 d=player.transform.position-o.root.position;d.y=0;if(d.magnitude<4&&o.charge<1){hint=(pad?"hold R2":"hold E")+"    "+Mathf.RoundToInt(o.charge*100)+"%";return "give it time";}}
+        float best=float.MaxValue;
+        foreach(var o in organisms)if(o.charge<1){float dist=Vector3.Distance(o.root.position,transform.position);if(dist<best){best=dist;hint=LiminalFinalPresentation.Guide(player,o.root.position);}}
+        return "II   /   find the voices     "+delivered+" / 3";
     }
-    void OnDestroy(){foreach(var m in owned)if(m)Destroy(m);if(WorldRoot)Destroy(WorldRoot.gameObject);if(livingMesh)Destroy(livingMesh);}
+    void OnDestroy(){foreach(var m in owned)if(m)Destroy(m);if(WorldRoot)Destroy(WorldRoot.gameObject);if(arches)Destroy(arches);if(livingMesh)Destroy(livingMesh);}
 }
