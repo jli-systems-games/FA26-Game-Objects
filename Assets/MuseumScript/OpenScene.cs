@@ -27,8 +27,11 @@ public class OpenScene : MonoBehaviour
     {
         MedoText.gameObject.SetActive(false);
         StartButton.gameObject.SetActive(false);
+        StartButton.interactable = true;
         BlackScreen.SetActive(false);
+
         StartButton.onClick.AddListener(LetsGo);
+
         StartCoroutine(Opening());
     }
 
@@ -39,17 +42,19 @@ public class OpenScene : MonoBehaviour
 
         yield return PlayAnimation("open1");
         yield return new WaitForSeconds(txtTime);
+
         yield return PlayAnimation("open2");
-        soundSource.PlayOneShot(bounceSound);
-        yield return new WaitForSeconds(txtTime);
 
-        yield return DialogueFlow.TypeText(
-            MedoText, "A new visitor!", typingSpeed);
+        if (bounceSound != null)
+            soundSource.PlayOneShot(bounceSound);
 
         yield return new WaitForSeconds(txtTime);
 
-        yield return DialogueFlow.TypeText(
-            MedoText, "Welcome! Welcome!", typingSpeed);
+        yield return DialogueFlow.TypeText(MedoText, "A new visitor!", typingSpeed);
+
+        yield return new WaitForSeconds(txtTime);
+
+        yield return DialogueFlow.TypeText(MedoText, "Welcome! Welcome!", typingSpeed);
 
         yield return new WaitForSeconds(txtTime);
 
@@ -57,10 +62,7 @@ public class OpenScene : MonoBehaviour
 
         MedoAnim.Play("open4", 0, 0f);
 
-        yield return DialogueFlow.TypeText(
-            MedoText,
-            "I want to show you my artworks!",
-            typingSpeed);
+        yield return DialogueFlow.TypeText(MedoText, "I want to show you my artworks!", typingSpeed);
 
         yield return new WaitForSeconds(txtTime);
 
@@ -74,19 +76,15 @@ public class OpenScene : MonoBehaviour
             yield return null;
         }
 
-        StartButton.interactable = false;
-
         if (!clicked)
         {
-            StartButton.gameObject.SetActive(false);
-
             yield return DialogueFlow.TypeText(
-                MedoText,
-                "Actually, you don't get a choice!",
-                typingSpeed);
+                MedoText, "No worries! I'm still here, waiting!", typingSpeed);
 
-            yield return new WaitForSeconds(txtTime);
+            yield return new WaitUntil(() => clicked);
         }
+
+        StartButton.interactable = false;
 
         BlackScreen.SetActive(true);
 
@@ -105,20 +103,16 @@ public class OpenScene : MonoBehaviour
 
     IEnumerator PlayAnimation(string animationName)
     {
-        int state = Animator.StringToHash(
-            MedoAnim.GetLayerName(0) + "." + animationName);
-
-        MedoAnim.Play(state, 0, 0f);
-
-        yield return null;
-
-        yield return new WaitUntil(() =>
-            MedoAnim.GetCurrentAnimatorStateInfo(0).fullPathHash == state &&
-            MedoAnim.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f);
+        return AnimPlayer.PlayAnimation(
+            MedoAnim, animationName);
     }
 
     public void LetsGo()
     {
+        if (clicked)
+            return;
+
         clicked = true;
+        StartButton.interactable = false;
     }
 }

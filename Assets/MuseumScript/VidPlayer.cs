@@ -66,9 +66,8 @@ public class VidPlayer : MonoBehaviour
         if (hintUI != null)
             hintUI.BeginInteraction(this);
 
-        playerController.enabled = false;
-        currentCamera.SetActive(false);
-        switchCamera.SetActive(true);
+        CameraSwitch.SwitchCamera(
+            currentCamera, switchCamera, playerController, true);
         currentCamera = switchCamera;
 
         if (swapMusic != null)
@@ -81,10 +80,9 @@ public class VidPlayer : MonoBehaviour
     {
         videoPlayer.Pause();
 
-        currentCamera.SetActive(false);
-        mainCameraRef.SetActive(true);
+        CameraSwitch.SwitchCamera(
+            mainCameraRef, currentCamera, playerController, false);
         currentCamera = mainCameraRef;
-        playerController.enabled = true;
 
         if (swapMusic != null)
             swapMusic.ResumeMusic();

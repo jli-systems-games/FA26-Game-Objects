@@ -96,16 +96,12 @@ public class TodoList : MonoBehaviour
         MeWord.transform.SetAsLastSibling();
 
         yield return DialogueFlow.TypeText(
-            MeWord,
-            "You did it! You've finished all the \"surface-level\" tasks! Haha!",
-            typingSpeed);
+            MeWord, "You did it! You've finished all the \"surface-level\" tasks! Haha!", typingSpeed);
 
         yield return DialogueFlow.WaitNext();
 
         yield return DialogueFlow.TypeText(
-            MeWord,
-            "Feel free to quit the game, but we'll meet again!",
-            typingSpeed);
+            MeWord, "Feel free to quit the game, but we'll meet again!", typingSpeed);
 
         yield return DialogueFlow.WaitNext();
 

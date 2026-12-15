@@ -56,9 +56,7 @@ public class HidisSpeak : MonoBehaviour
         if (hintUI != null)
             hintUI.BeginHidis(this);
 
-        DialogueFlow.SwitchCamera(
-            mainCameraRef, hiCamera,
-            playerController, true);
+        CameraSwitch.SwitchCamera(mainCameraRef, hiCamera, playerController, true);
 
         HiCanvas.SetActive(true);
 
@@ -117,7 +115,7 @@ public class HidisSpeak : MonoBehaviour
         HiCanvas.SetActive(false);
         HidisAnim.Play("HiIdle", 0, 0f);
 
-        DialogueFlow.SwitchCamera(
+        CameraSwitch.SwitchCamera(
             mainCameraRef, hiCamera,
             playerController, false);
 

@@ -45,6 +45,13 @@ public static class DialogueFlow
         yield return WaitNext();
     }
 
+    public static IEnumerator Speak(
+        TMP_Text text, string words, float typingSpeed)
+    {
+        yield return TypeText(text, words, typingSpeed);
+        yield return WaitNext();
+    }
+
     public static void Clear(TMP_Text text)
     {
         text.text = "";
@@ -57,18 +64,8 @@ public static class DialogueFlow
         PlayerController player,
         bool talking)
     {
-        if (talking)
-        {
-            player.enabled = false;
-            mainCamera.SetActive(false);
-            dialogueCamera.SetActive(true);
-        }
-        else
-        {
-            dialogueCamera.SetActive(false);
-            mainCamera.SetActive(true);
-            player.enabled = true;
-        }
+        CameraSwitch.SwitchCamera(
+            mainCamera, dialogueCamera, player, talking);
     }
 
     public static void EndDialogue(

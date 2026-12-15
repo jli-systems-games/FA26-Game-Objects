@@ -24,6 +24,13 @@ public class MuseumIntro : MonoBehaviour
     private bool waitingForMap;
     private bool mapOpened;
     private bool todoReady;
+    private static bool introCompleted;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetIntro()
+    {
+        introCompleted = false;
+    }
 
     void Start()
     {
@@ -39,7 +46,10 @@ public class MuseumIntro : MonoBehaviour
         if (todoPanel != null)
             todoPanel.SetActive(false);
 
-        StartCoroutine(Intro());
+        if (introCompleted)
+            FinishIntro();
+        else
+            StartCoroutine(Intro());
     }
 
     void Update()
@@ -63,14 +73,12 @@ public class MuseumIntro : MonoBehaviour
     {
         yield return Say("We're here! This is my OC Museum!");
 
-        yield return Say(
-            "This place brings together some of my artworks from the past few years!");
+        yield return Say("This place brings together some of my artworks from the past few years!");
 
         musicHint.SetActive(true);
         yield return Say("Press M to switch the music!");
 
-        yield return DialogueFlow.TypeText(
-            MeIntro, "Press T to open the map!", typingSpeed);
+        yield return DialogueFlow.TypeText(MeIntro, "Press T to open the map!", typingSpeed);
 
         mapHint.SetActive(true);
         waitingForMap = true;
@@ -85,8 +93,7 @@ public class MuseumIntro : MonoBehaviour
         yield return new WaitForSeconds(1f);
         MeNoMap.SetActive(true);
 
-        yield return Say(
-            "Wait, this is a tiny museum. We don't actually need a map.");
+        yield return Say("Wait, this is a tiny museum. We don't actually need a map.");
 
         NotAMap.SetActive(false);
         MeNoMap.SetActive(false);
@@ -96,11 +103,10 @@ public class MuseumIntro : MonoBehaviour
 
         mapHint.SetActive(false);
         todoHint.SetActive(true);
-
-        yield return Say("Press T to open your to-do list!");
-
         playerController.enabled = true;
         todoReady = true;
+
+        yield return Say("Press T to open your to-do list!");
 
         yield return Say("You can move with WASD now!");
         yield return Say("Press Space to jump!");
@@ -116,31 +122,36 @@ public class MuseumIntro : MonoBehaviour
 
         yield return Say("Have fun!");
 
+        introCompleted = true;
+        FinishIntro();
+    }
+
+    void FinishIntro()
+    {
+        waitingForMap = false;
+        todoReady = true;
+
         MeIntro.gameObject.SetActive(false);
+        NotAMap.SetActive(false);
+        MeNoMap.SetActive(false);
+        mapHint.SetActive(false);
+
+        musicHint.SetActive(true);
+        todoHint.SetActive(true);
 
         MedoJ.SetActive(false);
         M3.SetActive(true);
+
+        playerController.enabled = true;
     }
 
     IEnumerator Say(string words)
     {
-        yield return DialogueFlow.TypeText(
-            MeIntro, words, typingSpeed);
-
-        yield return DialogueFlow.WaitNext();
+        return DialogueFlow.Speak(MeIntro, words, typingSpeed);
     }
 
     IEnumerator PlayAnimation(Animator animator, string animationName)
     {
-        int state = Animator.StringToHash(
-            animator.GetLayerName(0) + "." + animationName);
-
-        animator.Play(state, 0, 0f);
-
-        yield return null;
-
-        yield return new WaitUntil(() =>
-            animator.GetCurrentAnimatorStateInfo(0).fullPathHash == state &&
-            animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f);
+        return AnimPlayer.PlayAnimation(animator, animationName, true);
     }
 }

@@ -97,8 +97,8 @@ public class WorkIntro : MonoBehaviour
         }
         else
         {
-            mainCameraRef.SetActive(false);
-            worksCamera.SetActive(true);
+            CameraSwitch.SwitchCamera(
+                mainCameraRef, worksCamera, playerController, true);
 
             yield return NormalTour();
 
@@ -146,8 +146,8 @@ public class WorkIntro : MonoBehaviour
         yield return Say("ISGYSD, 2025.");
 
         M3Sprite.enabled = true;
-        worksCamera.SetActive(false);
-        mainCameraRef.SetActive(true);
+        CameraSwitch.SwitchCamera(
+            mainCameraRef, worksCamera, playerController, false, false);
 
         yield return Say("I know these names sound weird. I usually don't name my artworks.");
         yield return Say("They're basically just variable names I just randomly typed.");
@@ -171,41 +171,26 @@ public class WorkIntro : MonoBehaviour
         yield return Say("So that's how I came up with my sona!");
         
         yield return Say("And I'm not telling you my legal name here. Haha!");
-        yield return Say("If you're my professor, you should already know it :)");
+        yield return Say("If you already know me then you know me :)");
     }
 
     IEnumerator SecretThanks()
     {
         yield return Say("Back when I made those four games, my mentor helped me so much!");
-
         yield return Say("And my sister wrote music for every one of my games!");
-
         yield return Say("That was honestly one of the most exciting times of my life...");
+        yield return Say("When I was in middle school, I never imagined that one day I'd make games of my own.");
+        yield return Say("All I could think about was how to hide my math tests :)");
     }
 
     IEnumerator Say(string words)
     {
-        yield return DialogueFlow.TypeText(
-            MeIntro, words, typingSpeed);
-
-        yield return DialogueFlow.WaitNext();
+        return DialogueFlow.Speak(MeIntro, words, typingSpeed);
     }
 
     IEnumerator PlayAnimation(Animator animator, string animationName)
     {
-        int state = Animator.StringToHash(
-            animator.GetLayerName(0) + "." + animationName);
-
-        if (!animator.HasState(0, state))
-            yield break;
-
-        animator.Play(state, 0, 0f);
-
-        yield return null;
-
-        yield return new WaitUntil(() =>
-            animator.GetCurrentAnimatorStateInfo(0).fullPathHash == state &&
-            animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f);
+        return AnimPlayer.PlayAnimation(animator, animationName, true);
     }
 
     void ConEnd()
@@ -216,10 +201,9 @@ public class WorkIntro : MonoBehaviour
         MeIntro.text = "";
         MeIntro.gameObject.SetActive(false);
 
-        worksCamera.SetActive(false);
-        mainCameraRef.SetActive(true);
+        CameraSwitch.SwitchCamera(
+            mainCameraRef, worksCamera, playerController, false);
 
-        playerController.enabled = true;
         isTalking = false;
 
         if (hintUI != null)

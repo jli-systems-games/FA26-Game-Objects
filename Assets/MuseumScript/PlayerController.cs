@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public float fallHeight = -30f;
+    public Vector3 respawnPosition = new Vector3(0, 20, 0);
     private CharacterController cc;
     public float moveSpeed;
     public float jumpSpeed;
@@ -15,6 +17,7 @@ public class PlayerController : MonoBehaviour
     public float checkRadius;
     public LayerMask groundLayer;
     public bool isGround;
+    public float pushPower = 10f;
 
     private void Start()
     {
@@ -23,6 +26,15 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (transform.position.y < fallHeight)
+        {
+            cc.enabled = false; 
+            transform.position = respawnPosition; 
+            velocity = Vector3.zero; 
+            cc.enabled = true;
+            return;
+        }
+        
         isGround = Physics.CheckSphere(
             groundCheck.position,
             checkRadius,
@@ -49,5 +61,39 @@ public class PlayerController : MonoBehaviour
 
         velocity.y -= gravity * Time.deltaTime;
         cc.Move(velocity * Time.deltaTime);
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        Rigidbody rb = hit.collider.attachedRigidbody;
+
+        if (rb == null || rb.isKinematic)
+        {
+            return;
+        }
+
+        if (hit.moveDirection.y < -0.3f)
+        {
+            return;
+        }
+
+        Vector3 pushDir = new Vector3(
+            hit.moveDirection.x,
+            0,
+            hit.moveDirection.z
+        );
+
+        if (pushDir.sqrMagnitude < 0.001f)
+        {
+            return;
+        }
+
+        pushDir = pushDir.normalized * pushPower;
+
+        rb.linearVelocity = new Vector3(
+            pushDir.x,
+            rb.linearVelocity.y,
+            pushDir.z
+        );
     }
 }
