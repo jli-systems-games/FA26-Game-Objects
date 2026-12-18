@@ -1,5 +1,5 @@
 Shader "Liminal/Vesper" {
-Properties { _Phase("Dawn",Float)=0 _Choice("First",Float)=0 }
+Properties { _Phase("Sunset",Float)=0 _Choice("First",Float)=0 }
 SubShader { Tags {"RenderPipeline"="UniversalPipeline"} Pass {
 HLSLPROGRAM
 #pragma vertex vert
@@ -12,26 +12,37 @@ float hash(float2 p){float3 q=frac(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fra
 half4 frag(V i):SV_Target{
 float3 p=i.w-float3(480,0,0);
 float grain=hash(floor(i.pos.xy))-.5;
-float2 uv=float2(p.x+p.z*.77,p.y+p.z*.13);
-float streak=hash(floor(uv*float2(19,.18)));
-float3 dawn=lerp(float3(.045,.55,.98),float3(1,.085,.23),_Choice);
-float3 night=float3(.019,.009,.075);
+float3 view=normalize(i.w-_WorldSpaceCameraPos);
+float3 sun=normalize(float3(.105,lerp(.235,-.026,_Phase),1));
+float3 low=float3(.038,.047,.086);
+float3 dusk=lerp(float3(.205,.175,.225),float3(.115,.15,.34),saturate(-_Choice));
+dusk=lerp(dusk,float3(.37,.105,.128),saturate(_Choice));
+float3 gold=float3(1,.49,.132);
 float3 c;
 if(i.n.y>.9){
-float d=abs(p.x+.4*sin(p.z*3)+grain*.6);
-float reflection=saturate(1-d/(2+_Phase*10));
-c=lerp(night,dawn,.12+reflection*.38)*(.7+.25*hash(floor(p.xz*float2(1,30))));
-float2 tiles=abs(frac(p.xz/3)-.5);
-c*=1-.64*step(.495,max(tiles.x,tiles.y));
+ float ripple=hash(floor(float2(p.x*2.2,p.z*19)+float2(0,_Time.y*.65)));
+ float3 ray=reflect(view,float3(0,1,0));
+ float2 delta=ray.xy-sun.xy;
+ float front=smoothstep(.05,.6,ray.z);
+ float glint=front*exp(-abs(delta.x+.042*(ripple-.5))*17-abs(delta.y)*3);
+ float band=step(abs(delta.x+.05*(ripple-.5)),.012+.085*ripple*ripple)*front;
+ c=lerp(low,dusk,.14+.48*pow(1-saturate(ray.y),5));
+ c+=gold*(glint*(.2+.58*ripple)+band*step(.62,ripple)*exp(-abs(delta.y)*6))*(1-.52*_Phase);
+ float2 tile=abs(frac(p.xz/3)-.5);
+ c*=1-.28*step(.494,max(tile.x,tile.y));
 }else{
-float y=saturate((p.y+1)/30);
-c=lerp(float3(.98,.33,.21),night,sqrt(y));
-c=lerp(c,lerp(float3(1,.88,.54),dawn,y),_Phase);
-float rad=length(p.xy-float2(0,5+_Phase*8));
-if(rad<9+_Phase*6)c=lerp(float3(1,.79,.46),float3(1,.96,.88),_Phase);
-if(abs(rad-10-_Phase*6)<.055)c=night;
+ float h=max(0.,view.y);
+ float d=length(view-sun);
+ float light=pow(saturate(dot(normalize(float3(view.x,.001,view.z)),float3(.104,0,.994))),6);
+ c=lerp(dusk,low,smoothstep(.04,.79,h));
+ c=lerp(c,float3(.92,.37,.145),exp(-h*7)*(.38+.57*light));
+ c+=gold*(.48*exp(-d*5)+.65*exp(-d*17));
+ float haze=sin(h*148.+.65*sin(view.x*12+_Time.y*.055)+sin(view.x*19.));
+ c+=float3(.12,.064,.028)*smoothstep(.82,.96,haze)*exp(-h*6)*light;
+ float disc=1-smoothstep(.112,.115,d);
+ c=lerp(c,lerp(float3(1,.56,.19),float3(1,.97,.73),smoothstep(-.115,.05,view.y-sun.y)),disc);
 }
-return half4(c*(.97+.14*streak+grain*.34)+grain*.012,1);
+return half4(c*(1+grain*.115)+grain*.006,1);
 }
 ENDHLSL
 } } }

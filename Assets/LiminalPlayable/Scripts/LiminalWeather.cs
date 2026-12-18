@@ -40,7 +40,12 @@ public sealed class LiminalWeather : MonoBehaviour
         if(Time.timeScale==0){return;}
         Color fog=Color.Lerp(new Color(.43f,.46f,.43f),new Color(.32f,.40f,.48f),otherSide);
         RenderSettings.fogColor=fog;RenderSettings.ambientLight=Color.Lerp(new Color(.30f,.32f,.29f),new Color(.22f,.28f,.35f),otherSide);
-        if(sky){sky.SetColor("_Horizon",fog);sky.SetColor("_Zenith",Color.Lerp(new Color(.22f,.25f,.24f),new Color(.15f,.21f,.29f),otherSide));}
+        if(sky){
+            float factory=1-Mathf.SmoothStep(0,1,Mathf.Clamp01(otherSide*2));
+            sky.SetColor("_Horizon",Color.Lerp(fog,new Color(.56f,.58f,.60f),factory));
+            Color zenith=Color.Lerp(new Color(.22f,.25f,.24f),new Color(.15f,.21f,.29f),otherSide);
+            sky.SetColor("_Zenith",Color.Lerp(zenith,new Color(.095f,.12f,.15f),factory));
+        }
         if(ash&&follow)ash.transform.position=follow.position+new Vector3(20,otherSide>.5f?-4:4,-5);
         if(Time.time>=nextStrike&&lightningEnabled&&follow)
         {

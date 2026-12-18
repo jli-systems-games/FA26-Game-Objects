@@ -39,20 +39,26 @@ if(_Paper<.5){
  c*=1-.22*shadow;
  c*=1-.25*step(.493,max(grid.x,grid.y));
  float track=abs(abs(p.x)-2.55);
- if(track<.065&&p.z<6&&p.z>-17&&frac(p.z*.45)<.72)c=float3(.94,.33,.04)*pigment;
+ if(track<.065&&p.z<6&&p.z>-17&&frac(p.z*.45)<.72)c=float3(.48,.39,.28)*pigment;
  }
  c*=grainLayer*(.65+.41*run);
  float oxide=smoothstep(.51,.74,run*.53+weather*.47)*saturate(1-abs(n.y));
- c=lerp(c,c*float3(1.5,.61,.29),oxide);
+ c=lerp(c,c*float3(1.12,.89,.74),oxide);
  float fog=1-exp(-d*d*.00055);
  float dust=chalk(float2(p.x*.08-_Time.y*.12,p.z*.22+p.y*.6));
  float light=pow(saturate(dot(normalize(p-_WorldSpaceCameraPos),normalize(float3(-.38,.14,1)))),5);
- c=lerp(c*float3(.81,.88,.99),float3(.33,.285,.243)+light*float3(.56,.29,.094),fog);
- c+=float3(.22,.125,.054)*exp(-abs(p.y)*.66)*dust*smoothstep(3,26,d);
+ c=lerp(c*float3(.81,.88,.99),float3(.245,.275,.30)+light*float3(.36,.36,.34),fog);
+ c+=float3(.092,.099,.103)*exp(-abs(p.y)*.66)*dust*smoothstep(3,26,d);
  if(abs(n.y)>.91){
  float pools=smoothstep(.49,.55,weather);
- c+=pools*float3(.115,.081,.06)*pow(1-abs(dot(n,normalize(p-_WorldSpaceCameraPos))),3);
+ c+=pools*float3(.078,.084,.09)*pow(1-abs(dot(n,normalize(p-_WorldSpaceCameraPos))),3);
  }
+ // Restrict the cold silver grade to the factory. Preserve warm valve markers.
+ float value=dot(c,float3(.2126,.7152,.0722));
+ float marker=smoothstep(.69,.9,min(_Ink.r,_Ink.g));
+ float3 silver=value*lerp(float3(.78,.88,.96),float3(1.03,1.02,.99),smoothstep(.02,.44,value));
+ c=lerp(silver,c,lerp(.19,.72,marker));
+ c*=lerp(.68,1.0,smoothstep(.01,.32,value));
 }else{
  c=_Ink.rgb*(.49+.22*step(.04,l)+.27*step(.52,l))*(.98+grit*.085);
  if(abs(n.y)>.93)c*=.81+.12*step(.25,frac((p.z+.28*p.x)*.19));
@@ -70,6 +76,15 @@ if(_Paper<.5){
  }
  c=lerp(c,float3(.57,.59,.78),1-exp(-d*d*.00073));
 }
+// A low bank of moving mist, with open air around nearby controls.
+float2 drift=p.xz*.067+float2(.047,-.014)*_Time.y;
+float veil=chalk(drift)+.38*chalk(drift*2.9+float2(0,_Time.y*.037));
+float elevation=_Paper<.5?abs(p.y):abs(p.y+2.7);
+float bank=exp(-elevation*.29)*smoothstep(.25,1.07,veil);
+float reach=smoothstep(2.8,23.,d);
+float density=_Paper<.5?.21:.095;
+float3 mist=_Paper<.5?float3(.48,.53,.56):float3(.64,.66,.86);
+c=lerp(c,mist,saturate(reach*(density+bank*.42)));
 return half4(c,1);}
 ENDHLSL
 } } }

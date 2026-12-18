@@ -21,6 +21,31 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
     readonly List<Material> owned=new List<Material>();
     Mesh livingMesh,arches;
     int escort=-1,delivered;
+    readonly Transform[] trail=new Transform[14];
+    int trailColor=-1;
+    void TraceVoice(){
+        if(Complete){foreach(var piece in trail)piece.gameObject.SetActive(false);return;}
+        Vector3 target=SoundTarget();
+        int voice=escort;
+        if(voice<0)for(int i=0;i<3;i++)if((target-SiteWorld(i)).sqrMagnitude<.01f)voice=i;
+        if(voice<0)return;
+        Vector3 origin=WorldRoot.InverseTransformPoint(transform.position);
+        Vector3 delta=WorldRoot.InverseTransformPoint(target)-origin;delta.y=0;
+        float distance=delta.magnitude;
+        Vector3 side=Vector3.Cross(Vector3.up,delta.normalized);
+        for(int i=0;i<trail.Length;i++){
+            Transform piece=trail[i];
+            if(trailColor!=voice)piece.GetComponent<Renderer>().sharedMaterial=organisms[voice].pigment;
+            piece.gameObject.SetActive(distance>3.25f);
+            float t=Mathf.Repeat((i+Time.time*1.8f)/trail.Length,1);
+            Vector3 point=origin+delta*t+side*(.62f*Mathf.Sin(t*6.28f)*Mathf.Sin(t*3.14f));
+            point.y=.32f+.21f*Mathf.Sin(t*10-Time.time*.8f)+.58f*t;
+            piece.localPosition=point;
+            piece.localRotation=Quaternion.Euler(36,Time.time*55+i*23,58);
+            piece.localScale=new Vector3(.115f,.43f,.11f)*Mathf.Sin(t*Mathf.PI);
+        }
+        trailColor=voice;
+    }
     readonly Vector3[] places={new Vector3(8,0,-13),new Vector3(-13,0,4),new Vector3(12,0,22)};
     readonly string[] memories={"Dad whistled twice when it was safe to come out.","She called again. This time I picked up.","We set a second place at the table."};
     readonly Transform[,] arcs=new Transform[3,21];
@@ -76,6 +101,10 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         concrete.shader=Resources.Load<Shader>(LiminalPlayableBootstrap.ResourceRoot+"OffsetPress");
         concrete.SetColor("_Ink",new Color(.95f,.94f,1));concrete.SetFloat("_Paper",1);
         arches=vault.Finish(WorldRoot,"02   NEGATIVE",new[]{concrete,dyes[0],dyes[1],dyes[2]});
+        for(int i=0;i<trail.Length;i++){
+            trail[i]=Block("Drifting petal",WorldRoot,Vector3.zero,Vector3.zero,life,false);
+            trail[i].GetComponent<MeshFilter>().sharedMesh=livingMesh;
+        }
         heartMaterial=life;
         heart=Block("The_shared_body",WorldRoot,new Vector3(0,.12f,10),new Vector3(1.2f,.18f,1.2f),heartMaterial,false);
         heart.GetComponent<MeshFilter>().sharedMesh=livingMesh;
@@ -170,6 +199,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         Vector3 toHeart=player.transform.position-HeartWorld;toHeart.y=0;
         if(free&&escort>=0&&heard&&toHeart.magnitude<4&&!held){escort=-1;delivered++;TouchFeedback=.42f;player.weather.PlayPressureRelease(HeartWorld);}
         if(delivered==3)Complete=true;
+        TraceVoice();
     }
     public string Caption(bool pad,out string hint)
     {
@@ -179,17 +209,17 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
             if(!heard){
                 hint=LiminalFinalPresentation.Guide(player,Place);
                 if(Vector3.Distance(transform.position,Place)<3.6f)hint=pad?"Release R2":"Release E";
-                return "Walk through the matching arch";
+                return "Follow the petals through the moving arch";
             }
             hint=LiminalFinalPresentation.Guide(player,HeartWorld);
             if(Time.time<phraseUntil)return memories[escort];
             if(Vector3.Distance(transform.position,HeartWorld)<4)hint=pad?"release R2":"release E";
-            return "Echo "+(delivered+1)+" / 3     ·     Bring the memory to the heart";
+            return "Echo "+(delivered+1)+" / 3     ·     Follow the petals back to the heart";
         }
-        foreach(var o in organisms){Vector3 d=player.transform.position-o.root.position;d.y=0;if(d.magnitude<4&&o.charge<1){hint=(pad?"hold R2":"hold E")+"    "+Mathf.RoundToInt(o.charge*100)+"%";return "Hold to wake this voice";}}
+        foreach(var o in organisms){Vector3 d=player.transform.position-o.root.position;d.y=0;if(d.magnitude<4&&o.charge<1){hint=(pad?"hold R2":"hold E")+"    "+Mathf.RoundToInt(o.charge*100)+"%";return "Wake the voice inside the concrete";}}
         float best=float.MaxValue;
         foreach(var o in organisms)if(o.charge<1){float dist=Vector3.Distance(o.root.position,transform.position);if(dist<best){best=dist;hint=LiminalFinalPresentation.Guide(player,o.root.position);}}
-        return "Approach a cluster of petals     /     brought home  "+delivered+" / 3";
+        return "Follow the petals to a voice     /     home  "+delivered+" / 3";
     }
     void OnDestroy(){foreach(var m in owned)if(m)Destroy(m);if(WorldRoot)Destroy(WorldRoot.gameObject);if(arches)Destroy(arches);if(livingMesh)Destroy(livingMesh);}
 }

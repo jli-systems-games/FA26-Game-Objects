@@ -89,7 +89,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         lastGrounded=-10;jumpBufferedUntil=-10;
         automaticQuake=false;QuakeStrength=0;jumpRequested=false;field.quake=0;
         if(presentation)presentation.ResetJourney();
-        phase=Phase.Dormant;life=mechanismProgress=0;spaceHeld=false;
+        autoForm=false;phase=Phase.Dormant;life=mechanismProgress=0;spaceHeld=false;
         transform.rotation=Quaternion.identity;
         birthPoint.y=field.SurfaceAt(birthPoint,false)-.90f;transform.position=birthPoint;
         field.SetOpening(mechanismPoint,0);field.SetBirthOpening(birthPoint,0);
@@ -97,7 +97,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         UpdateBody();UpdateCamera(1);
     }
 
-    bool paused, sprint;
+    bool paused, sprint, autoForm;
     float stride;
     float previousScale, nextToggle;
     bool previousAudio;
@@ -108,7 +108,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
     public bool Paused => paused;
     [UnityEngine.Scripting.Preserve]
     public void PauseFromBrowser(){
-        if(!readDeviceInput || paused || !isActiveAndEnabled || Time.unscaledTime<nextToggle)return;
+        if(phase==Phase.Dormant || !readDeviceInput || paused || !isActiveAndEnabled || Time.unscaledTime<nextToggle)return;
         previousScale=Time.timeScale; previousAudio=AudioListener.pause;
         paused=true; Time.timeScale=0; AudioListener.pause=true;
         Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
@@ -176,7 +176,17 @@ public sealed class LiminalMechanismController : MonoBehaviour
         GUI.Label(Row(2,34),usingGamepad?"R2   Interact       Options   Resume":"E   Interact       F   Ladder       Esc / P   Resume",label);
         var button=new GUIStyle(GUI.skin.button){fontSize=(int)(19*u)};
         GUI.color=new Color(.8f,1,.3f);GUI.DrawTexture(Row(72,1),Texture2D.whiteTexture);GUI.color=Color.white;button=new GUIStyle(label);button.normal.textColor=new Color(.8f,1,.3f);
-        if(GUI.Button(Row(72,48),"R E S U M E",button))ResumePlay();
+        if(GUI.Button(Row(72,44),"R E S U M E",button))ResumePlay();
+        if(GUI.Button(Row(116,44),"RESTART GAME",button)){
+            Restart();ResumePlay();autoForm=true;phase=Phase.Forming;
+        }
+        if(GUI.Button(Row(160,44),"EXIT TO TITLE",button)){
+            Restart();ResumePlay();
+            Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
+        }
+#if UNITY_STANDALONE && !UNITY_EDITOR
+        if(GUI.Button(Row(204,44),"QUIT",button))Application.Quit();
+#endif
         GUI.backgroundColor=Color.white;
     }
     void Update()
@@ -227,13 +237,14 @@ public sealed class LiminalMechanismController : MonoBehaviour
         }
         float dt=Mathf.Min(Time.deltaTime,.05f);stateTime+=dt;
         field.Step(Time.time);
+        if(journey&&journey.Crossing){jumpRequested=false;sprint=false;return;}
         if(weather&&(spaceHeld||moveInput.sqrMagnitude>.01f||lookInput.sqrMagnitude>.01f||jumpRequested))weather.StartAudioFromGesture();
         if(phase==Phase.Dormant||phase==Phase.Forming)
         {
-            if(spaceHeld){phase=Phase.Forming;life=Mathf.MoveTowards(life,1,dt/Mathf.Max(.1f,formationSeconds));}
+            if(autoForm||spaceHeld){phase=Phase.Forming;life=Mathf.MoveTowards(life,1,dt/Mathf.Max(.1f,formationSeconds));}
             Vector3 p=birthPoint;p.y=Mathf.Lerp(field.SurfaceAt(birthPoint,false)-.90f,field.SurfaceAt(birthPoint,false)+.04f,Smooth(life));transform.position=p;
             field.SetBirthOpening(birthPoint,Mathf.Sin(life*Mathf.PI)*.25f);
-            if(life>=1){phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;stateTime=0;}
+            if(life>=1){autoForm=false;phase=Phase.FreeUpper;capsule.enabled=true;verticalSpeed=-1;stateTime=0;}
         }
         else if(phase==Phase.FreeUpper||phase==Phase.FreeLower||phase==Phase.FreeSecret||phase==Phase.FreeGallery||phase==Phase.FreeAftermath)
         {
@@ -405,6 +416,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         playerCamera.cullingMask=thirdPerson?~0:~(1<<2);
         pos+=transform.right*(Mathf.Sin(Time.time*17)*.025f*QuakeStrength)+up*(Mathf.Sin(Time.time*23)*.018f*QuakeStrength);
         rot*=Quaternion.Euler(0,0,Mathf.Sin(Time.time*11)*.65f*QuakeStrength);
+        if(journey&&journey.Crossing)journey.CarryCamera(ref pos,ref rot);
         playerCamera.transform.SetPositionAndRotation(pos,rot);
     }
     public float DistanceToMechanism(){Vector3 d=transform.position-mechanismPoint;d.y=0;return d.magnitude;}
@@ -412,6 +424,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
     void OnDisable(){if(paused)ResumePlay();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     void OnGUI()
     {
+        if(journey&&journey.Crossing){journey.DrawCrossing();DrawMenu();return;}
         if(presentation){if(!paused)presentation.Draw(usingGamepad);DrawMenu();return;}
         if(textStyle==null){textStyle=new GUIStyle(GUI.skin.label){fontSize=18,alignment=TextAnchor.MiddleCenter};textStyle.normal.textColor=new Color(.85f,.86f,.80f);smallStyle=new GUIStyle(textStyle){fontSize=12};}
         string title="",hint="";

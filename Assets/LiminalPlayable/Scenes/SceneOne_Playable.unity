@@ -3178,8 +3178,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &93020877
 GameObject:
   m_ObjectHideFlags: 0
@@ -4261,8 +4261,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &148941150
 GameObject:
   m_ObjectHideFlags: 0
@@ -11561,6 +11561,7 @@ GameObject:
   m_Component:
   - component: {fileID: 348987507}
   - component: {fileID: 348987508}
+  - component: {fileID: 348987509}
   m_Layer: 0
   m_Name: Overcast_upper
   m_TagString: Untagged
@@ -11648,6 +11649,35 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!114 &348987509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 348987506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &349308436
 GameObject:
   m_ObjectHideFlags: 0
@@ -27606,8 +27636,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &883708463
 GameObject:
   m_ObjectHideFlags: 0
@@ -36611,6 +36641,13 @@ MonoBehaviour:
   readDeviceInput: 1
   life: 0
   mechanismProgress: 0
+  eyeHeight: 1.85
+  jumpHeight: 1
+  presentation: {fileID: 0}
+  chapterTwo: {fileID: 0}
+  startOnOtherSide: 0
+  startShowcaseChapter: 0
+  journey: {fileID: 0}
 --- !u!143 &1212015533
 CharacterController:
   m_ObjectHideFlags: 0
@@ -37854,6 +37891,7 @@ MonoBehaviour:
   follow: {fileID: 1212015531}
   concrete: {fileID: 2100000, guid: 9094fe974ca9cce735f3c87a40b8d350, type: 2}
   instanceRendering: 1
+  quake: 0
 --- !u!1 &1251150594
 GameObject:
   m_ObjectHideFlags: 0
@@ -41815,8 +41853,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &1381575085
 GameObject:
   m_ObjectHideFlags: 0
@@ -43969,6 +44007,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LiminalPlayableBootstrap
   ready: 1
+  secondScenePreview: 0
+  showcaseChapter: 0
 --- !u!4 &1451399579
 Transform:
   m_ObjectHideFlags: 0
@@ -44346,8 +44386,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &1466087236
 GameObject:
   m_ObjectHideFlags: 0
@@ -45429,8 +45469,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &1511718665
 GameObject:
   m_ObjectHideFlags: 0
@@ -47415,7 +47455,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1584914722}
   m_Layer: 0
-  m_Name: GENERATED_PLAYABLE
+  m_Name: PLAYABLE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57073,8 +57113,8 @@ SkinnedMeshRenderer:
   m_RootBone: {fileID: 0}
   m_AABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Extent: {x: 0.005884, y: 0.005884, z: 0.005884}
+  m_DirtyAABB: 0
 --- !u!1 &1875415970
 GameObject:
   m_ObjectHideFlags: 0

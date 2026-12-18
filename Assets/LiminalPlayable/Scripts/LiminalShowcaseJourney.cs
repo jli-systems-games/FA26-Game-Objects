@@ -168,6 +168,14 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     bool carrying;
     float pulse,finale;
     Material horizon;
+    float sunsetTint;
+    void ResetSun(){
+        sunsetTint=0;
+        if(!horizon)return;
+        horizon.SetFloat("_Choice",0);
+        horizon.SetFloat("_Phase",0);
+        for(int i=0;i<2;i++)if(paths[i])paths[i].sharedMaterial=white;
+    }
     public float Response=>current==4?pulse:0;
     public int Joined=>joined;
     public bool ShowObjective=>joined<2;
@@ -284,6 +292,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
         m.SetVertices(v);m.SetUVs(0,uv);m.SetTriangles(tri,0);m.RecalculateNormals();m.RecalculateTangents();return m;
     }
     void ClearCourt(){
+        ResetSun();
         first=-1;joined=0;carrying=false;finale=pulse=Offering=quietTime=0;EndingComplete=false;
         for(int i=0;i<2;i++){opened[i]=0;if(paths[i])paths[i].positionCount=0;}
         if(choir)choir.Stop();
@@ -324,7 +333,9 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
             }
         }
         float bloom=Mathf.SmoothStep(0,1,finale);
-        horizon.SetFloat("_Phase",bloom);horizon.SetFloat("_Choice",first==0?0:1);
+        sunsetTint=Mathf.MoveTowards(sunsetTint,first<0?0:first==0?-1:1,dt*.44f);
+        horizon.SetFloat("_Phase",bloom);
+        horizon.SetFloat("_Choice",sunsetTint);
         for(int i=0;i<3;i++){
             float t=chapterTime;
             if(i<2){
@@ -352,7 +363,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
             if(first<0){
                 LiminalFinalPresentation.Mark(player,Receiver(0)+Vector3.up*2,new Color(.61f,.43f,1));
                 LiminalFinalPresentation.Mark(player,Receiver(1)+Vector3.up*2,new Color(1,.28f,.35f));
-                hint="Violet brings a blue dawn. Coral brings a rose dawn.";return "Choose who receives your first thread";
+                hint="Violet cools the dusk. Coral warms it.";return "Choose who receives your first thread";
             }
             hint=Bearing(Receiver(1-first));return first==0?"carry it to coral":"carry it to violet";
         }
@@ -360,17 +371,67 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
         hint=Bearing(OfferingWorld);return joined==0?"IV   /   follow the white line":"return to the white circle";
     }
 
+    // Two halves share a fully opaque interval so the world changes out of sight.
+    int crossing;
+    float progress;
+    public bool Crossing => crossing != 0;
+    void StartCrossing(int destination)
+    {
+        crossing=destination;
+        progress=0;
+    }
+    void AdvanceCrossing()
+    {
+        float before=progress;
+        progress=Mathf.Min(1,progress+Mathf.Min(Time.deltaTime,.05f)/(crossing==3?3.4f:2.65f));
+        if(before<.5f && progress>=.5f) LoadChapter(crossing);
+        if(progress>=1) crossing=0;
+    }
+    public void CarryCamera(ref Vector3 pos,ref Quaternion rot)
+    {
+        if(!Crossing)return;
+        bool arriving=progress>=.5f;
+        float leg=arriving?2*(1-progress):2*progress;
+        float weight=Mathf.SmoothStep(0,1,leg);
+        if(crossing==3){
+            // Rise out of the inverted chamber and settle to eye level.
+            pos+=transform.up*((arriving?.86f:1.12f)*weight);
+            rot*=Quaternion.Euler((arriving?13:-18)*weight,0,(arriving?-6:6)*weight);
+        }else if(!arriving){
+            Vector3 gate=GalleryOrigin+new Vector3(0,pos.y-GalleryOrigin.y,25);
+            Vector3 toward=gate-pos;
+            if(toward.sqrMagnitude>.01f)
+                rot=Quaternion.Slerp(rot,Quaternion.LookRotation(toward),weight);
+            pos=Vector3.Lerp(pos,gate,weight*.8f);
+        }
+        pos+=rot*Vector3.forward*(arriving?-1.65f:crossing==3?.72f:0)*weight;
+    }
+    public void DrawCrossing()
+    {
+        float distance=Mathf.Abs(2*progress-1);
+        float opacity=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.83f,.13f,distance));
+        Color old=GUI.color;
+        GUI.color=crossing==3?new Color(.78f,.77f,.86f,opacity):new Color(.96f,.78f,.64f,opacity);
+        GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),Texture2D.whiteTexture);
+        GUI.color=old;
+    }
     public void BeginChapter(int chapter)
+    {
+        crossing=0;
+        LoadChapter(chapter);
+    }
+    void LoadChapter(int chapter)
     {
         ClearCourt();speaking=-1;current=chapter;if(chapter==3){var p=archiveDoor.localPosition;p.y=MemoriesRecovered==3?9:2.8f;archiveDoor.localPosition=p;}chapterTime=0;quietTime=0;gallery.gameObject.SetActive(chapter==3);ending.gameObject.SetActive(chapter==4);
         player.WarpToShowcase((chapter==3?GalleryOrigin:EndingOrigin)+new Vector3(0,.04f,-18),chapter==3?LiminalMechanismController.Phase.FreeGallery:LiminalMechanismController.Phase.FreeAftermath);
         player.weather.SetOtherSide(chapter==3?.55f:.8f);previous=transform.position;
     }
-    public void ResetJourney(){ClearCourt();chapterTime=0;current=0;Offering=0;EndingComplete=false;MemoriesRecovered=0;quietTime=0;for(int i=0;i<3;i++)presence[i]=0;if(gallery)gallery.gameObject.SetActive(false);if(ending)ending.gameObject.SetActive(false);}
+    public void ResetJourney(){crossing=0;ClearCourt();chapterTime=0;current=0;Offering=0;EndingComplete=false;MemoriesRecovered=0;quietTime=0;for(int i=0;i<3;i++)presence[i]=0;if(gallery)gallery.gameObject.SetActive(false);if(ending)ending.gameObject.SetActive(false);}
     void Update()
     {
         if(Time.timeScale==0){return;}
         if(!gallery)return;
+        if(Crossing){AdvanceCrossing();return;}
         if(player.readDeviceInput)
         {
             if(Input.GetKeyDown(KeyCode.F2)){ResetJourney();player.EnterSecondSidePreview();}
@@ -379,7 +440,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
         }
         if(queued){queued=false;BeginChapter(startChapter);}
         if(current==0&&player.chapterTwo&&player.chapterTwo.Complete&&player.phase==LiminalMechanismController.Phase.FreeLower)
-        {chapterTime+=Time.deltaTime;if(chapterTime>3)BeginChapter(3);return;}
+        {chapterTime+=Time.deltaTime;if(chapterTime>1.4f)StartCrossing(3);return;}
         if(current<3)return;
         chapterTime+=Time.deltaTime;
         bool held=externalHeld;
@@ -427,7 +488,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
             var doorPosition=archiveDoor.localPosition;
             doorPosition.y=Mathf.MoveTowards(doorPosition.y,MemoriesRecovered==3?9:2.8f,Time.deltaTime*5);
             archiveDoor.localPosition=doorPosition;
-            if(MemoriesRecovered==3&&doorPosition.y>5.3f&&exit.magnitude<5)BeginChapter(4);
+            if(MemoriesRecovered==3&&doorPosition.y>5.3f&&exit.magnitude<5)StartCrossing(4);
         }
         else if(current==4)Court(held);
         if(transform.position.y< -12)BeginChapter(current);

@@ -143,9 +143,9 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
         cover=new Material(Resources.Load<Shader>(LiminalPlayableBootstrap.ResourceRoot+"Palimpsest"));
         upperMaterial.shader=press;upperMaterial.SetColor("_Ink",new Color(.48f,.46f,.43f));
         whiteMaterial.shader=press;whiteMaterial.SetColor("_Ink",new Color(.91f,.94f,1));whiteMaterial.SetFloat("_Paper",1);
-        rust=new Material(upperMaterial);rust.SetColor("_Ink",new Color(.97f,.24f,.055f));
+        rust=new Material(upperMaterial);rust.SetColor("_Ink",new Color(.56f,.32f,.23f));
         steel=new Material(upperMaterial);steel.SetColor("_Ink",new Color(.18f,.2f,.22f));
-        signal=new Material(upperMaterial);signal.SetColor("_Ink",new Color(1,1,.43f));
+        signal=new Material(upperMaterial);signal.SetColor("_Ink",new Color(1,.96f,.68f));
         var plant=new WorksGeometry();plant.Factory(sites);
         works=plant.Finish(transform.parent,"01   DISTILLATION",new[]{steel,upperMaterial,rust,signal});
         for(int j=0;j<3;j++){
@@ -190,7 +190,7 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
             if(Time.time-endSince>3){Cover(true,pad);return;}
         }else endSince=-1;
         if(p==LiminalMechanismController.Phase.FreeUpper)Context("I    Someone is knocking under the floor.");
-        if(p==LiminalMechanismController.Phase.FreeLower)Context("II    Each voice remembers a different place.");
+        if(p==LiminalMechanismController.Phase.FreeLower)Context("II    The knocking came from here. Wake the three voices.");
         if(p==LiminalMechanismController.Phase.FreeGallery)Context("III    The archive kept their numbers. What did it leave out?");
         if(p==LiminalMechanismController.Phase.FreeAftermath&&player.journey.ShowObjective)Context("IV    Both need a thread. Who will you reach first?");
         string text="",help="";
