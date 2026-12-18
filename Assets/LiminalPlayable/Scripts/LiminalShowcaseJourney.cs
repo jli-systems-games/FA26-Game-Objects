@@ -168,6 +168,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     bool carrying;
     float pulse,finale;
     Material horizon;
+    public int ThreadsJoined => joined;
     float sunsetTint;
     void ResetSun(){
         sunsetTint=0;

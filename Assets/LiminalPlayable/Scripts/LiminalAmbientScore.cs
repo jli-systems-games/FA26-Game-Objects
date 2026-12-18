@@ -9,7 +9,8 @@ public sealed class LiminalAmbientScore : MonoBehaviour
     public bool IsPlaying {get{return dark&&dark.isPlaying&&musicEnabled;}}
     public float SampleEnergy {get;private set;}
     AudioSource dark,warm;AudioClip darkClip,warmClip;
-    AudioSource call;
+    AudioSource call, chamber;
+    bool answered;
     AudioClip knock,whistle;
     float nextCall;
     bool surround;
@@ -65,6 +66,8 @@ public sealed class LiminalAmbientScore : MonoBehaviour
         call.spatialBlend=1;call.dopplerLevel=0;call.rolloffMode=AudioRolloffMode.Linear;call.minDistance=4;call.maxDistance=85;
         knock=Signal(false);whistle=Signal(true);
         darkClip=BuildLoop(false);warmClip=BuildLoop(true);
+        chamber=Voice(Resources.Load<AudioClip>("LiminalPlayable/TwoKnocks"));
+        chamber.loop=false;
         dark=Voice(darkClip);warm=Voice(warmClip);
     }
     AudioSource Voice(AudioClip clip){var a=gameObject.AddComponent<AudioSource>();a.clip=clip;a.loop=true;a.playOnAwake=false;a.spatialBlend=0;a.volume=0;a.priority=80;return a;}
@@ -83,6 +86,12 @@ public sealed class LiminalAmbientScore : MonoBehaviour
         SoundTrail();
         float opening=player.phase==LiminalMechanismController.Phase.FreeLower||player.phase==LiminalMechanismController.Phase.FreeAftermath?.85f:player.phase==LiminalMechanismController.Phase.FreeGallery?.35f:0;
         float gain=musicEnabled?volume:0;
+        bool ready=player.phase==LiminalMechanismController.Phase.FreeAftermath && player.journey && player.journey.ThreadsJoined==2;
+        if(ready && !answered && chamber.clip) chamber.Play();
+        if(!ready && answered) chamber.Stop();
+        answered=ready;
+        chamber.volume=gain*.88f;
+        if(chamber.isPlaying)gain*=.20f;
         dark.volume=Mathf.MoveTowards(dark.volume,gain*(1-opening*.7f),Time.deltaTime*.12f);
         warm.volume=Mathf.MoveTowards(warm.volume,gain*opening,Time.deltaTime*.12f);
     }
