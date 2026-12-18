@@ -1,5 +1,4 @@
-// Skybox that cross-fades between two HDRI cubemaps.
-// Works in the Built-in pipeline and URP.
+// skybox that blends between two hdri cubemaps
 Shader "Skybox/Cubemap Blend"
 {
     Properties
