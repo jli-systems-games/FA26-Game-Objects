@@ -15,25 +15,41 @@ float grain=hash(floor(i.pos.xy))-.5;
 float2 uv=float2(p.x+p.z*.77,p.y+p.z*.13);
 float streak=hash(floor(uv*float2(19,.18)));
 float3 c;
+float3 amber=float3(1,.26,.074);
+float3 mist=float3(.20,.115,.22);
+float3 dark=float3(.009,.011,.034);
+float2 q=p.xy-float2(-3,10);
+float r=length(q);
+float beam=pow(saturate(.5+.5*cos(p.z*.79+p.x*.44+p.y*.62)),8);
 if(_Mode<.5){
-float r=length(p.xy-float2(0,10));
-c=lerp(float3(.86,.72,.51),float3(.29,.35,.36),saturate(p.y*.026));
-if(r<9.8)c=float3(.91,.091,.035)*(1-.42*saturate(p.y/20));
-if(r<8.95)c=float3(.032,.026,.029)+.08*saturate(1-p.y*.08);
-if(abs(r-10.6)<.035)c*=.25;
+    c=lerp(float3(.62,.18,.12),dark,smoothstep(0,26,p.y));
+    c+=amber*.53*exp(-abs(r-9)*.27);
+    c=lerp(c,float3(1,.69,.33),1-smoothstep(8.94,9.02,r));
+    float eclipse=length(q-float2(.75,1.65));
+    c=lerp(c,dark+.095*mist,1-smoothstep(8.86,8.94,eclipse));
+    c+=float3(.52,.16,.08)*exp(-p.y*.22);
 }else if(_Mode<1.5){
-float2 tile=abs(frac(p.xz/float2(3,5))-.5);
-float l=.036+.085*saturate((p.z+18)/40);
-l*=1-.6*step(.496,max(tile.x,tile.y));
-l*=1-.55*smoothstep(6,13,abs(p.x));
-c=float3(.75,.91,1)*l;
-c+=float3(.17,.031,.008)*saturate(1-abs(p.x+grain*.8)/5)*saturate((p.z+10)/32);
+    float ripple=hash(floor(p.xz*float2(.9,31)))-.5;
+    float2 tile=abs(frac(p.xz/float2(3,5))-.5);
+    c=dark+.045*float3(.36,.43,.85)*(1+beam);
+    float k=abs(p.x+2+1.6*ripple);
+    c+=amber*exp(-k*.31)*smoothstep(-18,22,p.z)*(.33+.21*ripple);
+    for(int j=0;j<3;j++){
+        float2 v=p.xz-float2((j-1)*10,j==0?3:(j==1?-3:8));
+        float3 tint=j==0?float3(.25,.08,1):(j==1?float3(1,.045,.125):float3(.55,.92,.06));
+        c+=tint*(.31*exp(-length(v)*.75)+.18*exp(-abs(v.x+ripple*.72)*1.6-abs(v.y)*.18));
+    }
+    c*=1-.63*step(.495,max(tile.x,tile.y));
 }else{
-float l=i.n.x<-.5?.16:(i.n.x>.5?.048:.019);
-c=float3(.8,.92,1)*l+.12*saturate((p.z+4)/45);
-if(_Mode>2.5)c*=.18;
+    float edge=saturate(dot(i.n,normalize(float3(-.48,.22,.85))));
+    c=dark+float3(.032,.043,.097)*(.22+.65*step(.2,edge)+.53*step(.66,edge));
+    c+=amber*(.14*beam+.23*edge)*saturate(.85+p.z*.02);
+    if(_Mode>2.5)c*=.26;
+    c+=mist*.52*exp(-max(0,p.y)*.32);
 }
-return half4(c*(.97+.14*streak+grain*.34)+grain*.012,1);
+float dist=length(i.w-_WorldSpaceCameraPos);
+if(_Mode>.5)c=lerp(c,mist,.63*smoothstep(7,54,dist));
+return half4(c*(.935+.13*streak+grain*.19)+grain*.006,1);
 }
 ENDHLSL
 } } }

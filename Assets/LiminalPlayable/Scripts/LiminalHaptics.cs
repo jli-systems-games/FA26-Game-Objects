@@ -26,6 +26,7 @@ public sealed class LiminalHaptics : MonoBehaviour
     void Start(){if(!source)source=GetComponent<LiminalMechanismController>();previous=source.phase;lastPosition=source.transform.position;lastLife=source.life;}
     void LateUpdate()
     {
+        if(Time.timeScale==0){StopFeedback();return;}
         if(!source)return;
         var phase=source.phase;
         float low=0,high=0,resistance=0;

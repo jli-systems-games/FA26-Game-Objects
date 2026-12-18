@@ -21,6 +21,16 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     float[] presence=new float[3];Transform[] blooms=new Transform[3],labels=new Transform[3];
     Transform gallery,ending;float chapterTime,quietTime;int current;Vector3 previous;
     Transform archiveDoor;
+    readonly Transform[,] leaves=new Transform[3,8];
+    readonly Transform[,] ribs=new Transform[2,18];
+    AudioSource archiveTone;
+    int speaking=-1;
+    float echoUntil;
+    readonly string[] fragments={
+        "My father taught me to whistle through my teeth.",
+        "I kept the last message my sister left me.",
+        "I always made enough rice for two."
+    };
     bool queued;readonly List<Object> owned=new List<Object>();Material paper,ink,white,pigment;
     void Start()
     {
@@ -29,7 +39,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
         ink=new Material(white);ink.SetColor("_BaseColor",new Color(.13f,.16f,.17f));owned.Add(ink);
         pigment=Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_AuthoredLife");
         paper=Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"M_PrintedMemory");
-        BuildGallery();BuildEnding();gallery.gameObject.SetActive(false);ending.gameObject.SetActive(false);
+        BuildEnding();BuildGallery();gallery.gameObject.SetActive(false);ending.gameObject.SetActive(false);
         previous=transform.position;queued=startChapter>=3;
     }
     Transform Root(string name,Vector3 position){var g=new GameObject(name);g.transform.SetParent(transform.parent,false);g.transform.position=position;return g.transform;}
@@ -78,6 +88,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     void BuildGallery()
     {
         gallery=Root("III__THE_UNCLASSIFIED_ARCHIVE",GalleryOrigin);
+        archiveTone=gallery.gameObject.AddComponent<AudioSource>();archiveTone.playOnAwake=false;
         var wall=Plate(2);var black=Plate(3);
         Box("Archive_floor",gallery,new Vector3(0,-.5f,0),new Vector3(64,1,64),Plate(1));
         Box("Solar_negative",gallery,new Vector3(0,24,31),new Vector3(90,50,1),Plate(0),false);
@@ -85,25 +96,45 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
             for(int j=0;j<18;j++){
                 float z=-26+j*3;
                 float x=side*(17+.9f*Mathf.Sin(j*.6f));
-                Box("Casting",gallery,new Vector3(x,11,z),new Vector3(2,32,1.7f),wall);
+                ribs[(side+1)/2,j]=Box("Casting",gallery,new Vector3(x,11,z),new Vector3(2,32,1.7f),wall);
                 Box("Shadow",gallery,new Vector3(side*20,12,z),new Vector3(1,34,3),black);
             }
             Box("Archive wing",gallery,new Vector3(side*12,2,24),new Vector3(18,4,2),black);
             Box("Guide",gallery,new Vector3(side*3,.01f,19),new Vector3(.06f,.015f,8),white,false);
             Box("Reveal",gallery,new Vector3(side*3,2.8f,22.95f),new Vector3(.07f,5.6f,.05f),white,false);
         }
+        // Narrow blades catch the last light across the roof.
+        for(int j=0;j<27;j++){
+            float depth=-24+j*2;
+            float tilt=8*Mathf.Sin(j*.3f);
+            var blade=Box("Clerestory",gallery,new Vector3(0,17+tilt*.32f,depth),new Vector3(46,.36f,1.26f),wall,false);
+            blade.localRotation=Quaternion.Euler(0,0,tilt);
+        }
+        Box("Vault",gallery,new Vector3(0,24,0),new Vector3(58,1,68),black,false);
         archiveDoor=Box("Archive_shutter",gallery,new Vector3(0,2.8f,24),new Vector3(6,5.6f,.65f),wall);
         for(int i=0;i<3;i++){
             Vector3 site=MemoryWorld(i)-GalleryOrigin;
             var root=blooms[i]=new GameObject("Living negative").transform;
             root.SetParent(gallery,false);root.localPosition=site+new Vector3(0,3,1);
             var mask=labels[i]=new GameObject("Binding").transform;mask.SetParent(gallery,false);mask.localPosition=root.localPosition;
-            for(int j=-3;j<=3;j++)
-                Box("Redaction",mask,new Vector3(.22f*Mathf.Sin(j*4+i),j*.26f,-1.12f),new Vector3(2.6f+.5f*Mathf.Cos(j+i),.15f,.05f),black,false);
+            // A bound file unfolds into a pair of fans as the viewer stays.
+            for(int k=0;k<8;k++){
+                int sign=k%2==0?-1:1;
+                var hinge=leaves[i,k]=new GameObject("Folio hinge").transform;
+                hinge.SetParent(mask,false);
+                hinge.localPosition=new Vector3(sign*1.4f,0,-1.06f+.31f*(k/2));
+                float h=3.25f+.45f*(k/2);
+                Box("Fold",hinge,new Vector3(-sign*.43f,0,0),new Vector3(.86f,h,.042f),k<2?wall:black,false);
+                Box("Cut edge",hinge,new Vector3(-sign*.858f,0,0),new Vector3(.028f,h,.051f),spectrum[i],false);
+                if(k<2){
+                    Print(hinge,new Vector3(-sign*.43f,.26f,-.028f),new Vector2(.72f,1.04f),i+2,false);
+                    for(int n=0;n<=i;n++)Box("Index",hinge,new Vector3(-sign*.43f,-.6f-.1f*n,-.03f),new Vector3(.47f,.028f,.014f),white,false);
+                }
+            }
             Print(gallery,site+new Vector3(0,.022f,0),new Vector2(2,3),i+2,false);
             gallery.GetChild(gallery.childCount-1).localRotation=Quaternion.Euler(90,0,0);
             for(int j=0;j<3;j++)Box("Registration",gallery,site+new Vector3(-.18f+j*.18f,.03f,-1.9f),new Vector3(.075f,.025f,.38f),white,false);
-            Weave(root,i);
+            Weave(root,i);root.GetComponent<MeshRenderer>().sharedMaterial=spectrum[i];
         }
     }
     void Weave(Transform root,int seed){
@@ -139,6 +170,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     Material horizon;
     public float Response=>current==4?pulse:0;
     public int Joined=>joined;
+    public bool ShowObjective=>joined<2;
     public bool CoralFirst=>first==1;
     public void DrawTrace(Rect box){
         var saved=GUI.matrix;var old=GUI.color;
@@ -167,6 +199,7 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
         return sight.z>.78f&&Mathf.Abs(sight.y)<.52f;
     }
     string Bearing(Vector3 point){
+        LiminalFinalPresentation.Mark(player,point+Vector3.up*1.4f,new Color(.82f,1,.15f));
         var dir=point-transform.position;dir.y=0;
         float a=Vector3.SignedAngle(Vector3.ProjectOnPlane(player.playerCamera.transform.forward,Vector3.up),dir,Vector3.up);
         if(Mathf.Abs(a)>145)return "turn around";
@@ -316,22 +349,27 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
         }
         if(carrying){
             for(int i=0;i<2;i++)if(i!=first&&DistanceTo(Receiver(i))<3.6f)return pad?"release R2":"release E";
-            if(first<0){hint="violet   /   coral";return "carry the thread to either life";}
+            if(first<0){
+                LiminalFinalPresentation.Mark(player,Receiver(0)+Vector3.up*2,new Color(.61f,.43f,1));
+                LiminalFinalPresentation.Mark(player,Receiver(1)+Vector3.up*2,new Color(1,.28f,.35f));
+                hint="Violet brings a blue dawn. Coral brings a rose dawn.";return "Choose who receives your first thread";
+            }
             hint=Bearing(Receiver(1-first));return first==0?"carry it to coral":"carry it to violet";
         }
-        if(DistanceTo(OfferingWorld)<4){hint=(pad?"hold R2":"hold E")+"   /   "+Mathf.RoundToInt(Offering*100)+"%";return "take a thread";}
+        if(DistanceTo(OfferingWorld)<4){hint=(pad?"hold R2":"hold E")+"   /   "+Mathf.RoundToInt(Offering*100)+"%";return joined==0?"Take the first thread":"Take the second thread";}
         hint=Bearing(OfferingWorld);return joined==0?"IV   /   follow the white line":"return to the white circle";
     }
 
     public void BeginChapter(int chapter)
     {
-        ClearCourt();current=chapter;if(chapter==3){var p=archiveDoor.localPosition;p.y=MemoriesRecovered==3?9:2.8f;archiveDoor.localPosition=p;}chapterTime=0;quietTime=0;gallery.gameObject.SetActive(chapter==3);ending.gameObject.SetActive(chapter==4);
+        ClearCourt();speaking=-1;current=chapter;if(chapter==3){var p=archiveDoor.localPosition;p.y=MemoriesRecovered==3?9:2.8f;archiveDoor.localPosition=p;}chapterTime=0;quietTime=0;gallery.gameObject.SetActive(chapter==3);ending.gameObject.SetActive(chapter==4);
         player.WarpToShowcase((chapter==3?GalleryOrigin:EndingOrigin)+new Vector3(0,.04f,-18),chapter==3?LiminalMechanismController.Phase.FreeGallery:LiminalMechanismController.Phase.FreeAftermath);
         player.weather.SetOtherSide(chapter==3?.55f:.8f);previous=transform.position;
     }
     public void ResetJourney(){ClearCourt();chapterTime=0;current=0;Offering=0;EndingComplete=false;MemoriesRecovered=0;quietTime=0;for(int i=0;i<3;i++)presence[i]=0;if(gallery)gallery.gameObject.SetActive(false);if(ending)ending.gameObject.SetActive(false);}
     void Update()
     {
+        if(Time.timeScale==0){return;}
         if(!gallery)return;
         if(player.readDeviceInput)
         {
@@ -357,13 +395,33 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
             for(int i=0;i<3;i++)
             {
                 Vector3 d=transform.position-MemoryWorld(i);d.y=0;
+                float before=presence[i];
                 if(d.magnitude<4&&!held&&speed<.7f&&Vector3.Dot(player.playerCamera.transform.forward,(blooms[i].position-player.playerCamera.transform.position).normalized)>.58f)presence[i]=Mathf.Min(1,presence[i]+Time.deltaTime/Mathf.Max(.1f,presenceSeconds));
                 if(presence[i]>=1)MemoriesRecovered++;
                 float u=Mathf.SmoothStep(0,1,presence[i]);
-                float width=.62f+u*.84f+.04f*Mathf.Sin(chapterTime*1.6f+i);
+                float width=.85f+u*.61f+.04f*Mathf.Sin(chapterTime*1.6f+i);
                 blooms[i].localScale=new Vector3(width,1,width);
                 blooms[i].localRotation=Quaternion.Euler(0,14*Mathf.Sin(chapterTime*.5f+i)+u*110,0);
-                labels[i].localScale=Vector3.one*(1-presence[i]);
+                if(before<1 && presence[i]>=1){
+                    speaking=i;echoUntil=chapterTime+4.2f;
+                    archiveTone.PlayOneShot(tones[i],.68f);
+                }
+                for(int k=0;k<8;k++){
+                    int side=k%2==0?-1:1;
+                    float open=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.065f*(k/2),.76f+.07f*(k/2),presence[i]));
+                    float breath=Mathf.Sin(chapterTime*1.35f+i+k*.26f);
+                    leaves[i,k].localRotation=Quaternion.Euler(0,side*(34+open*(124-21*(k/2))+3*breath),-side*open*(15+10*(k/2)));
+                    leaves[i,k].localPosition=new Vector3(side*(1.4f+open*.9f),open*(.32f*breath+.46f*(k/2)),-1.06f+.31f*(k/2)+open*1.85f);
+                }
+            }
+            float freedom=(presence[0]+presence[1]+presence[2])/3f;
+            for(int j=0;j<18;j++)for(int side=0;side<2;side++){
+                float sign=side*2-1;
+                float wave=Mathf.Sin(j*.53f-chapterTime*.44f);
+                var rib=ribs[side,j];
+                rib.localRotation=Quaternion.Euler(0,sign*wave*6,sign*(14-28*freedom+wave*3));
+                rib.localPosition=new Vector3(sign*(17+.9f*Mathf.Sin(j*.6f)+freedom*2),11+wave*1.6f,-26+j*3);
+
             }
             Vector3 exit=transform.position-(GalleryOrigin+new Vector3(0,0,23));exit.y=0;
             var doorPosition=archiveDoor.localPosition;
@@ -378,11 +436,15 @@ public sealed class LiminalShowcaseJourney : MonoBehaviour
     {
         hint="";if(current==3)
         {
+            if(speaking>=0&&chapterTime<echoUntil){
+                hint=MemoriesRecovered==3?"The passage is open":"Remembered    /    "+MemoriesRecovered+" of 3";
+                return fragments[speaking];
+            }
             if(MemoriesRecovered==3){hint=LiminalFinalPresentation.Guide(player,GalleryOrigin+Vector3.forward*23);return "the passage is open";}
             if(Vector3.Distance(transform.position,GalleryOrigin+new Vector3(0,0,23))<7)return (3-MemoriesRecovered)+" records still sealed";
-            for(int i=0;i<3;i++){Vector3 d=transform.position-MemoryWorld(i);d.y=0;if(d.magnitude<4){if(presence[i]>=1)continue;hint="face it and stay still    "+Mathf.RoundToInt(100*presence[i])+"%";return "listen without touching";}}
+            for(int i=0;i<3;i++){Vector3 d=transform.position-MemoryWorld(i);d.y=0;if(d.magnitude<4){if(presence[i]>=1)continue;LiminalFinalPresentation.Mark(player,blooms[i].position,Color.white);hint="stand still and keep it in view    "+Mathf.RoundToInt(100*presence[i])+"%";return "Stay and listen";}}
             for(int i=0;i<3;i++)if(presence[i]<1){hint=LiminalFinalPresentation.Guide(player,MemoryWorld(i));break;}
-            return "III   /   outside the record      "+MemoriesRecovered+" / 3";
+            return "Approach a folded file     "+MemoriesRecovered+" / 3";
         }
         if(current==4)return CourtCaption(pad,out hint);
         return "";

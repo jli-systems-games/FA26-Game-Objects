@@ -42,20 +42,43 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
             RenderTexture.active=prior;
             GUI.DrawTexture(new Rect(0,0,w,h),poster);
         }
-        float x=w*.056f;
-        int micro=Mathf.Max(11,(int)(unit*.018f)),big=(int)(unit*.106f);
-        Rule(x,h*.112f,w-2*x,1,new Color(.76f,.77f,.69f,.54f));
-        Letter(x,h*.057f,w*.62f,micro,end?"04    /    04       COMMON GROUND":"00    /    04       AN INTERACTIVE FILM",cream);
-        Letter(w*.826f,h*.057f,w*.16f,micro,end?"END  +":"STEREO  +",lime);
-        Letter(x,h*.272f,w*.67f,big,"A BODY",cream,true);
-        Letter(x,h*.272f+big*1.01f,w*.7f,big,end?"OF US":"OF NO ONE",cream,true);
-        Letter(x,h*.63f,w*.66f,(int)(micro*1.28f),end?(player.journey.CoralFirst?"You carried a stranger’s voice home.":"You left a path for someone else."):"The ground remembers.",cream);
-        if(end)player.journey.DrawTrace(new Rect(w*.57f,h*.32f,w*.32f,h*.38f));
-        for(int j=0;j<42;j++)Rule(x+j*unit*.0048f,h*.815f,unit*(j%3==0?.0032f:.0014f),unit*.045f,cream);
-        Rule(x,h*.895f,w-2*x,1,new Color(.76f,.77f,.69f,.54f));
-        Letter(x,h*.91f,w*.88f,micro,end?"R   /   CREATE        RESTART                         4        REPLAY THE LAST MOVEMENT":"HOLD    SPACE    /    CROSS         TO TAKE FORM",lime,true);
+        float x=w*.068f;
+        int micro=Mathf.Max(12,(int)(unit*.021f)),big=(int)(unit*.09f);
+        Rule(x,h*.225f,unit*.055f,2,lime);
+        Letter(x,h*.25f,w*.5f,micro,end?"IV     /     COMMON GROUND":"I     /     DISTILLATION",cream);
+        Letter(x,h*.338f,w*.52f,big,"A BODY",cream);
+        Letter(x,h*.338f+big*1.01f,w*.52f,big,end?"OF US":"OF NO ONE",cream);
+        Letter(x,h*.64f,w*.55f,micro,end?(player.journey.CoralFirst?"You carried a stranger’s voice home.":"You left a path for someone else."):"You were cast in concrete. Others are still inside.",cream);
+        Letter(x,h*.83f,w*.65f,micro,end?"[ R ]   Begin again        [ 4 ]   Replay the last movement":"[ SPACE ]   Hold to take form",lime,true);
+    }
+    public static void Mark(LiminalMechanismController c,Vector3 point,Color color){
+        if(Event.current==null||Event.current.type!=EventType.Repaint)return;
+        var camera=c.playerCamera;
+        Vector3 v=camera.WorldToViewportPoint(point);
+        float dx=v.x-.5f,dy=.5f-v.y;
+        if(v.z<0){dx=-dx;dy=0;}
+        bool edge=v.z<0||Mathf.Abs(dx)>.45f||Mathf.Abs(dy)>.32f;
+        if(v.z<0)dx=dx<0?-.45f:.45f;
+        float px=Screen.width*(.5f+Mathf.Clamp(dx,-.45f,.45f)),py=Screen.height*(.5f+Mathf.Clamp(dy,-.32f,.32f));
+        float r=Mathf.Clamp(Screen.height*.009f,6,16);
+        var m=GUI.matrix;var old=GUI.color;
+        GUIUtility.RotateAroundPivot(45,new Vector2(px,py));
+        for(int i=0;i<3;i++){
+            GUI.color=i==1?color:new Color(.02f,.024f,.026f,.94f);
+            float a=r*(1-i*.29f);
+            GUI.DrawTexture(new Rect(px-a,py-a,a*2,a*2),Texture2D.whiteTexture);
+        }
+        GUI.matrix=m;GUI.color=old;
+    }
+    void Context(string message){
+        float size=Mathf.Clamp(Screen.height/56f,13,26);
+        float w=Mathf.Min(Screen.width*.95f,message.Length*size*.54f+size*2);
+        Rule(Screen.width*.025f,Screen.height*.045f,w,size*2.35f,new Color(.02f,.025f,.032f,.87f));
+        Rule(Screen.width*.025f,Screen.height*.045f,3,size*2.35f,new Color(.78f,1,.12f));
+        Letter(Screen.width*.025f+size,Screen.height*.045f+.43f*size,w-size,(int)size,message,Color.white);
     }
     public static string Guide(LiminalMechanismController c,Vector3 target){
+        Mark(c,target+c.transform.up*1.55f,new Color(.84f,1,.15f));
         Vector3 d=target-c.transform.position;d.y=0;
         Vector3 up=c.transform.up;
         float angle=Vector3.SignedAngle(Vector3.ProjectOnPlane(c.playerCamera.transform.forward,up),d,up);
@@ -132,16 +155,24 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
             var ring=GameObject.CreatePrimitive(PrimitiveType.Cylinder);ring.name="Compression ring";ring.transform.SetParent(housing.transform,false);
             ring.GetComponent<Collider>().enabled=false;ring.transform.localScale=new Vector3(3.86f,.15f,3.86f);
             plungers[j]=ring.transform;
+            var deck=GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            deck.name="Tank service deck";deck.transform.SetParent(housing.transform,false);
+            deck.transform.position=hub+Vector3.up*(10.9f+j*2);
+            deck.transform.localScale=new Vector3(4.6f,.1f,4.6f);
+            deck.GetComponent<Collider>().enabled=false;
+            deck.AddComponent<MeshCollider>().sharedMesh=deck.GetComponent<MeshFilter>().sharedMesh;
+            deck.GetComponent<Renderer>().sharedMaterial=steel;
         }
         initialized=true;
     }
     void Update()
     {
-        if(!initialized)return;
+        if(!initialized||player.Paused)return;
         bool lower=player.weather.otherSide>.5f;
         if(lower!=lowerStyle){lowerStyle=lower;player.field.SetMaterial(lower?whiteMaterial:upperMaterial);}
         if(player.phase==LiminalMechanismController.Phase.FreeUpper)
         {
+            if(player.Climbing||transform.position.y>1.6f){armed=false;player.field.quake=0;return;}
             Pressure();
             ExplorationComplete=ObservedCount==3;
             if(ExplorationComplete)player.BeginEarthquake();
@@ -158,33 +189,41 @@ public sealed class LiminalFinalPresentation : MonoBehaviour
             if(endSince<0)endSince=Time.time;
             if(Time.time-endSince>3){Cover(true,pad);return;}
         }else endSince=-1;
+        if(p==LiminalMechanismController.Phase.FreeUpper)Context("I    Someone is knocking under the floor.");
+        if(p==LiminalMechanismController.Phase.FreeLower)Context("II    Each voice remembers a different place.");
+        if(p==LiminalMechanismController.Phase.FreeGallery)Context("III    The archive kept their numbers. What did it leave out?");
+        if(p==LiminalMechanismController.Phase.FreeAftermath&&player.journey.ShowObjective)Context("IV    Both need a thread. Who will you reach first?");
         string text="",help="";
         if(p==LiminalMechanismController.Phase.Dormant||p==LiminalMechanismController.Phase.Forming){text="become";help=pad?"hold CROSS":"hold space";}
         else if(p==LiminalMechanismController.Phase.FreeUpper)
         {
-            if(ObservedCount<3){
+            if(player.Climbing){text="Service ladder";help="Look around";}
+            else if(player.AtLadder()>=0 && transform.position.y>5){text="Tank roof";help=pad?"Square / climb down":"F / climb down";}
+            else if(ObservedCount<3){
                 var dest=sites[ObservedCount];Vector3 delta=transform.position-dest;delta.y=0;
-                text="I    /    release pressure     0"+(ObservedCount+1)+"   /   03";
-                help=delta.magnitude<4.4f?(armed?"release":(pad?"hold R2":"hold E")+"    "+Mathf.RoundToInt(100*observed[ObservedCount]/observationSeconds)+"%"):Guide(player,dest);
+                text=delta.magnitude<4.4f?"Let the air out   /   tank 0"+(ObservedCount+1):"Follow the yellow ring to tank 0"+(ObservedCount+1)+"     /     03";
+                help=delta.magnitude<4.4f?(armed?"release now":(pad?"hold R2":"Hold E to 100%, release")+"    "+Mathf.RoundToInt(100*observed[ObservedCount]/observationSeconds)+"%"):(pad?"left stick / move     right stick / look     ":"Shift to run     ")+Guide(player,dest);
+                if(transform.position.y>1.6f)help="Return to ground level";
+                else if(player.AtLadder()>=0)help+=pad?"    Square / climb":"    F / climb";
             }
         }
-        else if(p==LiminalMechanismController.Phase.Arming){text="";help="";}
+        else if(p==LiminalMechanismController.Phase.Arming){text="All three vents are open.";help="The floor is giving way.";}
         if(p==LiminalMechanismController.Phase.FreeLower&&player.chapterTwo)text=player.chapterTwo.Caption(pad,out help);
         if((p==LiminalMechanismController.Phase.FreeGallery||p==LiminalMechanismController.Phase.FreeAftermath)&&player.journey)text=player.journey.Caption(pad,out help);
         if(p==LiminalMechanismController.Phase.FreeSecret)text="you found what the ground forgot";
         if(text.Length>0){
             var saved=GUI.color;
             int size=Mathf.Clamp(Screen.height/44,16,44);
-            float h=size*4.4f,y=Screen.height-h;
-            GUI.color=new Color(.035f,.044f,.052f,.96f);
-            GUI.DrawTexture(new Rect(0,y,Screen.width,h),Texture2D.whiteTexture);GUI.color=saved;
+            float h=size*4.1f,y=Screen.height-h-size*.75f;
+            GUI.color=new Color(.025f,.027f,.046f,.79f);
+            GUI.DrawTexture(new Rect(Screen.width*.5f-Mathf.Min(Screen.width*.49f,size*18),y,Mathf.Min(Screen.width*.98f,size*36),h),Texture2D.whiteTexture);GUI.color=saved;
             int prior=caption.fontSize;caption.fontSize=size;
             GUI.Label(new Rect(0,y+size*.45f,Screen.width,size*1.5f),text,caption);
             caption.fontSize=size*4/5;
             GUI.Label(new Rect(0,y+size*2.1f,Screen.width,size*1.45f),(player.journey&&player.journey.EndingComplete?"END     /     ":"")+help,caption);
             caption.fontSize=prior;
             float progress=p==LiminalMechanismController.Phase.Forming?player.life:p==LiminalMechanismController.Phase.FreeUpper?PressureFeedback/.33f:0;
-            if(progress>0)Rule(0,y,Screen.width*progress,3,new Color(.77f,1,.16f));
+            if(progress>0)Rule(Screen.width*.25f,y+h,Screen.width*.5f*progress,2,new Color(.77f,1,.16f));
             return;
         }
         GUI.Label(new Rect(0,Screen.height-108,Screen.width,30),text,caption);

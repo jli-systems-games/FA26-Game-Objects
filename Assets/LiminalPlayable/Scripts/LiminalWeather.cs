@@ -37,6 +37,7 @@ public sealed class LiminalWeather : MonoBehaviour
     public void SetOtherSide(float p){otherSide=Mathf.Clamp01(p);}
     void Update()
     {
+        if(Time.timeScale==0){return;}
         Color fog=Color.Lerp(new Color(.43f,.46f,.43f),new Color(.32f,.40f,.48f),otherSide);
         RenderSettings.fogColor=fog;RenderSettings.ambientLight=Color.Lerp(new Color(.30f,.32f,.29f),new Color(.22f,.28f,.35f),otherSide);
         if(sky){sky.SetColor("_Horizon",fog);sky.SetColor("_Zenith",Color.Lerp(new Color(.22f,.25f,.24f),new Color(.15f,.21f,.29f),otherSide));}

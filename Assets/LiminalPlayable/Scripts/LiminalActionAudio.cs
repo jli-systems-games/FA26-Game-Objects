@@ -23,6 +23,7 @@ public sealed class LiminalActionAudio : MonoBehaviour
     int lastValve,lastMemory;
     void LateUpdate()
     {
+        if(Time.timeScale==0){return;}
         if(!Ready)return;
         float dt=Mathf.Max(.001f,Time.deltaTime);Vector3 delta=transform.position-previous;
         float vy=Vector3.Dot(delta,transform.up)/dt;

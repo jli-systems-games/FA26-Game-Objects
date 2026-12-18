@@ -81,6 +81,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
     }
     public void Restart()
     {
+        ladder=-1;
         if(!capsule)return;capsule.enabled=false;
         gravityFrame=Quaternion.identity;yaw=0;pitch=8;verticalSpeed=0;supportIndex=-1;stateTime=0;
         if(chapterTwo)chapterTwo.ResetChapter();
@@ -95,17 +96,106 @@ public sealed class LiminalMechanismController : MonoBehaviour
         if(weather)weather.SetOtherSide(0);
         UpdateBody();UpdateCamera(1);
     }
+
+    bool paused, sprint;
+    float stride;
+    float previousScale, nextToggle;
+    bool previousAudio;
+    int ladder=-1;
+    float climbTime;
+    Vector3 climbFrom, climbTo;
+    public bool Climbing => ladder>=0;
+    public bool Paused => paused;
+    [UnityEngine.Scripting.Preserve]
+    public void PauseFromBrowser(){
+        if(!readDeviceInput || paused || !isActiveAndEnabled || Time.unscaledTime<nextToggle)return;
+        previousScale=Time.timeScale; previousAudio=AudioListener.pause;
+        paused=true; Time.timeScale=0; AudioListener.pause=true;
+        Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
+        nextToggle=Time.unscaledTime+.2f;
+    }
+    void OnApplicationFocus(bool focus){if(!focus && phase!=Phase.Dormant)PauseFromBrowser();}
+    void ResumePlay(){
+        paused=false;Time.timeScale=previousScale;AudioListener.pause=previousAudio;
+        Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;
+        nextToggle=Time.unscaledTime+.25f;
+    }
+    public int AtLadder(){
+        if(!presentation || phase!=Phase.FreeUpper)return -1;
+        for(int i=0;i<3;i++){
+            Vector3 d=transform.position-presentation.sites[i];
+            if(d.y<1.5f && (new Vector2(d.x-1.26f,d.z-.35f)).magnitude<1.45f)return i;
+            if(Mathf.Abs(d.y-(11+i*2))<.45f && new Vector2(d.x,d.z-2.7f).magnitude<2.5f)return i;
+        }
+        return -1;
+    }
+    bool TravelLadder(float dt){
+        if(phase!=Phase.FreeUpper){ladder=-1;return false;}
+        if(!Climbing){
+            int i=AtLadder();
+            if(i<0||!readDeviceInput)return false;
+            bool use=Input.GetKeyDown(KeyCode.F);
+#if ENABLE_INPUT_SYSTEM
+            use|=Gamepad.current!=null && Gamepad.current.buttonWest.wasPressedThisFrame;
+#endif
+            if(!use)return false;
+            ladder=i;climbTime=0;climbFrom=transform.position;
+            Vector3 foot=presentation.sites[i]+new Vector3(1.26f,0,.35f);
+            foot.y=field.SurfaceAt(foot,false)+.06f;
+            climbTo=climbFrom.y>5?foot:presentation.sites[i]+new Vector3(.7f,11.05f+i*2,2.35f);
+            supportIndex=-1;capsule.enabled=false;
+        }
+        climbTime=Mathf.Min(1,climbTime+dt/3.2f);
+        Vector3 axis=presentation.sites[ladder]+new Vector3(1.26f,0,.35f);
+        Vector3 a=axis,b=axis;a.y=climbFrom.y;b.y=climbTo.y;
+        float t=climbTime;
+        transform.position=t<.14f?Vector3.Lerp(climbFrom,a,Smooth(t/.14f)):
+            t<.86f?Vector3.Lerp(a,b,Smooth((t-.14f)/.72f)):Vector3.Lerp(b,climbTo,Smooth((t-.86f)/.14f));
+        jumpRequested=false;verticalSpeed=0;
+        if(t>=1){ladder=-1;capsule.enabled=true;}
+        return true;
+    }
+    void DrawMenu(){
+        float w=Screen.width,h=Screen.height,u=Mathf.Min(w/960f,h/540f);
+        var label=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=Mathf.RoundToInt(15*u)};
+        label.normal.textColor=new Color(.86f,1,.23f);
+        GUI.depth=-100;
+        if(!paused){
+            if(phase==Phase.Dormant || (journey && journey.EndingComplete))return;
+            label.fontSize=(int)(12*u);label.normal.textColor=Color.black;GUI.Label(new Rect(w-164*u,17*u,150*u,31*u),usingGamepad?"OPTIONS / PAUSE":"ESC / PAUSE",label);label.normal.textColor=Color.white;
+            GUI.color=Color.white;GUI.Label(new Rect(w-165*u,16*u,150*u,31*u),usingGamepad?"OPTIONS / PAUSE":"ESC / PAUSE",label);
+            return;
+        }
+        GUI.color=new Color(.035f,.045f,.06f,.94f);GUI.DrawTexture(new Rect(0,0,w,h),Texture2D.whiteTexture);GUI.color=Color.white;
+        Rect Row(float y,float height)=>new Rect(w*.5f-260*u,h*.5f+y*u,520*u,height*u);
+        GUI.Label(Row(-161,32),"A   B O D Y   O F   N O   O N E",label);
+        label.fontSize=(int)(54*u);label.normal.textColor=Color.white;
+        GUI.Label(Row(-120,72),"PAUSED",label);
+        label.fontSize=(int)(16*u);
+        GUI.Label(Row(-36,38),usingGamepad?"Left stick   Move      Cross   Jump      Square   Ladder":"WASD   Move       Shift   Sprint       Space   Jump",label);
+        GUI.Label(Row(2,34),usingGamepad?"R2   Interact       Options   Resume":"E   Interact       F   Ladder       Esc / P   Resume",label);
+        var button=new GUIStyle(GUI.skin.button){fontSize=(int)(19*u)};
+        GUI.color=new Color(.8f,1,.3f);GUI.DrawTexture(Row(72,1),Texture2D.whiteTexture);GUI.color=Color.white;button=new GUIStyle(label);button.normal.textColor=new Color(.8f,1,.3f);
+        if(GUI.Button(Row(72,48),"R E S U M E",button))ResumePlay();
+        GUI.backgroundColor=Color.white;
+    }
     void Update()
     {
-        if(readDeviceInput)
-        {
+        if(readDeviceInput){
+            bool toggle=Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(KeyCode.P);
+#if ENABLE_INPUT_SYSTEM
+            toggle|=Gamepad.current!=null && Gamepad.current.startButton.wasPressedThisFrame;
+#endif
+            if(toggle && Time.unscaledTime>=nextToggle){if(paused)ResumePlay();else PauseFromBrowser();return;}
+            if(paused)return;
+            sprint=Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift);
             // Legacy Horizontal/Vertical include joystick axes: never use them to choose keyboard over gamepad.
             float keyX=(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0)-(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0);
             float keyY=(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow)?1:0)-(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow)?1:0);
             moveInput=Vector2.ClampMagnitude(new Vector2(keyX,keyY),1);
             spaceHeld=Input.GetKey(KeyCode.Space);
             jumpRequested=Input.GetKeyDown(KeyCode.Space);
-            if(Input.GetKeyDown(KeyCode.Escape)){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+
             if(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space)){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
             lookInput=Cursor.lockState==CursorLockMode.Locked?new Vector2(Input.GetAxis("Mouse X"),Input.GetAxis("Mouse Y")):Vector2.zero;
             if(Input.GetKeyDown(KeyCode.V))thirdPerson=!thirdPerson;
@@ -149,7 +239,7 @@ public sealed class LiminalMechanismController : MonoBehaviour
         {
             yaw+=lookInput.x*2.0f;pitch=Mathf.Clamp(pitch-lookInput.y*2,-55,65);
             transform.rotation=gravityFrame*Quaternion.Euler(0,yaw,0);
-            Move(dt);
+            if(!TravelLadder(dt))Move(dt);
             if((phase==Phase.FreeUpper&&transform.position.y< -8)||(phase==Phase.FreeLower&&transform.position.y>8)){phase=Phase.EdgeFalling;stateTime=0;capsule.enabled=false;}
             if(phase==Phase.FreeSecret&&transform.position.y< -35)Restart();
             if(phase==Phase.FreeUpper&&!presentation&&spaceHeld&&DistanceToMechanism()<=triggerRadius)
@@ -254,7 +344,8 @@ public sealed class LiminalMechanismController : MonoBehaviour
         if(jumpBufferedUntil>=Time.time&&Time.time-lastGrounded<.12f){verticalSpeed=Mathf.Sqrt(26*jumpHeight);supportIndex=-1;jumpBufferedUntil=-10;lastGrounded=-10;}
         jumpRequested=false;
         Vector3 direction=transform.right*moveInput.x+transform.forward*moveInput.y;
-        capsule.Move((direction*speed+up*verticalSpeed)*dt);
+        stride=Mathf.MoveTowards(stride,sprint && direction.sqrMagnitude>.01f?1:0,dt*6);
+        capsule.Move((direction*speed*(1+stride*1.2f)+up*verticalSpeed)*dt);
         // No invisible X/Z clamp: the physical slab edge is walkable and can be crossed.
     }
     void UpdateBody()
@@ -275,7 +366,11 @@ public sealed class LiminalMechanismController : MonoBehaviour
     }
     void LateUpdate()
     {
-        if(playerCamera&&field)UpdateCamera(Time.deltaTime);
+        if(paused)return;
+        if(playerCamera&&field){
+            UpdateCamera(Time.deltaTime);
+            playerCamera.fieldOfView=Mathf.Lerp(playerCamera.fieldOfView,65+(sprint&&!Climbing&&moveInput.sqrMagnitude>.01f?stride*8:0),1-Mathf.Exp(-9*Time.deltaTime));
+        }
         if(field&&phase!=Phase.FreeLower&&phase!=Phase.Settling)
         {
             var seam=transform.parent.Find("MECHANISM__crossing_at_Z4");
@@ -314,10 +409,10 @@ public sealed class LiminalMechanismController : MonoBehaviour
     }
     public float DistanceToMechanism(){Vector3 d=transform.position-mechanismPoint;d.y=0;return d.magnitude;}
     static float Smooth(float p){p=Mathf.Clamp01(p);return p*p*(3-2*p);}
-    void OnDisable(){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
+    void OnDisable(){if(paused)ResumePlay();Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
     void OnGUI()
     {
-        if(presentation){presentation.Draw(usingGamepad);return;}
+        if(presentation){if(!paused)presentation.Draw(usingGamepad);DrawMenu();return;}
         if(textStyle==null){textStyle=new GUIStyle(GUI.skin.label){fontSize=18,alignment=TextAnchor.MiddleCenter};textStyle.normal.textColor=new Color(.85f,.86f,.80f);smallStyle=new GUIStyle(textStyle){fontSize=12};}
         string title="",hint="";
         switch(phase)

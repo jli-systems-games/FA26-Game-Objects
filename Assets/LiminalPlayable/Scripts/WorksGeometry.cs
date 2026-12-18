@@ -72,8 +72,8 @@ internal sealed class WorksGeometry {
                 Tube(f,f+y*8,.18f,0);Tube(f+y*8,f+y*8+x*n*2,.18f,0);
                 Tube(f+y*.8f,f+y*2,.195f,2);
             }
-            for(int n=0;n<19;n++)Tube(p+x*.96f+y*(n*.35f+2)-z*1.78f,p+x*1.56f+y*(n*.35f+2)-z*1.78f,.034f,0,5);
-            for(int n=0;n<2;n++)Tube(p+x*(.96f+n*.6f)+y*1.8f-z*1.78f,p+x*(.96f+n*.6f)+y*8.4f-z*1.78f,.04f,0);
+            for(int n=0;n<31+j*6;n++)Tube(p+x*.96f+y*(n*.35f+.36f)-z*1.78f,p+x*1.56f+y*(n*.35f+.36f)-z*1.78f,.034f,0,5);
+            for(int n=0;n<2;n++)Tube(p+x*(.96f+n*.6f)+y*.15f-z*1.78f,p+x*(.96f+n*.6f)+y*(11.3f+j*2)-z*1.78f,.04f,0);
             for(int k=0;k<=j;k++)Tube(p+y*4.7f+x*(k-j*.5f)*.31f-z*1.8f,p+y*5.7f+x*(k-j*.5f)*.31f-z*1.8f,.075f,3);
         }
         Span(new Vector3(-35,15,26),new Vector3(35,15,26),32);

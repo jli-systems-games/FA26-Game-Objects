@@ -21,6 +21,21 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
     readonly List<Material> owned=new List<Material>();
     Mesh livingMesh,arches;
     int escort=-1,delivered;
+    readonly Vector3[] places={new Vector3(8,0,-13),new Vector3(-13,0,4),new Vector3(12,0,22)};
+    readonly string[] memories={"Dad whistled twice when it was safe to come out.","She called again. This time I picked up.","We set a second place at the table."};
+    readonly Transform[,] arcs=new Transform[3,21];
+    bool heard;
+    float phraseUntil;
+    public Vector3 SoundTarget(){
+        if(escort>=0)return heard?HeartWorld:Place;
+        float nearest=float.MaxValue;Vector3 p=HeartWorld;
+        foreach(var o in organisms)if(o.charge<1){
+            float d=(o.root.position-transform.position).sqrMagnitude;
+            if(d<nearest){nearest=d;p=o.root.position;}
+        }
+        return p;
+    }
+    Vector3 Place=>WorldRoot.TransformPoint(places[escort]);
     readonly Transform[] echoes=new Transform[3];
     public void SetTouchInput(bool held){externalTouch=held;}
     public Vector3 SiteWorld(int index){return WorldRoot.TransformPoint(sitePositions[index]);}
@@ -34,6 +49,13 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         var dyes=new[]{Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"Ultraviolet"),Resources.Load<Material>(LiminalPlayableBootstrap.ResourceRoot+"Vermilion"),life};
         for(int i=0;i<3;i++)
         {
+            for(int k=0;k<21;k++){
+                float a=(k-10)*.145f;
+                var rib=Block("Listening shell",WorldRoot,places[i]+new Vector3(3.5f*Mathf.Sin(a),.4f+3.5f*Mathf.Cos(a),0),new Vector3(.26f,.58f,1.9f),concrete,false);
+                rib.localRotation=Quaternion.Euler(0,0,-a*Mathf.Rad2Deg);
+                arcs[i,k]=rib;
+                Block("Inlay",rib,new Vector3(0,-.515f,0),new Vector3(.92f,.04f,.86f),dyes[i],false);
+            }
             var o=new Organism();organisms[i]=o;o.root=new GameObject("Life_in_the_seam_"+i).transform;o.root.SetParent(WorldRoot,false);o.root.localPosition=sitePositions[i];o.pigment=dyes[i];
             var echo=echoes[i]=Block("Echo",WorldRoot,Vector3.zero,Vector3.one*.55f,dyes[i],false);
             echo.GetComponent<MeshFilter>().sharedMesh=livingMesh;echo.gameObject.SetActive(false);
@@ -84,12 +106,13 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
     }
     public void ResetChapter()
     {
-        escort=-1;delivered=0;foreach(var e in echoes)if(e)e.gameObject.SetActive(false);AwakenedCount=0;Complete=false;TouchFeedback=0;entryTime=-1;externalTouch=false;
+        heard=false;phraseUntil=0;escort=-1;delivered=0;foreach(var e in echoes)if(e)e.gameObject.SetActive(false);AwakenedCount=0;Complete=false;TouchFeedback=0;entryTime=-1;externalTouch=false;
         if(organisms[0]!=null)foreach(var o in organisms)o.charge=0;
         if(WorldRoot)WorldRoot.gameObject.SetActive(false);
     }
     void Update()
     {
+        if(Time.timeScale==0){return;}
         if(!WorldRoot)return;
         Active=player.weather.otherSide>.45f&&(player.phase==LiminalMechanismController.Phase.Falling||player.phase==LiminalMechanismController.Phase.Settling||player.phase==LiminalMechanismController.Phase.FreeLower);
         WorldRoot.gameObject.SetActive(Active);TouchFeedback=0;if(!Active)return;
@@ -111,7 +134,7 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
             if(o.charge>=1){
                 int k=System.Array.IndexOf(organisms,o);AwakenedCount++;
                 var e=echoes[k];
-                if(!e.gameObject.activeSelf){escort=k;e.position=o.root.position+Vector3.down*2;e.gameObject.SetActive(true);}
+                if(!e.gameObject.activeSelf){heard=false;escort=k;e.position=o.root.position+Vector3.down*2;e.gameObject.SetActive(true);}
                 float orbit=Time.time*.67f+k*2.094f;
                 var dest=escort==k?transform.position+player.playerCamera.transform.forward*1.7f+player.playerCamera.transform.right*.69f+transform.up*1.34f:HeartWorld+WorldRoot.TransformVector(new Vector3(2*Mathf.Cos(orbit),2+.46f*Mathf.Sin(orbit*2),2*Mathf.Sin(orbit)));
                 e.position=Vector3.Lerp(e.position,dest,1-Mathf.Exp(-Time.deltaTime*5));
@@ -125,10 +148,27 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
                 o.pieces[j].localScale=scale;var pos=o.positions[j];pos.y=pos.y*life+breath;o.pieces[j].localPosition=pos;
             }
         }
+        if(free&&escort>=0&&!heard){
+            var near=transform.position-Place;near.y=0;
+            if(near.magnitude<3.6f&&!held){
+                heard=true;phraseUntil=Time.time+4;
+                player.weather.PlayPressureRelease(Place);
+            }
+        }
+        for(int j=0;j<3;j++)for(int k=0;k<21;k++){
+            bool active=j==escort;
+            float a=(k-10)*.145f;
+            float wave=Mathf.Sin(Time.time*2-k*.43f);
+            var rib=arcs[j,k];
+            float height=active?(heard?2.4f:.32f+.28f*wave):0;
+            var pos=rib.localPosition;
+            pos.y=Mathf.Lerp(pos.y,.4f+3.5f*Mathf.Cos(a)+height,1-Mathf.Exp(-Time.deltaTime*3));
+            rib.localPosition=pos;
+        }
         float growth=delivered/3f;
         heart.localScale=Vector3.Lerp(new Vector3(1.2f,.18f,1.2f),new Vector3(2.2f,4.5f,2.2f),growth);heart.localPosition=new Vector3(0,heart.localScale.y*.5f,10);
         Vector3 toHeart=player.transform.position-HeartWorld;toHeart.y=0;
-        if(free&&escort>=0&&toHeart.magnitude<4&&!held){escort=-1;delivered++;TouchFeedback=.42f;player.weather.PlayPressureRelease(HeartWorld);}
+        if(free&&escort>=0&&heard&&toHeart.magnitude<4&&!held){escort=-1;delivered++;TouchFeedback=.42f;player.weather.PlayPressureRelease(HeartWorld);}
         if(delivered==3)Complete=true;
     }
     public string Caption(bool pad,out string hint)
@@ -136,14 +176,20 @@ public sealed class SceneTwoLivingConcrete : MonoBehaviour
         hint="";if(!Active||player.phase!=LiminalMechanismController.Phase.FreeLower)return "";
         if(Complete)return "the ground is no longer alone";
         if(escort>=0){
+            if(!heard){
+                hint=LiminalFinalPresentation.Guide(player,Place);
+                if(Vector3.Distance(transform.position,Place)<3.6f)hint=pad?"Release R2":"Release E";
+                return "Walk through the matching arch";
+            }
             hint=LiminalFinalPresentation.Guide(player,HeartWorld);
-            if(Vector3.Distance(transform.position,HeartWorld)<4)hint="release";
-            return "bring the echo to the heart";
+            if(Time.time<phraseUntil)return memories[escort];
+            if(Vector3.Distance(transform.position,HeartWorld)<4)hint=pad?"release R2":"release E";
+            return "Echo "+(delivered+1)+" / 3     ·     Bring the memory to the heart";
         }
-        foreach(var o in organisms){Vector3 d=player.transform.position-o.root.position;d.y=0;if(d.magnitude<4&&o.charge<1){hint=(pad?"hold R2":"hold E")+"    "+Mathf.RoundToInt(o.charge*100)+"%";return "give it time";}}
+        foreach(var o in organisms){Vector3 d=player.transform.position-o.root.position;d.y=0;if(d.magnitude<4&&o.charge<1){hint=(pad?"hold R2":"hold E")+"    "+Mathf.RoundToInt(o.charge*100)+"%";return "Hold to wake this voice";}}
         float best=float.MaxValue;
         foreach(var o in organisms)if(o.charge<1){float dist=Vector3.Distance(o.root.position,transform.position);if(dist<best){best=dist;hint=LiminalFinalPresentation.Guide(player,o.root.position);}}
-        return "II   /   find the voices     "+delivered+" / 3";
+        return "Approach a cluster of petals     /     brought home  "+delivered+" / 3";
     }
     void OnDestroy(){foreach(var m in owned)if(m)Destroy(m);if(WorldRoot)Destroy(WorldRoot.gameObject);if(arches)Destroy(arches);if(livingMesh)Destroy(livingMesh);}
 }
