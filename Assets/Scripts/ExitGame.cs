@@ -7,7 +7,7 @@ public class ExitGame : MonoBehaviour
     public AudioSource clickSound;
     
     // Set this in the Inspector (in seconds)
-    public float extraDelay = 0.5f; 
+    public float extraDelay = 0.25f; 
 
     public void QuitGame()
     {
